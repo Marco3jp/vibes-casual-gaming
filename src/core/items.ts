@@ -44,10 +44,13 @@ export const GEM = "acct:gem";
 /** ジェムの基準の値段。¥160 で 100 個 */
 export const YEN_PER_GEM = 1.6;
 
+/** 万能ドリンクをアルカナで使ったときに受け取るファームの時間 */
+export const DRINK_FARM_H = 2;
+
 export const ACCT_ITEMS: ItemDef[] = [
   { id: YEN, name: "ウォレット残高", icon: "💴", owner: "acct", kind: "money", desc: "ショップでバンドル・パス・ジェムを買える。ミッションやボーナスで手に入る", yen: 1 },
   { id: GEM, name: "ジェム", icon: "💎", owner: "acct", kind: "currency", desc: "どのゲームでも使える有償扱いの石。ガチャ・コンティニュー・回復に使う", yen: YEN_PER_GEM },
-  { id: "acct:drink", name: "万能ドリンク", icon: "🥤", owner: "acct", kind: "consumable", desc: "パズルのライフを全回復、またはアルカナのスタミナを60回復", yen: 80 },
+  { id: "acct:drink", name: "万能ドリンク", icon: "🥤", owner: "acct", kind: "consumable", desc: `パズルのライフを全回復、またはアルカナのファーム${DRINK_FARM_H}時間ぶんをすぐ受け取る`, yen: 80 },
   { id: "acct:lucky", name: "ラッキーコイン", icon: "🍀", owner: "acct", kind: "ticket", desc: "ラッキールーレットを1回まわせる", yen: 40 },
   { id: "acct:xpboost", name: "経験値ブースト", icon: "🚀", owner: "acct", kind: "consumable", desc: "30分間、アカウント経験値とパス経験値が2倍", yen: 120 },
 ];

@@ -66,7 +66,6 @@
     }
    ],
    "power": 1592,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -85,11 +84,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 300
+     "n": 210
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 1
     }
    ],
    "refLevel": 1,
@@ -124,7 +123,6 @@
     }
    ],
    "power": 1652,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -147,11 +145,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 360
+     "n": 250
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 1
     }
    ],
    "refLevel": 2,
@@ -186,7 +184,6 @@
     }
    ],
    "power": 1710,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -209,7 +206,7 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 420
+     "n": 280
     },
     {
      "item": "rpg:exp1",
@@ -248,7 +245,6 @@
     }
    ],
    "power": 1770,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -271,11 +267,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 480
+     "n": 320
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 3
     }
    ],
    "refLevel": 4,
@@ -310,7 +306,6 @@
     }
    ],
    "power": 1828,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -333,11 +328,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 540
+     "n": 360
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 4
     }
    ],
    "refLevel": 5,
@@ -377,7 +372,6 @@
     }
    ],
    "power": 1828,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -400,11 +394,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 600
+     "n": 400
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 3
     }
    ],
    "refLevel": 5,
@@ -444,7 +438,6 @@
     }
    ],
    "power": 1890,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -467,11 +460,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 660
+     "n": 430
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 4
     }
    ],
    "refLevel": 6,
@@ -506,7 +499,6 @@
     }
    ],
    "power": 1944,
-   "stamina": 6,
    "boss": true,
    "firstRewards": [
     {
@@ -533,11 +525,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 720
+     "n": 470
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 5
     }
    ],
    "refLevel": 7,
@@ -572,7 +564,6 @@
     }
    ],
    "power": 2357,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -599,11 +590,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 780
+     "n": 510
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 3
+     "n": 1
     }
    ],
    "refLevel": 8,
@@ -638,7 +633,6 @@
     }
    ],
    "power": 2424,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -665,11 +659,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 840
+     "n": 550
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 3
+     "n": 1
     }
    ],
    "refLevel": 9,
@@ -709,7 +707,6 @@
     }
    ],
    "power": 2497,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -736,11 +733,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 900
+     "n": 580
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 3
+     "n": 2
     }
    ],
    "refLevel": 10,
@@ -780,7 +781,6 @@
     }
    ],
    "power": 2570,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -807,11 +807,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 960
+     "n": 620
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 3
+     "n": 2
     }
    ],
    "refLevel": 11,
@@ -851,7 +855,6 @@
     }
    ],
    "power": 2640,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -878,7 +881,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1020
+     "n": 660
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
@@ -927,7 +934,6 @@
     }
    ],
    "power": 2640,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -954,11 +960,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1080
+     "n": 700
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 3
+     "n": 2
     }
    ],
    "refLevel": 12,
@@ -1003,7 +1013,6 @@
     }
    ],
    "power": 2711,
-   "stamina": 6,
    "boss": false,
    "firstRewards": [
     {
@@ -1030,7 +1039,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1140
+     "n": 730
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
@@ -1069,7 +1082,6 @@
     }
    ],
    "power": 2782,
-   "stamina": 6,
    "boss": true,
    "firstRewards": [
     {
@@ -1100,7 +1112,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1200
+     "n": 770
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
@@ -1144,7 +1160,6 @@
     }
    ],
    "power": 2852,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1167,7 +1182,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1260
+     "n": 810
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
@@ -1211,7 +1230,6 @@
     }
    ],
    "power": 2930,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1238,7 +1256,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1320
+     "n": 840
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
@@ -1282,7 +1304,6 @@
     }
    ],
    "power": 3000,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1309,7 +1330,11 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1380
+     "n": 880
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
@@ -1353,7 +1378,6 @@
     }
    ],
    "power": 3067,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1380,11 +1404,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1440
+     "n": 920
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 4
+     "n": 5
     }
    ],
    "refLevel": 18,
@@ -1429,7 +1457,6 @@
     }
    ],
    "power": 3135,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1456,11 +1483,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1500
+     "n": 960
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 4
+     "n": 1
     }
    ],
    "refLevel": 19,
@@ -1505,7 +1536,6 @@
     }
    ],
    "power": 3135,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1532,11 +1562,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1560
+     "n": 990
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 4
+     "n": 5
     }
    ],
    "refLevel": 19,
@@ -1581,7 +1615,6 @@
     }
    ],
    "power": 3208,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1608,11 +1641,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1620
+     "n": 1030
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 4
+     "n": 1
     }
    ],
    "refLevel": 20,
@@ -1647,7 +1684,6 @@
     }
    ],
    "power": 3433,
-   "stamina": 7,
    "boss": true,
    "firstRewards": [
     {
@@ -1678,11 +1714,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1680
+     "n": 1070
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 4
+     "n": 1
     }
    ],
    "refLevel": 21,
@@ -1727,7 +1767,6 @@
     }
    ],
    "power": 3504,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1754,11 +1793,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1740
+     "n": 1110
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 1
     }
    ],
    "refLevel": 22,
@@ -1803,7 +1846,6 @@
     }
    ],
    "power": 3580,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1830,11 +1872,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1800
+     "n": 1140
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 1
     }
    ],
    "refLevel": 23,
@@ -1879,7 +1925,6 @@
     }
    ],
    "power": 3653,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1902,11 +1947,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1860
+     "n": 1180
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 2
     }
    ],
    "refLevel": 24,
@@ -1951,7 +2000,6 @@
     }
    ],
    "power": 3729,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -1978,11 +2026,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1920
+     "n": 1220
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 2
     }
    ],
    "refLevel": 25,
@@ -2027,7 +2079,6 @@
     }
    ],
    "power": 3805,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -2054,11 +2105,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 1980
+     "n": 1260
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 2
     }
    ],
    "refLevel": 26,
@@ -2103,7 +2158,6 @@
     }
    ],
    "power": 3879,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -2130,11 +2184,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2040
+     "n": 1290
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 3
     }
    ],
    "refLevel": 27,
@@ -2179,7 +2237,6 @@
     }
    ],
    "power": 3879,
-   "stamina": 7,
    "boss": false,
    "firstRewards": [
     {
@@ -2206,11 +2263,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2100
+     "n": 1330
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 2
     }
    ],
    "refLevel": 27,
@@ -2245,7 +2306,6 @@
     }
    ],
    "power": 3955,
-   "stamina": 7,
    "boss": true,
    "firstRewards": [
     {
@@ -2276,11 +2336,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2160
+     "n": 1370
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 5
+     "n": 3
     }
    ],
    "refLevel": 28,
@@ -2325,7 +2389,6 @@
     }
    ],
    "power": 4028,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2352,11 +2415,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2220
+     "n": 1400
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 3
     }
    ],
    "refLevel": 29,
@@ -2401,7 +2468,6 @@
     }
    ],
    "power": 4100,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2428,11 +2494,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2280
+     "n": 1440
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 3
     }
    ],
    "refLevel": 30,
@@ -2477,7 +2547,6 @@
     }
    ],
    "power": 4367,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2504,11 +2573,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2340
+     "n": 1480
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 4
     }
    ],
    "refLevel": 31,
@@ -2553,7 +2626,6 @@
     }
    ],
    "power": 4439,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2580,11 +2652,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2400
+     "n": 1520
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 4
     }
    ],
    "refLevel": 32,
@@ -2629,7 +2705,6 @@
     }
    ],
    "power": 4521,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2656,11 +2731,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2460
+     "n": 1550
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 4
     }
    ],
    "refLevel": 33,
@@ -2705,7 +2784,6 @@
     }
    ],
    "power": 4598,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2732,11 +2810,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2520
+     "n": 1590
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 4
     }
    ],
    "refLevel": 34,
@@ -2781,7 +2863,6 @@
     }
    ],
    "power": 4598,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2808,11 +2889,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2580
+     "n": 1630
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 4
     }
    ],
    "refLevel": 34,
@@ -2847,7 +2932,6 @@
     }
    ],
    "power": 4680,
-   "stamina": 8,
    "boss": true,
    "firstRewards": [
     {
@@ -2878,11 +2962,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2640
+     "n": 1670
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 6
+     "n": 4
     }
    ],
    "refLevel": 35,
@@ -2927,7 +3015,6 @@
     }
    ],
    "power": 4751,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -2954,11 +3041,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2700
+     "n": 1700
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 5
     }
    ],
    "refLevel": 36,
@@ -3003,7 +3094,6 @@
     }
    ],
    "power": 4834,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -3030,11 +3120,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2760
+     "n": 1740
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 5
     }
    ],
    "refLevel": 37,
@@ -3079,7 +3173,6 @@
     }
    ],
    "power": 4910,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -3106,11 +3199,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2820
+     "n": 1780
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 1
     }
    ],
    "refLevel": 38,
@@ -3155,7 +3252,6 @@
     }
    ],
    "power": 4989,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -3182,11 +3278,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2880
+     "n": 1820
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 1
     }
    ],
    "refLevel": 39,
@@ -3231,7 +3331,6 @@
     }
    ],
    "power": 5065,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -3258,11 +3357,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 2940
+     "n": 1850
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 1
     }
    ],
    "refLevel": 40,
@@ -3307,7 +3410,6 @@
     }
    ],
    "power": 5363,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -3330,11 +3432,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3000
+     "n": 1890
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 1
     }
    ],
    "refLevel": 41,
@@ -3379,7 +3485,6 @@
     }
    ],
    "power": 5363,
-   "stamina": 8,
    "boss": false,
    "firstRewards": [
     {
@@ -3402,11 +3507,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3060
+     "n": 1930
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 1
     }
    ],
    "refLevel": 41,
@@ -3441,7 +3550,6 @@
     }
    ],
    "power": 5447,
-   "stamina": 8,
    "boss": true,
    "firstRewards": [
     {
@@ -3472,11 +3580,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3120
+     "n": 1960
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 7
+     "n": 1
     }
    ],
    "refLevel": 42,
@@ -3521,7 +3633,6 @@
     }
    ],
    "power": 5529,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -3544,11 +3655,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3180
+     "n": 2000
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 1
     }
    ],
    "refLevel": 43,
@@ -3593,7 +3708,6 @@
     }
    ],
    "power": 5614,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -3620,11 +3734,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3240
+     "n": 2040
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 1
     }
    ],
    "refLevel": 44,
@@ -3669,7 +3787,6 @@
     }
    ],
    "power": 5693,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -3696,11 +3813,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3300
+     "n": 2080
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 2
     }
    ],
    "refLevel": 45,
@@ -3745,7 +3866,6 @@
     }
    ],
    "power": 5774,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -3772,11 +3892,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3360
+     "n": 2110
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 2
     }
    ],
    "refLevel": 46,
@@ -3821,7 +3945,6 @@
     }
    ],
    "power": 5860,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -3848,11 +3971,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3420
+     "n": 2150
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 2
     }
    ],
    "refLevel": 47,
@@ -3897,7 +4024,6 @@
     }
    ],
    "power": 5934,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -3924,11 +4050,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3480
+     "n": 2190
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 2
     }
    ],
    "refLevel": 48,
@@ -3973,7 +4103,6 @@
     }
    ],
    "power": 6020,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4000,11 +4129,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3540
+     "n": 2230
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 3
     }
    ],
    "refLevel": 49,
@@ -4039,7 +4172,6 @@
     }
    ],
    "power": 6020,
-   "stamina": 9,
    "boss": true,
    "firstRewards": [
     {
@@ -4070,11 +4202,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3600
+     "n": 2260
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 8
+     "n": 2
     }
    ],
    "refLevel": 49,
@@ -4119,7 +4255,6 @@
     }
    ],
    "power": 6102,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4146,11 +4281,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3660
+     "n": 2300
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 3
     }
    ],
    "refLevel": 50,
@@ -4195,7 +4334,6 @@
     }
    ],
    "power": 6441,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4222,11 +4360,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3720
+     "n": 2340
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 3
     }
    ],
    "refLevel": 51,
@@ -4271,7 +4413,6 @@
     }
    ],
    "power": 6526,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4298,11 +4439,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3780
+     "n": 2380
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 3
     }
    ],
    "refLevel": 52,
@@ -4347,7 +4492,6 @@
     }
    ],
    "power": 6612,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4374,11 +4518,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3840
+     "n": 2410
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 3
     }
    ],
    "refLevel": 53,
@@ -4423,7 +4571,6 @@
     }
    ],
    "power": 6693,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4450,11 +4597,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3900
+     "n": 2450
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 3
     }
    ],
    "refLevel": 54,
@@ -4499,7 +4650,6 @@
     }
    ],
    "power": 6780,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4522,11 +4672,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 3960
+     "n": 2490
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 4
     }
    ],
    "refLevel": 55,
@@ -4571,7 +4725,6 @@
     }
    ],
    "power": 6867,
-   "stamina": 9,
    "boss": false,
    "firstRewards": [
     {
@@ -4598,11 +4751,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4020
+     "n": 2520
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 4
     }
    ],
    "refLevel": 56,
@@ -4637,7 +4794,6 @@
     }
    ],
    "power": 6867,
-   "stamina": 9,
    "boss": true,
    "firstRewards": [
     {
@@ -4668,11 +4824,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4080
+     "n": 2560
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 9
+     "n": 4
     }
    ],
    "refLevel": 56,
@@ -4717,7 +4877,6 @@
     }
    ],
    "power": 6955,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -4740,11 +4899,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4140
+     "n": 2600
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 4
     }
    ],
    "refLevel": 57,
@@ -4789,7 +4952,6 @@
     }
    ],
    "power": 7042,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -4816,11 +4978,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4200
+     "n": 2640
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 4
     }
    ],
    "refLevel": 58,
@@ -4865,7 +5031,6 @@
     }
    ],
    "power": 7121,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -4892,11 +5057,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4260
+     "n": 2670
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 4
     }
    ],
    "refLevel": 59,
@@ -4941,7 +5110,6 @@
     }
    ],
    "power": 7210,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -4968,11 +5136,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4320
+     "n": 2710
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 4
     }
    ],
    "refLevel": 60,
@@ -5017,7 +5189,6 @@
     }
    ],
    "power": 7585,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5044,11 +5215,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4380
+     "n": 2750
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 5
     }
    ],
    "refLevel": 61,
@@ -5093,7 +5268,6 @@
     }
    ],
    "power": 7678,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5120,11 +5294,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4440
+     "n": 2790
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 5
     }
    ],
    "refLevel": 62,
@@ -5169,7 +5347,6 @@
     }
    ],
    "power": 7766,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5196,11 +5373,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4500
+     "n": 2820
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 5
     }
    ],
    "refLevel": 63,
@@ -5235,7 +5416,6 @@
     }
    ],
    "power": 7766,
-   "stamina": 10,
    "boss": true,
    "firstRewards": [
     {
@@ -5266,11 +5446,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4560
+     "n": 2860
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 10
+     "n": 5
     }
    ],
    "refLevel": 63,
@@ -5315,7 +5499,6 @@
     }
    ],
    "power": 7856,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5342,11 +5525,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4620
+     "n": 2900
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 5
     }
    ],
    "refLevel": 64,
@@ -5391,7 +5578,6 @@
     }
    ],
    "power": 7944,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5418,11 +5604,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4680
+     "n": 2940
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 65,
@@ -5467,7 +5657,6 @@
     }
    ],
    "power": 8030,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5490,11 +5679,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4740
+     "n": 2970
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 66,
@@ -5539,7 +5732,6 @@
     }
    ],
    "power": 8121,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5566,11 +5758,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4800
+     "n": 3010
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 67,
@@ -5615,7 +5811,6 @@
     }
    ],
    "power": 8208,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5642,11 +5837,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4860
+     "n": 3050
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 68,
@@ -5691,7 +5890,6 @@
     }
    ],
    "power": 8296,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5718,11 +5916,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4920
+     "n": 3080
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 69,
@@ -5767,7 +5969,6 @@
     }
    ],
    "power": 8383,
-   "stamina": 10,
    "boss": false,
    "firstRewards": [
     {
@@ -5794,11 +5995,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 4980
+     "n": 3120
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 70,
@@ -5833,7 +6038,6 @@
     }
    ],
    "power": 8383,
-   "stamina": 10,
    "boss": true,
    "firstRewards": [
     {
@@ -5864,11 +6068,15 @@
    "rewards": [
     {
      "item": "rpg:gold",
-     "n": 5040
+     "n": 3160
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 1
     },
     {
      "item": "rpg:exp1",
-     "n": 11
+     "n": 1
     }
    ],
    "refLevel": 70,

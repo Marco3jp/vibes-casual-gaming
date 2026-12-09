@@ -46,7 +46,7 @@ export function vipPerks(lv: number) {
   return {
     dailyGems: lv * 15,
     rouletteSpins: 1 + Math.floor((lv + 1) / 3),
-    staminaMax: lv * 6,
+    idleCapH: Math.floor(lv / 2),
     puzzleLives: lv >= 4 ? 1 : 0,
     coinBonus: lv * 0.05,
   };
@@ -55,7 +55,7 @@ export function vipPerks(lv: number) {
 export function vipPerkLines(lv: number): string[] {
   const p = vipPerks(lv);
   const lines = [`毎日のVIPギフト 💎${p.dailyGems}`, `ルーレットの無料回数 ${p.rouletteSpins}回/日`];
-  if (p.staminaMax) lines.push(`アルカナのスタミナ上限 +${p.staminaMax}`);
+  if (p.idleCapH) lines.push(`アルカナの放置報酬を貯められる時間 +${p.idleCapH}時間`);
   if (p.puzzleLives) lines.push(`パズルのライフ上限 +${p.puzzleLives}`);
   if (p.coinBonus) lines.push(`ネオンコインの獲得 +${Math.round(p.coinBonus * 100)}%`);
   return lines;

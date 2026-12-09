@@ -1,4 +1,5 @@
 import type { ItemDef } from "../../core/items";
+import { SWEEP_FARM_MIN } from "./data";
 
 export const ELEMENTS = ["fire", "water", "wind", "earth", "light", "dark"] as const;
 export type Element = (typeof ELEMENTS)[number];
@@ -36,7 +37,7 @@ export const RPG_ITEMS: ItemDef[] = [
   { id: RP.exp2, name: "経験の結晶", icon: "geo:drop:270", owner: "rpg", kind: "material", desc: "キャラに経験値500", yen: 9 },
   { id: RP.exp3, name: "経験の宝珠", icon: "geo:drop:40", owner: "rpg", kind: "material", desc: "キャラに経験値2000", yen: 32 },
   { id: RP.dust, name: "星屑", icon: "✨", owner: "rpg", kind: "currency", desc: "完凸したキャラが重なると手に入る。交換所で使う", yen: 4 },
-  { id: RP.sweep, name: "掃討チケット", icon: "🧹", owner: "rpg", kind: "consumable", desc: "★3クリアしたステージを戦わずに終える", yen: 6 },
+  { id: RP.sweep, name: "掃討チケット", icon: "🧹", owner: "rpg", kind: "consumable", desc: `ファーム${SWEEP_FARM_MIN}分ぶんの報酬をすぐ受け取る`, yen: 6 },
   ...ELEMENTS.map(
     (e): ItemDef => ({
       id: RP.crystal(e),

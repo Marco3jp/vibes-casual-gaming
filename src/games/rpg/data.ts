@@ -14,6 +14,23 @@ export const ROLE_INFO: Record<Role, { name: string; icon: string; desc: string 
 /** 章の最後（ボス）の面を初めて倒したときに足すジェム */
 export const CHAPTER_CLEAR_GEMS = 120;
 
+/** 放置報酬は、ファーム中のステージの報酬（StageDef.rewards）を1時間にこの回数ぶん */
+export const FARM_PER_HOUR = 6;
+/** 放置報酬のジェム。1時間あたり */
+export const FARM_GEMS_PER_HOUR = 2.5;
+/** 掃討チケット1枚で受け取るファームの時間 */
+export const SWEEP_FARM_MIN = 10;
+/** 放置報酬を貯められる時間（VIP で伸びる） */
+export const IDLE_CAP_H = 12;
+
+/**
+ * ステージ i（0始まり）まで進んで次で止まったとき、ファームだけで想定チームを次の想定レベルへ上げるのにかかる時間。
+ * 初回クリア報酬で足りない6割ぶんを、この時間で稼げるようにファームの経験値を決める
+ */
+export function farmHoursPerStage(i: number): number {
+  return 0.5 + 0.08 * i;
+}
+
 export interface Stats {
   hp: number;
   atk: number;
@@ -81,9 +98,9 @@ export interface StageDef {
   element: Element;
   enemies: EnemySlot[];
   power: number;
-  stamina: number;
   boss: boolean;
   firstRewards: { item: string; n: number }[];
+  /** ファームの1戦ぶん。放置報酬は1時間に FARM_PER_HOUR 戦ぶん */
   rewards: { item: string; n: number }[];
   /** 生成時に測った、想定の育成段階のチームでの勝率 */
   rates?: { adv: number; neutral: number; disadv: number; over: number };

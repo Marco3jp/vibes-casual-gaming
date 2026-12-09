@@ -1,61 +1,28 @@
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { Emblem, Icon } from "../../art/Art";
 import { play } from "../../core/audio";
 import { count, grant, pay, toast } from "../../core/economy";
 import { GEM, item, type Reward } from "../../core/items";
 import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
 import { commit, useSave, useTick } from "../../core/store";
-import { fmtMinSec, weekKey } from "../../core/time";
+import { weekKey } from "../../core/time";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
 import { Badge, Btn, RewardRow } from "../../ui/widgets";
 import { confetti } from "../../ui/fx";
 import { simulate, type BattleResult } from "./battle";
 import { BattleView } from "./BattleView";
-import { CHAPTER_CLEAR_GEMS, elemMul, strongAgainst, type StageDef } from "./data";
+import { CHAPTER_CLEAR_GEMS, FARM_PER_HOUR, SWEEP_FARM_MIN, elemMul, strongAgainst, type StageDef } from "./data";
 import { DUNGEONS } from "./gen";
 import { ElemBadge, HeroCard, heroSpec } from "./HeroCard";
 import { HeroPage, Heroes, seeHero } from "./Heroes";
 import {
-  CHAPTERS, DUNGEON_STAGES, IDLE_CAP_H, MONSTERS, STAGES, STAMINA_MS, allyTeam, autoTeam, claimIdle, dungeonUsed, enemyTeamOf, hero,
-  idlePreview, maxStamina, powerOfOwned, refillCost, refillWithGems, rpg, syncStamina, teamPower, useSsrTicket,
+  CHAPTERS, DUNGEON_STAGES, MONSTERS, STAGES, adventureTarget, allyTeam, autoTeam, claimIdle, dungeonUsed, enemyTeamOf, farmNow, farmStage,
+  hero, idleCapH, idlePreview, nextStage, powerOfOwned, rpg, settleIdle, teamPower, useSsrTicket,
 } from "./logic";
 import { ELEMENT_INFO, RP } from "./items";
 import { Summon } from "./Summon";
 
 type Tab = "adventure" | "heroes" | "summon" | "dungeon" | "exchange";
-
-function StaminaBar() {
-  useSave();
-  useTick(1000);
-  syncStamina();
-  const st = rpg();
-  const max = maxStamina();
-  return (
-    <button class="stamina" onClick={openStaminaRefill}>
-      ⚡ {st.stamina}/{max}
-      {st.stamina < max && <small>{fmtMinSec(st.staminaAt + STAMINA_MS - Date.now())}</small>}
-      <span class="pill-plus">+</span>
-    </button>
-  );
-}
-
-function openStaminaRefill() {
-  openModal(() => (
-    <Sheet title="スタミナ回復">
-      <div class="col gap">
-        {count("acct:drink") > 0 && (
-          <Btn kind="green" onClick={() => pay([{ item: "acct:drink", n: 1 }]) && ((rpg().stamina += 60), commit(), closeModal(), toast("スタミナ+60", "⚡"))}>
-            🥤 万能ドリンクで +60（{count("acct:drink")}）
-          </Btn>
-        )}
-        <Btn kind="gold" onClick={() => refillWithGems() && (closeModal(), toast("スタミナ+120", "⚡"))}>
-          💎{refillCost()} で +120
-        </Btn>
-        <div class="muted small center">ジェムでの回復は1日ごとに値段が上がる</div>
-      </div>
-    </Sheet>
-  ));
-}
 
 function TeamBar({ onEdit }: { onEdit: () => void }) {
   useSave();
@@ -114,14 +81,22 @@ function stageStars(r: BattleResult): number {
   return r.deaths === 0 ? 3 : r.deaths <= 1 ? 2 : 1;
 }
 
-function PreBattle({ stage, onFight, onSweep }: { stage: StageDef; onFight: () => void; onSweep: (n: number) => void }) {
+const label = (s: StageDef) => `${s.chapter}-${s.index}`;
+
+function AdvantageTip({ el }: { el: StageDef["element"] }) {
+  return (
+    <div class="pb-adv">
+      敵の属性 <ElemBadge el={el} /> ／ 有利：{strongAgainst(el).map((e) => ELEMENT_INFO[e].icon + ELEMENT_INFO[e].name).join("・")}
+    </div>
+  );
+}
+
+function PreBattle({ stage, onFight }: { stage: StageDef; onFight: () => void }) {
   useSave();
   const st = rpg();
   const power = teamPower();
   const ratio = power / stage.power;
   const strong = strongAgainst(stage.element);
-  const stars = st.cleared[stage.id] ?? 0;
-  const first = !stars && stage.firstRewards.length > 0;
   return (
     <Sheet title={stage.name}>
       <div class="pb-enemies">
@@ -137,9 +112,7 @@ function PreBattle({ stage, onFight, onSweep }: { stage: StageDef; onFight: () =
           );
         })}
       </div>
-      <div class="pb-adv">
-        敵の属性 <ElemBadge el={stage.element} /> ／ 有利：{strong.map((e) => ELEMENT_INFO[e].icon + ELEMENT_INFO[e].name).join("・")}
-      </div>
+      <AdvantageTip el={stage.element} />
       <div class={`pb-power ${ratio >= 1.1 ? "ok" : ratio >= 0.9 ? "close" : "low"}`}>
         推奨戦力 {stage.power.toLocaleString("ja-JP")} ／ あなた <b>{power.toLocaleString("ja-JP")}</b>
         {ratio < 0.9 && <div class="small">戦力不足。レベル上げか、有利な属性で挑もう</div>}
@@ -153,79 +126,195 @@ function PreBattle({ stage, onFight, onSweep }: { stage: StageDef; onFight: () =
         ))}
         <span class="pbt-edit">編成 ›</span>
       </div>
-      <div class="muted small">{first ? "初回クリア報酬" : "クリア報酬"}</div>
-      <RewardRow rewards={first ? stage.firstRewards : stage.rewards} size={22} />
+      <div class="muted small">クリア報酬</div>
+      <RewardRow rewards={stage.rewards} size={22} />
       <Btn kind="green" disabled={st.team.length === 0} onClick={onFight}>
-        戦う ⚡{stage.stamina}
+        戦う
       </Btn>
-      {stars >= 3 && (
-        <div class="row gap">
-          <Btn kind="ghost" small onClick={() => onSweep(1)}>
-            🧹 掃討 ×1
-          </Btn>
-          <Btn kind="ghost" small onClick={() => onSweep(5)}>
-            🧹 掃討 ×5
-          </Btn>
-          <span class="muted small">チケット {count(RP.sweep)}</span>
-        </div>
-      )}
     </Sheet>
   );
 }
 
-function Adventure({ onBattle }: { onBattle: (s: StageDef) => void }) {
+interface Run {
+  k: number;
+  stage: StageDef;
+  /** 次のステージへの挑戦。false ならファーム */
+  push: boolean;
+  result: BattleResult;
+}
+
+interface Flash {
+  k: number;
+  kind: "clear" | "wall" | "farm" | "retreat";
+  text: string;
+  rewards?: Reward[];
+}
+
+let runSeq = 0;
+
+function Adventure({ speed, setSpeed, onGrow }: { speed: number; setSpeed: (n: number) => void; onGrow: () => void }) {
   useSave();
   useTick(5000);
   const st = rpg();
-  const maxCh = Math.min(CHAPTERS.length, Math.floor(Object.keys(st.cleared).length / 8) + 1);
-  const [ch, setCh] = useState(maxCh);
+  const [run, setRun] = useState<Run | null>(null);
+  const [flash, setFlash] = useState<Flash | null>(null);
+  const timer = useRef(0);
+
+  const start = (forcePush = false) => {
+    clearTimeout(timer.current);
+    setFlash(null);
+    if (rpg().team.length === 0) return setRun(null);
+    const next = nextStage();
+    const t = forcePush && next ? { stage: next, push: true } : adventureTarget();
+    runSeq++;
+    const result = simulate(allyTeam(), enemyTeamOf(t.stage), (Date.now() + runSeq * 7919) & 0xffffff);
+    setRun({ k: runSeq, stage: t.stage, push: t.push, result });
+  };
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (st.team.length === 0) setRun(null);
+    else if (!run) start();
+  }, [st.team.length]);
+
+  const finish = (r: Run) => {
+    const win = r.result.win;
+    let f: Omit<Flash, "k">;
+    if (r.push) {
+      if (win) {
+        // ファームするステージが変わるので、ここまでの放置報酬を前のステージの報酬で貯めておく
+        settleIdle();
+        const prev = st.cleared[r.stage.id] ?? 0;
+        const rewards = prev ? r.stage.rewards : r.stage.firstRewards;
+        st.cleared[r.stage.id] = Math.max(prev, stageStars(r.result));
+        st.wall = undefined;
+        track("rpg.stage");
+        trackMax("rpg.maxstage", r.stage.id);
+        commit();
+        grant(rewards, { silent: !r.stage.boss, title: `第${r.stage.chapter}章 クリア！` });
+        confetti(r.stage.boss ? 200 : 70);
+        f = { kind: "clear", text: `${label(r.stage)} クリア！`, rewards: r.stage.boss ? undefined : rewards };
+      } else {
+        st.wall = { stage: r.stage.id, power: teamPower() };
+        commit();
+        startOffer("offer.rpg_lose", 30 * 60_000);
+        f = { kind: "wall", text: `${label(r.stage)} で足止め` };
+      }
+      reportPlay("rpg", { win, xp: win ? 25 : 10 });
+    } else {
+      if (win) track("rpg.stage");
+      f = win ? { kind: "farm", text: "ファーム中" } : { kind: "retreat", text: "撤退…" };
+    }
+    setFlash({ ...f, k: r.k });
+    timer.current = window.setTimeout(() => start(), (r.push ? 2200 : 900) / Math.sqrt(speed));
+  };
+
+  const next = nextStage();
+  const farm = farmStage();
+  const wall = st.wall && next && st.wall.stage === next.id ? next : null;
+  const ratio = wall ? teamPower() / wall.power : 1;
   const idle = idlePreview();
-  const stages = STAGES.filter((s) => s.chapter === ch);
-  const unlocked = (s: StageDef) => s.id === 1 || !!st.cleared[s.id - 1];
+  const shown = run?.stage ?? next ?? farm;
+  const chStages = STAGES.filter((x) => x.chapter === shown.chapter);
   return (
     <div class="adventure">
+      {run ? (
+        <BattleView key={run.k} result={run.result} speed={speed} setSpeed={setSpeed} el={run.stage.element} compact onDone={() => finish(run)}>
+          <div class="ar-head">
+            <span class={`ar-mode ${run.push ? "push" : "farm"}`}>{run.push ? (st.wall?.stage === run.stage.id ? "再挑戦" : "挑戦") : "ファーム"}</span>
+            <b>
+              {label(run.stage)} {run.stage.name}
+            </b>
+          </div>
+          {flash && flash.k === run.k && (
+            <div class={`ar-flash ${flash.kind}`}>
+              <b>{flash.text}</b>
+              {flash.rewards && <RewardRow rewards={flash.rewards} size={22} />}
+            </div>
+          )}
+        </BattleView>
+      ) : (
+        <div class="ar-empty">
+          <p>パーティにキャラを入れると冒険が始まる</p>
+          <Btn kind="primary" small onClick={() => openModal(() => <TeamEdit />)}>
+            編成する
+          </Btn>
+        </div>
+      )}
+      {wall ? (
+        <div class={`wall-card ${ratio >= 0.9 ? "close" : ""}`}>
+          <div class="wc-head">
+            ⛔ {label(wall)} で足止め中
+            {ratio >= 0.9 && <span class="wc-close">あと少し！</span>}
+          </div>
+          <div class={`pb-power ${ratio >= 1.1 ? "ok" : ratio >= 0.9 ? "close" : "low"}`}>
+            推奨戦力 {wall.power.toLocaleString("ja-JP")} ／ あなた <b>{teamPower().toLocaleString("ja-JP")}</b>
+          </div>
+          <AdvantageTip el={wall.element} />
+          <div class="wc-actions">
+            <Btn kind="green" small onClick={() => start(true)}>
+              ⚔️ 挑む
+            </Btn>
+            <Btn kind="gold" small onClick={() => openModal(() => <TeamEdit el={wall.element} />)}>
+              {ELEMENT_INFO[strongAgainst(wall.element)[0]].icon} 有利な編成
+            </Btn>
+            <Btn kind="primary" small onClick={onGrow}>
+              🃏 育てる
+            </Btn>
+          </div>
+          <div class="muted small">{label(farm)} をファームして稼ぎ中。戦力が上がると自動で挑み直す</div>
+        </div>
+      ) : (
+        <div class="next-card">
+          {next ? (
+            <>
+              <span>
+                次は <b>{label(next)}</b> {next.boss && "👑"}
+              </span>
+              <span class="muted small">推奨 {next.power.toLocaleString("ja-JP")}</span>
+            </>
+          ) : (
+            <b>🏆 全ステージ制覇！ {label(farm)} をファーム中</b>
+          )}
+        </div>
+      )}
       <button class={`idle-card ${idle.hours >= 1 ? "ready" : ""}`} onClick={claimIdle}>
         <span class="idle-chest">🧰</span>
         <div>
-          <b>放置報酬</b>
+          <b>ファーム報酬</b>
           <div class="muted small">
-            {idle.hours.toFixed(1)}時間 / 最大{IDLE_CAP_H}時間
+            {label(farm)} を {idle.hours.toFixed(1)}時間 / 最大{idleCapH()}時間
           </div>
-          <RewardRow rewards={idle.rewards.slice(0, 3)} size={18} />
+          <RewardRow rewards={idle.rewards.slice(0, 4)} size={18} />
         </div>
         <span class="idle-get">受け取る</span>
       </button>
-      <TeamBar onEdit={() => openModal(() => <TeamEdit />)} />
-      <div class="chips-scroll">
-        {CHAPTERS.map((c, i) => (
-          <button class={`chip-tab ${ch === i + 1 ? "on" : ""}`} disabled={i + 1 > maxCh} onClick={() => setCh(i + 1)}>
-            {i + 1 > maxCh ? "🔒" : ELEMENT_INFO[c.element].icon} 第{i + 1}章
-          </button>
-        ))}
+      <div class="farm-rate">
+        <span class="muted small">1時間あたり</span>
+        <RewardRow rewards={farm.rewards.map((r) => ({ item: r.item, n: r.n * FARM_PER_HOUR }))} size={16} />
+        <Btn
+          kind="ghost"
+          small
+          disabled={count(RP.sweep) === 0}
+          onClick={() => pay([{ item: RP.sweep, n: 1 }]) && farmNow(SWEEP_FARM_MIN / 60, "掃討")}
+        >
+          🧹 掃討 {count(RP.sweep)}
+        </Btn>
       </div>
-      <div class="chapter-head" style={{ "--hue": ELEMENT_INFO[CHAPTERS[ch - 1].element].hue }}>
-        第{ch}章 {CHAPTERS[ch - 1].name}
-        <small>クリアで 💎{CHAPTER_CLEAR_GEMS}</small>
+      <TeamBar onEdit={() => openModal(() => <TeamEdit el={next?.element} />)} />
+      <div class="chapter-head" style={{ "--hue": ELEMENT_INFO[CHAPTERS[shown.chapter - 1].element].hue }}>
+        第{shown.chapter}章 {CHAPTERS[shown.chapter - 1].name}
+        <small>章クリアで 💎{CHAPTER_CLEAR_GEMS}</small>
       </div>
-      <div class="stage-list">
-        {stages.map((s) => {
-          const stars = st.cleared[s.id] ?? 0;
-          const open = unlocked(s);
-          const ratio = teamPower() / s.power;
+      <div class="ch-pips">
+        {chStages.map((x) => {
+          const stars = st.cleared[x.id] ?? 0;
+          const cls = stars ? "done" : x.id === next?.id ? (wall ? "stuck" : "now") : "";
           return (
-            <button class={`stage-row ${s.boss ? "boss" : ""} ${open ? "" : "locked"}`} disabled={!open} onClick={() => onBattle(s)}>
-              <span class="sr-no">{s.boss ? "👑" : `${s.chapter}-${s.index}`}</span>
-              <div class="sr-body">
-                <b>{s.name}</b>
-                <small class={ratio >= 1.1 ? "ok" : ratio >= 0.9 ? "close" : "low"}>推奨 {s.power.toLocaleString("ja-JP")}</small>
-              </div>
-              <span class="sr-stars">
-                {[1, 2, 3].map((k) => (
-                  <i class={k <= stars ? "on" : ""}>★</i>
-                ))}
-              </span>
-              {!stars && open && <span class="sr-new">初回💎</span>}
-            </button>
+            <div class={`ch-pip ${cls} ${x.boss ? "boss" : ""}`}>
+              <span>{x.boss ? "👑" : x.index}</span>
+              <small>{stars ? "★".repeat(stars) : cls === "stuck" ? "⛔" : cls === "now" ? "⚔️" : ""}</small>
+            </div>
           );
         })}
       </div>
@@ -345,38 +434,23 @@ function Exchange() {
 interface BattleState {
   stage: StageDef;
   result: BattleResult;
-  dungeon?: string;
+  dungeon: string;
 }
 
 function Result({ b, onClose, onRetry }: { b: BattleState; onClose: () => void; onRetry: () => void }) {
   const st = rpg();
   const [res] = useState(() => {
     const stars = stageStars(b.result);
-    const prev = st.cleared[b.stage.id] ?? 0;
-    const rewards: Reward[] = [];
     if (b.result.win) {
-      if (b.dungeon) rewards.push(...b.stage.rewards);
-      else if (!prev) rewards.push(...b.stage.firstRewards);
-      else rewards.push(...b.stage.rewards);
-      st.cleared[b.stage.id] = Math.max(prev, stars);
-      if (b.dungeon) {
-        st.dungeon.used[b.dungeon] = dungeonUsed(b.dungeon) + 1;
-        track("rpg.dungeon");
-      } else {
-        track("rpg.stage");
-        trackMax("rpg.maxstage", b.stage.id);
-      }
+      st.cleared[b.stage.id] = Math.max(st.cleared[b.stage.id] ?? 0, stars);
+      st.dungeon.used[b.dungeon] = dungeonUsed(b.dungeon) + 1;
+      track("rpg.dungeon");
       commit();
-      grant(rewards, { silent: !(b.stage.boss && !prev && !b.dungeon), title: "第" + b.stage.chapter + "章 クリア！" });
+      grant(b.stage.rewards, { silent: true });
       confetti(stars * 40);
-    } else {
-      // 負けたらスタミナは半分戻す
-      rpg().stamina += Math.floor(b.stage.stamina / 2);
-      commit();
-      startOffer("offer.rpg_lose", 30 * 60_000);
     }
     reportPlay("rpg", { win: b.result.win, xp: b.result.win ? 25 : 10 });
-    return { stars, rewards };
+    return { stars };
   });
   return (
     <div class={`pz-result ${b.result.win ? "win" : "lose"}`}>
@@ -392,13 +466,13 @@ function Result({ b, onClose, onRetry }: { b: BattleState; onClose: () => void; 
             ))}
           </div>
           <div class="muted small">★3：だれも倒れずに勝つ</div>
-          <RewardRow rewards={res.rewards} size={28} />
+          <RewardRow rewards={b.stage.rewards} size={28} />
         </>
       ) : (
         <div class="lose-tips">
           <p>💡 敵は {ELEMENT_INFO[b.stage.element].icon}{ELEMENT_INFO[b.stage.element].name}属性。{strongAgainst(b.stage.element).map((e) => ELEMENT_INFO[e].icon + ELEMENT_INFO[e].name).join("・")}属性のキャラで弱点を突こう</p>
           <p>💡 キャラのレベル上げ・限界突破で戦力アップ（推奨 {b.stage.power.toLocaleString("ja-JP")}／今 {teamPower().toLocaleString("ja-JP")}）</p>
-          <p class="muted small">スタミナを半分返しました</p>
+          <p class="muted small">負けたときは回数を使わない</p>
         </div>
       )}
       <Btn kind="green" onClick={onRetry}>
@@ -424,38 +498,29 @@ export function RpgScreen({ exit }: { exit: () => void }) {
   };
   const st = rpg();
 
-  const fight = (stage: StageDef, dungeon?: string) => {
+  const fight = (stage: StageDef, dungeon: string) => {
     closeModal();
     if (rpg().team.length === 0) {
       toast("パーティにキャラを入れよう", "⚠️");
       return;
     }
-    if (!useStaminaOrOffer(stage.stamina)) return;
+    if (dungeonUsed(dungeon) >= 3) return;
     const result = simulate(allyTeam(), enemyTeamOf(stage), Date.now() & 0xffffff);
     setBattle({ stage, result, dungeon });
     setPhase("fight");
   };
-  const sweep = (stage: StageDef, n: number) => {
-    const tickets = count(RP.sweep);
-    const times = Math.min(n, tickets);
-    if (times <= 0) return toast("掃討チケットがない。星屑の交換所で手に入る", "🧹");
-    if (!useStaminaOrOffer(stage.stamina * times)) return;
-    pay([{ item: RP.sweep, n: times }]);
-    const rewards: Reward[] = [];
-    for (let k = 0; k < times; k++) rewards.push(...stage.rewards);
-    track("rpg.stage", times);
-    for (let k = 0; k < times; k++) reportPlay("rpg", { win: true, xp: 10 });
-    closeModal();
-    grant(rewards, { title: `掃討 ×${times}` });
-  };
-  const open = (stage: StageDef, dungeon?: string) =>
-    openModal(() => <PreBattle stage={stage} onFight={() => fight(stage, dungeon)} onSweep={(n) => sweep(stage, n)} />);
+  const open = (stage: StageDef, dungeon: string) => openModal(() => <PreBattle stage={stage} onFight={() => fight(stage, dungeon)} />);
 
   if (battle) {
     return (
       <div class="game-shell rpg">
         {phase === "fight" ? (
-          <BattleView result={battle.result} speed={speed} setSpeed={setSpeed} onDone={() => setPhase("result")} />
+          <BattleView result={battle.result} speed={speed} setSpeed={setSpeed} el={battle.stage.element} onDone={() => setPhase("result")}>
+            <div class="ar-head">
+              <span class="ar-mode push">ダンジョン</span>
+              <b>{battle.stage.name}</b>
+            </div>
+          </BattleView>
         ) : (
           <Result b={battle} onClose={() => setBattle(null)} onRetry={() => (setBattle(null), open(battle.stage, battle.dungeon))} />
         )}
@@ -477,7 +542,6 @@ export function RpgScreen({ exit }: { exit: () => void }) {
           ←
         </button>
         <span class="gs-title">✴️ 星紋のアルカナ</span>
-        <StaminaBar />
       </div>
       <div class="rpg-wallet">
         <span>
@@ -505,7 +569,7 @@ export function RpgScreen({ exit }: { exit: () => void }) {
           </button>
         ))}
       </div>
-      {tab === "adventure" && <Adventure onBattle={(st2) => open(st2)} />}
+      {tab === "adventure" && <Adventure speed={speed} setSpeed={setSpeed} onGrow={() => setTab("heroes")} />}
       {tab === "heroes" && <Heroes onOpen={(id, ids) => (seeHero(id), setHeroPage({ id, ids }), scrollTo(0, 0))} />}
       {tab === "summon" && <Summon />}
       {tab === "dungeon" && <Dungeon onBattle={(st2, d) => open(st2, d)} />}
@@ -513,17 +577,3 @@ export function RpgScreen({ exit }: { exit: () => void }) {
     </div>
   );
 }
-
-function useStaminaOrOffer(n: number): boolean {
-  syncStamina();
-  const st = rpg();
-  if (st.stamina < n) {
-    openStaminaRefill();
-    return false;
-  }
-  if (st.stamina >= maxStamina()) st.staminaAt = Date.now();
-  st.stamina -= n;
-  commit();
-  return true;
-}
-

@@ -1,4 +1,4 @@
-// アルカナの進行：キャラの所持と育成、ガチャ、スタミナ、放置報酬
+// アルカナの進行：キャラの所持と育成、ガチャ、冒険の進み具合とファーム（放置報酬）
 import dungeonsData from "../../data/rpg-dungeons.json";
 import heroesData from "../../data/rpg-heroes.json";
 import monstersData from "../../data/rpg-monsters.json";
@@ -11,7 +11,10 @@ import { S, commit, gameState } from "../../core/store";
 import { dayKey, weekKey } from "../../core/time";
 import type { CombatantInit } from "./battle";
 import { enemyTeam } from "./gen";
-import { MAX_RANK, elemMul, expNeed, goldNeed, heroStats, levelCap, powerOf, rankCost, type HeroDef, type MonsterDef, type StageDef } from "./data";
+import {
+  FARM_GEMS_PER_HOUR, FARM_PER_HOUR, IDLE_CAP_H, MAX_RANK, elemMul, expNeed, goldNeed, heroStats, levelCap, powerOf, rankCost,
+  type HeroDef, type MonsterDef, type StageDef,
+} from "./data";
 import { EXP_VALUE, RP, type Element } from "./items";
 
 export const HEROES = heroesData as HeroDef[];
@@ -24,8 +27,6 @@ export const PULL_GEMS = 160;
 export const RATES = { 5: 0.03, 4: 0.15 };
 export const SOFT_PITY = 74;
 export const HARD_PITY = 90;
-export const STAMINA_MS = 4 * 60_000;
-export const IDLE_CAP_H = 12;
 
 export interface OwnedHero {
   id: string;
@@ -39,9 +40,10 @@ export interface RpgState {
   heroes: Record<string, OwnedHero>;
   team: string[];
   cleared: Record<number, number>;
-  stamina: number;
-  staminaAt: number;
-  refills: { day: string; n: number };
+  /** 冒険で負けて止まっているステージと、そのときの戦力。戦力が上がったら自動で挑み直す */
+  wall?: { stage: number; power: number };
+  /** ファームするステージが変わる前に貯まっていた放置報酬。idleAt からの分は今のステージの報酬で数える */
+  bank: { h: number; r: Record<string, number> };
   pity: number;
   guaranteed: boolean;
   pulls: number;
@@ -58,13 +60,15 @@ function starter(): RpgState {
   const heroes: Record<string, OwnedHero> = {};
   for (const h of team) heroes[h.id] = { id: h.id, lv: 1, exp: 0, rank: 0, dupes: 0 };
   return {
-    heroes, team: team.map((h) => h.id), cleared: {}, stamina: 120, staminaAt: Date.now(), refills: { day: "", n: 0 },
+    heroes, team: team.map((h) => h.id), cleared: {}, bank: { h: 0, r: {} },
     pity: 0, guaranteed: false, pulls: 0, idleAt: Date.now(), dungeon: { day: "", used: {} }, dust: { week: "", bought: {} }, fresh: [],
   };
 }
 
 export function rpg(): RpgState {
-  return gameState<RpgState>("rpg", starter);
+  const st = gameState<RpgState>("rpg", starter);
+  st.bank ??= { h: 0, r: {} };
+  return st;
 }
 
 export function hero(id: string): HeroDef {
@@ -81,52 +85,6 @@ export function powerOfOwned(o: OwnedHero): number {
 
 export function teamPower(ids = rpg().team): number {
   return ids.reduce((a, id) => a + (rpg().heroes[id] ? powerOfOwned(rpg().heroes[id]) : 0), 0);
-}
-
-export function maxStamina(): number {
-  return 120 + vipPerks(vipLevel(S().spent)).staminaMax;
-}
-
-export function syncStamina() {
-  const st = rpg();
-  const max = maxStamina();
-  if (st.stamina >= max) {
-    st.staminaAt = Date.now();
-    return;
-  }
-  const n = Math.floor((Date.now() - st.staminaAt) / STAMINA_MS);
-  if (n > 0) {
-    st.stamina = Math.min(max, st.stamina + n);
-    st.staminaAt += n * STAMINA_MS;
-    commit();
-  }
-}
-
-export function useStamina(n: number): boolean {
-  syncStamina();
-  const st = rpg();
-  if (st.stamina < n) return false;
-  if (st.stamina >= maxStamina()) st.staminaAt = Date.now();
-  st.stamina -= n;
-  commit();
-  return true;
-}
-
-export function refillCost(): number {
-  const st = rpg();
-  const n = st.refills.day === dayKey() ? st.refills.n : 0;
-  return 50 * (n + 1);
-}
-
-export function refillWithGems(): boolean {
-  const cost = refillCost();
-  if (!pay([{ item: GEM, n: cost }])) return false;
-  const st = rpg();
-  if (st.refills.day !== dayKey()) st.refills = { day: dayKey(), n: 0 };
-  st.refills.n++;
-  st.stamina += 120;
-  commit();
-  return true;
 }
 
 // ---- 育成 ----
@@ -296,36 +254,100 @@ export function useSsrTicket(): PullResult | null {
   return r;
 }
 
-// ---- 放置報酬 ----
+// ---- 冒険とファーム ----
 
 export function maxCleared(): number {
   const st = rpg();
   let m = 0;
-  for (const id of Object.keys(st.cleared)) m = Math.max(m, Number(id));
+  for (const id of Object.keys(st.cleared)) if (Number(id) <= STAGES.length) m = Math.max(m, Number(id));
   return m;
+}
+
+/** いまファームしているステージ。倒せた中でいちばん先のステージで、まだ1つも倒していなければ最初のステージ */
+export function farmStage(): StageDef {
+  return STAGES[Math.max(0, maxCleared() - 1)];
+}
+
+/** 次に挑むステージ。全部倒していれば null */
+export function nextStage(): StageDef | null {
+  return STAGES[maxCleared()] ?? null;
+}
+
+export function idleCapH(): number {
+  return IDLE_CAP_H + vipPerks(vipLevel(S().spent)).idleCapH;
+}
+
+/** ファームの1時間あたりの稼ぎ。端数も持つ */
+export function farmRate(stage = farmStage()): Record<string, number> {
+  const r: Record<string, number> = { [GEM]: FARM_GEMS_PER_HOUR };
+  for (const x of stage.rewards) r[x.item] = (r[x.item] ?? 0) + x.n * FARM_PER_HOUR;
+  return r;
+}
+
+function addRate(to: Record<string, number>, rate: Record<string, number>, h: number) {
+  for (const [k, v] of Object.entries(rate)) to[k] = (to[k] ?? 0) + v * h;
+}
+
+/** 経験値は雫・結晶にまとめ直して渡す。端数の経験値とゴールド・ジェムの小数は切り捨てる */
+function toRewards(acc: Record<string, number>): Reward[] {
+  const out: Reward[] = [];
+  let exp = 0;
+  for (const [k, v] of Object.entries(acc)) {
+    if (k in EXP_VALUE) exp += v * EXP_VALUE[k];
+    else if (Math.floor(v) > 0) out.push({ item: k, n: Math.floor(v) });
+  }
+  const order = (k: string) => [RP.gold, RP.exp3, RP.exp2, RP.exp1, GEM].indexOf(k as never);
+  for (const id of [RP.exp3, RP.exp2, RP.exp1]) {
+    const n = Math.floor(exp / EXP_VALUE[id]);
+    if (n > 0) out.push({ item: id, n });
+    exp -= n * EXP_VALUE[id];
+  }
+  return out.sort((a, b) => order(a.item) - order(b.item));
 }
 
 export function idlePreview(): { hours: number; rewards: Reward[] } {
   const st = rpg();
-  const hours = Math.min(IDLE_CAP_H, (Date.now() - st.idleAt) / 3600_000);
-  const m = maxCleared();
-  const gold = Math.floor(hours * (900 + 160 * m));
-  const expTotal = hours * (300 + 70 * m);
-  const rewards: Reward[] = [{ item: RP.gold, n: gold }];
-  const e2 = Math.floor(expTotal / 500);
-  const e1 = Math.floor((expTotal - e2 * 500) / 100);
-  if (e2) rewards.push({ item: RP.exp2, n: e2 });
-  if (e1) rewards.push({ item: RP.exp1, n: e1 });
-  if (hours >= 4) rewards.push({ item: GEM, n: Math.floor(hours / 4) * 10 });
-  return { hours, rewards: rewards.filter((r) => r.n > 0) };
+  const cap = idleCapH();
+  const h = Math.max(0, Math.min(cap - st.bank.h, (Date.now() - st.idleAt) / 3600_000));
+  const acc = { ...st.bank.r };
+  addRate(acc, farmRate(), h);
+  return { hours: st.bank.h + h, rewards: toRewards(acc) };
+}
+
+/** ファームするステージが変わる前に呼ぶ。それまでの分を前のステージの報酬で貯めておく */
+export function settleIdle() {
+  const st = rpg();
+  const h = Math.max(0, Math.min(idleCapH() - st.bank.h, (Date.now() - st.idleAt) / 3600_000));
+  addRate(st.bank.r, farmRate(), h);
+  st.bank.h += h;
+  st.idleAt = Date.now();
+  commit();
 }
 
 export function claimIdle() {
   const p = idlePreview();
   if (p.hours < 1 / 60) return;
-  rpg().idleAt = Date.now();
+  const st = rpg();
+  st.idleAt = Date.now();
+  st.bank = { h: 0, r: {} };
   commit();
-  grant(p.rewards, { title: "放置報酬", sub: `${p.hours.toFixed(1)}時間ぶん` });
+  grant(p.rewards, { title: "ファーム報酬", sub: `${farmStage().chapter}-${farmStage().index} を${p.hours.toFixed(1)}時間ファームしたぶん` });
+}
+
+/** 放置の時間とは別に、ファームの h 時間ぶんをすぐ渡す（万能ドリンク・掃討チケット） */
+export function farmNow(h: number, title: string) {
+  const acc: Record<string, number> = {};
+  addRate(acc, farmRate(), h);
+  grant(toRewards(acc), { title, sub: `${farmStage().chapter}-${farmStage().index} の${h >= 1 ? `${h}時間` : `${Math.round(h * 60)}分`}ぶん` });
+}
+
+/** 冒険で次に戦うもの。止まっていても、戦力が止まったときより上がっていれば挑み直す */
+export function adventureTarget(): { stage: StageDef; push: boolean } {
+  const st = rpg();
+  const next = nextStage();
+  if (!next) return { stage: farmStage(), push: false };
+  if (!st.wall || st.wall.stage !== next.id || teamPower() > st.wall.power) return { stage: next, push: true };
+  return { stage: farmStage(), push: false };
 }
 
 // ---- 戦闘の準備 ----
