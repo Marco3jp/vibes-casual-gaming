@@ -743,10 +743,111 @@ h3 {
   animation: blink 0.5s 4;
 }
 
-.yen-wallet {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--gold);
+.yen-icon {
+  display: inline-block;
+  font-size: 44px;
+  line-height: 1;
+  animation: coinSpin 1.2s ease-in-out infinite;
+}
+
+@keyframes coinSpin {
+  50% {
+    transform: rotateY(180deg) scale(1.1);
+  }
+}
+
+.gem-get {
+  margin: 14px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: yenIn 0.6s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.gem-get .icon {
+  filter: drop-shadow(0 0 14px #6fe3ff);
+  animation: gemFloat 1.6s ease-in-out infinite;
+}
+
+@keyframes gemFloat {
+  50% {
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
+.gem-amount {
+  font-size: 46px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 10%, #8ff0ff 50%, #2a8cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(90, 200, 255, 0.8));
+  font-variant-numeric: tabular-nums;
+}
+
+.buy-stamp {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 16px;
+  border: 3px solid #ff5f7a;
+  border-radius: 10px;
+  color: #ff8aa0;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  transform: rotate(-8deg);
+  box-shadow: 0 0 18px rgba(255, 95, 122, 0.5), inset 0 0 10px rgba(255, 95, 122, 0.4);
+  animation: stampIn 0.45s 0.1s backwards cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes stampIn {
+  from {
+    transform: rotate(-8deg) scale(3);
+    opacity: 0;
+  }
+}
+
+.reward-pop.purchase .reward-title {
+  font-size: 22px;
+}
+
+.reward-pop.purchase .reward-cell {
+  animation-duration: 0.5s;
+  box-shadow: 0 0 16px rgba(255, 215, 94, 0.25);
+}
+
+/* 受け取ったものが残高やもちものへ飛ぶ演出 */
+.fly-ghost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  will-change: transform;
+}
+
+.fly-bump {
+  animation: flyBump 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes flyBump {
+  30% {
+    transform: scale(1.25);
+    filter: brightness(1.8);
+  }
+}
+
+.tab.fly-bump {
+  animation: flyBumpTab 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes flyBumpTab {
+  30% {
+    transform: translateY(-6px) scale(1.2);
+    color: #fff;
+  }
 }
 
 .levelup .lv-burst {

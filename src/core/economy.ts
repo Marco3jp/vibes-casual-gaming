@@ -3,7 +3,7 @@ import { GEM, YEN, item, type Reward } from "./items";
 import { S, commit } from "./store";
 
 export interface UiEvents extends Record<string, unknown> {
-  rewards: { rewards: Reward[]; title: string; sub?: string };
+  rewards: { rewards: Reward[]; title: string; sub?: string; purchase?: boolean };
   shortage: { item: string; need: number };
   toast: { text: string; icon?: string };
   offer: { id: string };
@@ -41,6 +41,8 @@ export interface GrantOptions {
   sub?: string;
   /** 受け取り演出を出さない */
   silent?: boolean;
+  /** 購入したときの演出にする */
+  purchase?: boolean;
 }
 
 export function grant(rewards: Reward[], opt: GrantOptions = {}) {
@@ -52,7 +54,7 @@ export function grant(rewards: Reward[], opt: GrantOptions = {}) {
     if (r.item === YEN) S().stats["earned.yen"] = (S().stats["earned.yen"] ?? 0) + r.n;
   }
   commit();
-  if (!opt.silent) ui.emit("rewards", { rewards: merged, title: opt.title ?? "獲得！", sub: opt.sub });
+  if (!opt.silent) ui.emit("rewards", { rewards: merged, title: opt.title ?? "獲得！", sub: opt.sub, purchase: opt.purchase });
 }
 
 export function canPay(cost: Reward[]): boolean {

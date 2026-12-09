@@ -12,6 +12,7 @@ import { Catalog } from "./Catalog";
 import { Home } from "./Home";
 import { Inventory } from "./Inventory";
 import { Missions } from "./Missions";
+import { useHeld } from "./flight";
 import { ModalHost, modalCount, openModal, closeModal } from "./modal";
 import { Pass } from "./Pass";
 import { openLogin, openVip, showLevelUp, showOffer, showRewards, showShortage, welcome } from "./popups";
@@ -24,6 +25,8 @@ import { Badge, RollingNumber } from "./widgets";
 function TopBar() {
   const s = useSave();
   const need = acctXpNeed(s.acct.level);
+  const heldYen = useHeld(YEN);
+  const heldGem = useHeld(GEM);
   return (
     <header class="topbar">
       <button class="tb-profile" onClick={() => go({ name: "profile" })}>
@@ -39,25 +42,25 @@ function TopBar() {
         VIP{vip()}
       </button>
       <div class="tb-spacer" />
-      <button class="pill pill-yen" onClick={() => go({ name: "shop" })}>
+      <button class="pill pill-yen" data-fly={YEN} onClick={() => go({ name: "shop" })}>
         <span class="pill-icon">💴</span>
-        <RollingNumber value={s.inv[YEN] ?? 0} prefix="¥" />
+        <RollingNumber value={(s.inv[YEN] ?? 0) - heldYen} prefix="¥" />
       </button>
-      <button class="pill pill-gem" onClick={() => go({ name: "shop", section: "ジェム" })}>
+      <button class="pill pill-gem" data-fly={GEM} onClick={() => go({ name: "shop", section: "ジェム" })}>
         <span class="pill-icon">💎</span>
-        <RollingNumber value={s.inv[GEM] ?? 0} />
+        <RollingNumber value={(s.inv[GEM] ?? 0) - heldGem} />
         <span class="pill-plus">+</span>
       </button>
     </header>
   );
 }
 
-const TABS: { route: Route; label: string; icon: string; badge: () => number }[] = [
+const TABS: { route: Route; label: string; icon: string; badge: () => number; fly?: string }[] = [
   { route: { name: "home" }, label: "ホーム", icon: "🏠", badge: () => badgeCounts().home },
   { route: { name: "missions" }, label: "ミッション", icon: "📋", badge: () => badgeCounts().missions },
   { route: { name: "pass" }, label: "パス", icon: "🎫", badge: () => badgeCounts().pass },
   { route: { name: "shop" }, label: "ショップ", icon: "🛒", badge: () => shopBadge() },
-  { route: { name: "inventory" }, label: "もちもの", icon: "🎒", badge: () => 0 },
+  { route: { name: "inventory" }, label: "もちもの", icon: "🎒", badge: () => 0, fly: "bag" },
 ];
 
 function BottomNav({ route }: { route: Route }) {
@@ -65,7 +68,7 @@ function BottomNav({ route }: { route: Route }) {
   return (
     <nav class="bottomnav">
       {TABS.map((t) => (
-        <button class={`tab ${route.name === t.route.name ? "on" : ""}`} onClick={() => (play("tap"), go(t.route))}>
+        <button class={`tab ${route.name === t.route.name ? "on" : ""}`} data-fly={t.fly} onClick={() => (play("tap"), go(t.route))}>
           <span class="tab-icon">{t.icon}</span>
           <span class="tab-label">{t.label}</span>
           <Badge n={t.badge()} />
@@ -90,7 +93,7 @@ export function App() {
   useEffect(() => {
     rollover();
     const offs = [
-      ui.on("rewards", (e) => showRewards(e.rewards, e.title, e.sub)),
+      ui.on("rewards", (e) => showRewards(e.rewards, e.title, e.sub, e.purchase)),
       ui.on("shortage", (e) => showShortage(e.item, e.need)),
       ui.on("offer", (e) => showOffer(e.id)),
       ui.on("levelup", (e) => showLevelUp(e.level, e.rewards)),
