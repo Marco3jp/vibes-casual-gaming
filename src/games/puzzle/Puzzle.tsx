@@ -26,6 +26,8 @@ const CONTINUE_GEMS = [40, 80, 120];
 const GAME_SECTION = "パズル";
 /** 10ステージごとの初回クリアのご褒美 */
 const MILESTONE_GEMS = 60;
+/** 連鎖数ごとの文字の色相。2連鎖の水色から始めて、続くほど暖色に寄せる */
+const COMBO_HUES = [190, 190, 190, 140, 55, 25, 330];
 const LIFE_REFILL_GEMS = 60;
 
 function GoalIcon({ g, size = 28 }: { g: Goal; size?: number }) {
@@ -149,6 +151,7 @@ type Result = { win: boolean; stars: number; score: number; rewards: Reward[]; m
 
 function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: (r: Result) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<PuzzleView | null>(null);
   const [, setN] = useState(0);
   const [combo, setCombo] = useState<{ n: number; k: number } | null>(null);
@@ -164,7 +167,15 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     }
     const v = new PuzzleView(ref.current!, board, def, {
       onChange: () => setN((x) => x + 1),
-      onCombo: (n) => setCombo({ n, k: Date.now() }),
+      onCombo: (n) => {
+        setCombo({ n, k: Date.now() });
+        const el = wrapRef.current;
+        if (el && n >= 4) {
+          el.classList.remove("shake");
+          void el.offsetWidth;
+          el.classList.add("shake");
+        }
+      },
       onHammer: () => pay([{ item: PZ.hammer, n: 1 }]),
       onSettled: () => check(),
     });
@@ -339,12 +350,12 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
           </div>
         </div>
       </div>
-      <div class="pz-board-wrap" style={{ "--hue": TILE_HUES[def.id % 6] }}>
+      <div ref={wrapRef} class="pz-board-wrap" style={{ "--hue": TILE_HUES[def.id % 6] }}>
         <canvas ref={ref} class="pz-board" />
         {combo && (
-          <div class="combo-pop" key={combo.k}>
-            {combo.n >= 5 ? "すごすぎ！！" : combo.n >= 4 ? "最高！" : combo.n >= 3 ? "すごい！" : "いいね！"}
-            <small>{combo.n}連鎖</small>
+          <div class={`combo-pop ${combo.n >= 6 ? "c-max" : ""}`} key={combo.k} style={{ "--size": `${Math.min(36 + combo.n * 10, 110)}px`, "--hue": COMBO_HUES[Math.min(combo.n, COMBO_HUES.length - 1)] }}>
+            <b>{combo.n}</b>
+            <small>連鎖</small>
           </div>
         )}
       </div>

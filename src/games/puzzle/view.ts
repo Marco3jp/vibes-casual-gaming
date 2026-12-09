@@ -1,5 +1,5 @@
 // パズルの盤面をキャンバスに描き、入れ替えの入力と連鎖の演出を受け持つ
-import { play, vibrate } from "../../core/audio";
+import { play, playCombo, vibrate } from "../../core/audio";
 import { Board, goalsDone, type Phase, type StageDef, type Tile } from "./engine";
 import { TILE_HUES, drawCrate, drawIce, tileSprite } from "./tiles";
 
@@ -148,8 +148,22 @@ export class PuzzleView {
     if (!this.drag || this.busy) return;
     const dx = ev.clientX - this.drag.px;
     const dy = ev.clientY - this.drag.py;
-    if (Math.hypot(dx, dy) < this.cell * 0.35) return;
+    const tile = this.shown.tiles[this.drag.y * this.board.w + this.drag.x];
+    const d = tile && this.disp.get(tile.id);
+    if (Math.hypot(dx, dy) < this.cell * 0.35) {
+      // しきい値までは指の向きにタイルを少し付いてこさせる
+      if (d) {
+        const horiz = Math.abs(dx) > Math.abs(dy);
+        d.x = this.drag.x + (horiz ? dx / this.cell : 0);
+        d.y = this.drag.y + (horiz ? 0 : dy / this.cell);
+      }
+      return;
+    }
     const { x, y } = this.drag;
+    if (d) {
+      d.x = x;
+      d.y = y;
+    }
     this.drag = null;
     this.sel = null;
     if (Math.abs(dx) > Math.abs(dy)) this.trySwap(x, y, x + Math.sign(dx), y);
@@ -190,6 +204,12 @@ export class PuzzleView {
       }
       this.movesLeft--;
       this.movesUsed++;
+      // 表示の目標も入れ替えておく。入れ替え前のままだと、消える前に元の位置へ滑って戻って見える
+      const tiles = [...this.shown.tiles];
+      const ia = ay * this.board.w + ax;
+      const ib = by * this.board.w + bx;
+      [tiles[ia], tiles[ib]] = [tiles[ib], tiles[ia]];
+      this.shown = { ...this.shown, tiles };
       const phases = this.board.move(ax, ay, bx, by);
       this.queue.push(...phases);
       this.ev.onChange();
@@ -252,8 +272,12 @@ export class PuzzleView {
     if (p.blasts.length) {
       play("boom");
       vibrate(40);
-    } else play(p.combo >= 2 ? "combo" : "match");
-    if (p.combo >= 2) this.ev.onCombo(p.combo);
+    } else if (p.combo < 2) play("match");
+    if (p.combo >= 2) {
+      playCombo(p.combo);
+      if (p.combo >= 4) vibrate(20 + p.combo * 8);
+      this.ev.onCombo(p.combo);
+    }
     if (p.score > 0 && p.cleared.length) {
       const c = p.cleared[0];
       this.floaters.push({ text: `+${p.score}`, x: c.x + 0.5, y: c.y + 0.5, t: 0 });
@@ -294,9 +318,10 @@ export class PuzzleView {
         s.done();
       }
     } else {
+      const held = this.drag ? this.shown.tiles[this.drag.y * this.board.w + this.drag.x]?.id : undefined;
       for (const [id, d] of this.disp) {
         const t = this.target(id);
-        if (!t) continue;
+        if (!t || id === held) continue;
         d.x += (t[0] - d.x) * Math.min(1, dt * 18);
         if (Math.abs(t[0] - d.x) < 0.01) d.x = t[0];
         if (d.y < t[1]) {

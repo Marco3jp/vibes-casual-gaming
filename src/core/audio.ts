@@ -108,6 +108,23 @@ export function play(name: string) {
   }
 }
 
+const SCALE = [0, 2, 4, 7, 9];
+
+/** 連鎖が続くほど音を高く、音数を多くする */
+export function playCombo(n: number) {
+  try {
+    const base = 72 + Math.min(n - 2, 10) * 2;
+    const notes = Math.min(2 + Math.floor(n / 2), 6);
+    for (let i = 0; i < notes; i++) {
+      const step = SCALE[i % SCALE.length] + 12 * Math.floor(i / SCALE.length);
+      tone(NOTE(base + step), i * 0.045, 0.16 + i * 0.02, n >= 5 ? "square" : "sine", n >= 5 ? 0.14 : 0.3);
+    }
+    if (n >= 5) noise(0.05, 0.25, 0.1, 5000);
+  } catch {
+    // 音が鳴らなくてもゲームは続ける
+  }
+}
+
 export function vibrate(ms: number | number[]) {
   if (S().settings.vibrate && typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate(ms);
 }
