@@ -3442,18 +3442,91 @@ h3 {
   margin-left: 2px;
 }
 
+.hero-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  background: radial-gradient(120% 50% at 50% 18%, hsla(var(--hue), 70%, 35%, 0.45), transparent 70%);
+  margin: 0 -12px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
 .hd-top {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 12px;
-  border-radius: 16px;
-  background: radial-gradient(circle at 50% 30%, hsla(var(--hue), 80%, 45%, 0.5), transparent 70%);
+  padding: 8px 12px 4px;
+}
+
+.hd-halo {
+  position: absolute;
+  top: 6px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, hsla(var(--hue), 90%, 60%, 0), hsla(var(--hue), 90%, 60%, 0.55), hsla(var(--hue), 90%, 60%, 0), hsla(var(--hue), 90%, 70%, 0.4), hsla(var(--hue), 90%, 60%, 0));
+  filter: blur(14px);
+  animation: haloSpin 9s linear infinite;
+  pointer-events: none;
+}
+
+.hero-page.r5 .hd-halo {
+  background: conic-gradient(from 0deg, #ff5fa2aa, #ffd75eaa, #4cd3ffaa, #7c5cffaa, #ff5fa2aa);
+}
+
+@keyframes haloSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hd-art {
+  position: relative;
+  animation: heroIn 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes heroIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+.hd-nav {
+  position: absolute;
+  top: 100px;
+  width: 40px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.hd-nav.prev {
+  left: 0;
+}
+
+.hd-nav.next {
+  right: 0;
+}
+
+.hd-nav:disabled {
+  opacity: 0.2;
+}
+
+.hd-title {
+  font-size: 12px;
+  color: hsl(var(--hue), 80%, 75%);
+  letter-spacing: 0.1em;
 }
 
 .hd-name {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 900;
 }
 
@@ -4136,4 +4209,9 @@ h3 {
 
 .ex-body small {
   color: var(--muted);
+}
+
+.ex-buy {
+  min-width: 76px;
+  font-variant-numeric: tabular-nums;
 }

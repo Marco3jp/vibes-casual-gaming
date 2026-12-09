@@ -14,7 +14,7 @@ import { BattleView } from "./BattleView";
 import { CHAPTER_CLEAR_GEMS, elemMul, strongAgainst, type StageDef } from "./data";
 import { DUNGEONS } from "./gen";
 import { ElemBadge, HeroCard, heroSpec } from "./HeroCard";
-import { Heroes } from "./Heroes";
+import { HeroPage, Heroes, seeHero } from "./Heroes";
 import {
   CHAPTERS, DUNGEON_STAGES, IDLE_CAP_H, MONSTERS, STAGES, STAMINA_MS, allyTeam, autoTeam, claimIdle, dungeonUsed, enemyTeamOf, hero,
   idlePreview, maxStamina, powerOfOwned, refillCost, refillWithGems, rpg, syncStamina, teamPower, useSsrTicket,
@@ -300,7 +300,8 @@ function Exchange() {
             </div>
             <Btn
               small
-              kind="gold"
+              kind="primary"
+              class="ex-buy"
               disabled={n >= x.limit}
               onClick={() => {
                 if (!pay([{ item: RP.dust, n: x.cost }])) return;
@@ -309,7 +310,7 @@ function Exchange() {
                 grant([x.reward], { title: "交換しました" });
               }}
             >
-              ✨{x.cost}
+              ✨ {x.cost}
             </Btn>
           </div>
         );
@@ -414,6 +415,7 @@ export function RpgScreen({ exit }: { exit: () => void }) {
   const s = useSave();
   const [tab, setTab] = useState<Tab>("adventure");
   const [battle, setBattle] = useState<BattleState | null>(null);
+  const [heroPage, setHeroPage] = useState<{ id: string; ids: string[] } | null>(null);
   const [phase, setPhase] = useState<"fight" | "result">("fight");
   const [speed, setSpeedState] = useState(() => Number(localStorage.getItem("rpg-speed") ?? 2));
   const setSpeed = (n: number) => {
@@ -460,6 +462,14 @@ export function RpgScreen({ exit }: { exit: () => void }) {
       </div>
     );
   }
+  if (heroPage) {
+    const show = (id: string) => (seeHero(id), setHeroPage({ ...heroPage, id }));
+    return (
+      <div class="game-shell rpg">
+        <HeroPage id={heroPage.id} ids={heroPage.ids} onMove={show} onBack={() => setHeroPage(null)} />
+      </div>
+    );
+  }
   return (
     <div class="game-shell rpg">
       <div class="gs-top">
@@ -496,7 +506,7 @@ export function RpgScreen({ exit }: { exit: () => void }) {
         ))}
       </div>
       {tab === "adventure" && <Adventure onBattle={(st2) => open(st2)} />}
-      {tab === "heroes" && <Heroes />}
+      {tab === "heroes" && <Heroes onOpen={(id, ids) => (seeHero(id), setHeroPage({ id, ids }), scrollTo(0, 0))} />}
       {tab === "summon" && <Summon />}
       {tab === "dungeon" && <Dungeon onBattle={(st2, d) => open(st2, d)} />}
       {tab === "exchange" && <Exchange />}
