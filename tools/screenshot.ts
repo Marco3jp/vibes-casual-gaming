@@ -1,0 +1,156 @@
+// ヘッドレス Chromium で主な画面を順に開いて撮る。npm run dev を立てた状態で使う
+// 使い方: npm run headless -- [URL] [保存先ディレクトリ]
+import { mkdirSync } from "node:fs";
+import { launchHeadless } from "./headless";
+
+const url = process.argv[2] ?? "http://localhost:5173/";
+const out = process.argv[3] ?? "shots";
+mkdirSync(out, { recursive: true });
+
+const browser = await launchHeadless();
+const errors: string[] = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 420, height: 860 }, deviceScaleFactor: 1 });
+  page.on("console", (m) => m.type() === "error" && errors.push(`[console] ${m.text()}`));
+  page.on("pageerror", (e) => errors.push(`[pageerror] ${e.message}`));
+  const shot = async (name: string, wait = 600) => {
+    await page.waitForTimeout(wait);
+    await page.screenshot({ path: `${out}/${name}.png` });
+    console.log(`撮影: ${out}/${name}.png`);
+  };
+  const dismiss = async () => {
+    for (const pop of await page.locator(".reward-pop").all()) await pop.click({ timeout: 500 }).catch(() => {});
+    for (const b of await page.getByText("今はいい").all()) await b.click({ timeout: 500 }).catch(() => {});
+  };
+  const click = async (text: string, opt: { exact?: boolean } = {}) => {
+    // 遊んだあとにランダムで出るボーナスの演出やオファーが割り込むので、先に閉じる
+    await dismiss();
+    const loc = page.getByText(text, { exact: opt.exact ?? false }).first();
+    await loc.click({ timeout: 4000 });
+  };
+  const closeTop = async () => {
+    await page.locator(".modal-back").last().click({ position: { x: 5, y: 5 }, timeout: 2000 }).catch(() => {});
+  };
+
+  await page.goto(url);
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(url);
+  await shot("01-welcome", 1200);
+  await click("受け取る");
+  await shot("02-reward-yen", 900);
+  await page.locator(".reward-pop").first().click();
+  await page.waitForTimeout(2000);
+  await shot("03-login");
+  await click("受け取る");
+  await page.waitForTimeout(500);
+  await page.locator(".reward-pop").first().click().catch(() => {});
+  await shot("04-home", 1500);
+  await click("ショップ", { exact: true });
+  await shot("05-shop");
+  await page.locator(".product").first().click();
+  await shot("06-confirm");
+  await closeTop();
+  await click("パス", { exact: true });
+  await shot("07-pass");
+  await click("ミッション", { exact: true });
+  await shot("08-missions");
+  await click("ホーム", { exact: true });
+  await page.waitForTimeout(400);
+  await click("ルーレット");
+  await shot("09-roulette");
+  await click("無料でまわす");
+  await page.waitForTimeout(4800);
+  await shot("10-roulette-result", 300);
+  await page.locator(".reward-pop").first().click().catch(() => {});
+  await closeTop();
+
+  // パズル
+  await dismiss();
+  await page.locator(".game-card").nth(0).click();
+  await shot("11-puzzle-map", 800);
+  await click("をプレイ");
+  await shot("12-puzzle-pre");
+  await click("スタート");
+  await shot("13-puzzle-board", 1200);
+  // 盤面で入れ替えを試す
+  const box = await page.locator("canvas.pz-board").boundingBox();
+  if (box) {
+    for (let k = 0; k < 6; k++) {
+      const x = box.x + (box.width / 8) * (1 + (k % 6)) + 10;
+      const y = box.y + (box.height / 8) * (2 + k) + 10;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + box.width / 8, y, { steps: 4 });
+      await page.mouse.up();
+      await page.waitForTimeout(700);
+    }
+  }
+  await shot("14-puzzle-after", 800);
+  await page.locator(".back").first().click();
+  await page.getByRole("button", { name: "やめる", exact: true }).click();
+  await page.waitForTimeout(400);
+  await page.locator(".back").first().click();
+
+  // サバイバー
+  await dismiss();
+  await page.locator(".game-card").nth(1).click();
+  await shot("15-survivor-lobby", 800);
+  await click("出撃！");
+  await page.waitForTimeout(800);
+  await page.keyboard.down("d");
+  await page.waitForTimeout(3000);
+  await page.keyboard.up("d");
+  await page.keyboard.down("w");
+  await page.waitForTimeout(4000);
+  await page.keyboard.up("w");
+  await shot("16-survivor-run", 200);
+  await page.waitForTimeout(8000);
+  await shot("17-survivor-run2", 200);
+  await page.evaluate(() => (document.querySelector(".lu-card") as HTMLElement | null)?.click());
+  await page.locator(".sv-pause").click();
+  await page.getByRole("button", { name: "あきらめる", exact: true }).click();
+  await shot("18-survivor-result", 1200);
+  await click("ロビーへ");
+  await page.locator(".back").first().click();
+
+  // アルカナ
+  await dismiss();
+  await page.locator(".game-card").nth(2).click();
+  await shot("19-rpg-home", 800);
+  await page.waitForTimeout(1600);
+  await dismiss();
+  await page.locator(".rpg-tabs button").nth(2).click();
+  await shot("20-rpg-summon", 800);
+  await page.evaluate(() => (window as unknown as { __pa: { grant: (r: unknown[], o: unknown) => void } }).__pa.grant([{ item: "acct:gem", n: 5000 }, { item: "rpg:exp3", n: 40 }, { item: "rpg:gold", n: 300000 }], { silent: true }));
+  await page.getByRole("button", { name: /^10連/ }).click();
+  await page.waitForTimeout(2800);
+  await shot("21-rpg-reveal-cards", 100);
+  await page.waitForTimeout(4000);
+  await shot("22-rpg-reveal-done", 200);
+  await click("閉じる");
+  await page.locator(".rpg-tabs button").nth(1).click();
+  await shot("23-rpg-heroes", 600);
+  await page.locator(".hero-card").first().click();
+  await shot("24-rpg-hero-detail", 600);
+  await closeTop();
+  await page.locator(".rpg-tabs button").nth(0).click();
+  await page.locator(".stage-row").first().click();
+  await shot("25-rpg-prebattle", 500);
+  await click("戦う");
+  await shot("26-rpg-battle", 2500);
+  await click("スキップ");
+  await shot("27-rpg-result", 1500);
+  await page.locator(".reward-pop").first().click().catch(() => {});
+  await click("もどる").catch(() => {});
+  await page.locator(".back").first().click().catch(() => {});
+  await page.waitForTimeout(500);
+  await page.locator(".tb-profile").click();
+  await shot("28-profile", 600);
+  await click("素材の図鑑");
+  await shot("29-catalog", 1200);
+} catch (e) {
+  console.log(`止まった: ${(e as Error).message.split("\n")[0]}`);
+} finally {
+  for (const e of errors) console.log(e);
+  await browser.close();
+}

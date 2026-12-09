@@ -1,0 +1,684 @@
+{
+ "levels": 40,
+ "xpPerLevel": 100,
+ "free": [
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   },
+   {
+    "item": "acct:yen",
+    "n": 100
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   },
+   {
+    "item": "acct:yen",
+    "n": 100
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   },
+   {
+    "item": "acct:yen",
+    "n": 100
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 40
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp2",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   },
+   {
+    "item": "acct:yen",
+    "n": 100
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 1
+   }
+  ]
+ ],
+ "premium": [
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 2
+   },
+   {
+    "item": "rpg:ticket",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 2
+   },
+   {
+    "item": "rpg:ticket",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 2
+   },
+   {
+    "item": "rpg:ticket",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:exp3",
+    "n": 5
+   },
+   {
+    "item": "rpg:gold",
+    "n": 20000
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   },
+   {
+    "item": "acct:emblem_box",
+    "n": 2
+   },
+   {
+    "item": "rpg:ticket",
+    "n": 5
+   },
+   {
+    "item": "rpg:ssr_ticket",
+    "n": 1
+   }
+  ]
+ ]
+}

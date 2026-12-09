@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "h_fire_5_0",
+  "name": "ユラ",
+  "title": "紅蓮の槍騎士",
+  "element": "fire",
+  "role": "attacker",
+  "rarity": 5,
+  "base": {
+   "hp": 480,
+   "atk": 60,
+   "def": 30,
+   "spd": 105
+  },
+  "skill": {
+   "name": "フレア・ストライク",
+   "power": 4.3,
+   "extra": "pierce",
+   "desc": "HPの一番低い敵に攻撃力430%のダメージ。防御を35%無視"
+  },
+  "passives": [
+   "crit",
+   "weakhit"
+  ],
+  "seed": "arcana-v1:fire:5:0",
+  "glyph": "†"
+ },
+ {
+  "id": "h_fire_5_1",
+  "name": "レレ",
+  "title": "灼熱の呪術師",
+  "element": "fire",
+  "role": "mage",
+  "rarity": 5,
+  "base": {
+   "hp": 475,
+   "atk": 62,
+   "def": 25,
+   "spd": 104
+  },
+  "skill": {
+   "name": "フレア・ノヴァ",
+   "power": 2,
+   "extra": "burn",
+   "desc": "敵全体に攻撃力200%のダメージ。3ターンのやけど"
+  },
+  "passives": [
+   "first",
+   "crit"
+  ],
+  "seed": "arcana-v1:fire:5:1",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_water_5_0",
+  "name": "シミ",
+  "title": "氷晶の番人",
+  "element": "water",
+  "role": "tank",
+  "rarity": 5,
+  "base": {
+   "hp": 888,
+   "atk": 34,
+   "def": 57,
+   "spd": 93
+  },
+  "skill": {
+   "name": "アクア・ウォール",
+   "power": 0.35,
+   "extra": "teamShield",
+   "desc": "2ターン挑発し、自分に最大HPの35%のシールド。味方全体にもシールド"
+  },
+  "passives": [
+   "first",
+   "drain"
+  ],
+  "seed": "arcana-v1:water:5:0",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_water_5_1",
+  "name": "ラロ",
+  "title": "氷晶の司祭",
+  "element": "water",
+  "role": "healer",
+  "rarity": 5,
+  "base": {
+   "hp": 542,
+   "atk": 47,
+   "def": 33,
+   "spd": 108
+  },
+  "skill": {
+   "name": "アクア・ヒール",
+   "power": 2.4,
+   "extra": "regen",
+   "desc": "味方全体を攻撃力の240%回復。3ターン継続回復"
+  },
+  "passives": [
+   "swift",
+   "endure"
+  ],
+  "seed": "arcana-v1:water:5:1",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_wind_5_0",
+  "name": "イヴク",
+  "title": "天翔の歌姫",
+  "element": "wind",
+  "role": "support",
+  "rarity": 5,
+  "base": {
+   "hp": 600,
+   "atk": 42,
+   "def": 33,
+   "spd": 112
+  },
+  "skill": {
+   "name": "ゲイル・エール",
+   "power": 0.3,
+   "extra": "defDown",
+   "desc": "味方全体の攻撃力+30%（2ターン）とエネルギー+15。敵全体の防御-30%"
+  },
+  "passives": [
+   "first",
+   "swift"
+  ],
+  "seed": "arcana-v1:wind:5:0",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_wind_5_1",
+  "name": "セシュ",
+  "title": "若葉の拳士",
+  "element": "wind",
+  "role": "attacker",
+  "rarity": 5,
+  "base": {
+   "hp": 521,
+   "atk": 67,
+   "def": 27,
+   "spd": 105
+  },
+  "skill": {
+   "name": "ゲイル・スラッシュ",
+   "power": 4.3,
+   "extra": "pierce",
+   "desc": "HPの一番低い敵に攻撃力430%のダメージ。防御を35%無視"
+  },
+  "passives": [
+   "first",
+   "weakhit"
+  ],
+  "seed": "arcana-v1:wind:5:1",
+  "glyph": "†"
+ },
+ {
+  "id": "h_earth_5_0",
+  "name": "アスア",
+  "title": "岩窟の魔導士",
+  "element": "earth",
+  "role": "mage",
+  "rarity": 5,
+  "base": {
+   "hp": 436,
+   "atk": 57,
+   "def": 24,
+   "spd": 96
+  },
+  "skill": {
+   "name": "ガイア・ノヴァ",
+   "power": 2,
+   "extra": "burn",
+   "desc": "敵全体に攻撃力200%のダメージ。3ターンのやけど"
+  },
+  "passives": [
+   "swift",
+   "crit"
+  ],
+  "seed": "arcana-v1:earth:5:0",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_earth_5_1",
+  "name": "イレス",
+  "title": "琥珀の城壁",
+  "element": "earth",
+  "role": "tank",
+  "rarity": 5,
+  "base": {
+   "hp": 849,
+   "atk": 35,
+   "def": 51,
+   "spd": 98
+  },
+  "skill": {
+   "name": "ガイア・フォート",
+   "power": 0.35,
+   "extra": "teamShield",
+   "desc": "2ターン挑発し、自分に最大HPの35%のシールド。味方全体にもシールド"
+  },
+  "passives": [
+   "endure",
+   "fortress"
+  ],
+  "seed": "arcana-v1:earth:5:1",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_light_5_0",
+  "name": "アラク",
+  "title": "白翼の薬師",
+  "element": "light",
+  "role": "healer",
+  "rarity": 5,
+  "base": {
+   "hp": 498,
+   "atk": 45,
+   "def": 34,
+   "spd": 115
+  },
+  "skill": {
+   "name": "ルクス・サンクチュア",
+   "power": 2.4,
+   "extra": "regen",
+   "desc": "味方全体を攻撃力の240%回復。3ターン継続回復"
+  },
+  "passives": [
+   "endure",
+   "swift"
+  ],
+  "seed": "arcana-v1:light:5:0",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_light_5_1",
+  "name": "シディ",
+  "title": "黎明の歌姫",
+  "element": "light",
+  "role": "support",
+  "rarity": 5,
+  "base": {
+   "hp": 600,
+   "atk": 49,
+   "def": 32,
+   "spd": 112
+  },
+  "skill": {
+   "name": "ルクス・ハーモニー",
+   "power": 0.3,
+   "extra": "defDown",
+   "desc": "味方全体の攻撃力+30%（2ターン）とエネルギー+15。敵全体の防御-30%"
+  },
+  "passives": [
+   "swift",
+   "endure"
+  ],
+  "seed": "arcana-v1:light:5:1",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_dark_5_0",
+  "name": "シディア",
+  "title": "深淵の剣士",
+  "element": "dark",
+  "role": "attacker",
+  "rarity": 5,
+  "base": {
+   "hp": 523,
+   "atk": 63,
+   "def": 30,
+   "spd": 105
+  },
+  "skill": {
+   "name": "ノクス・スラッシュ",
+   "power": 4.3,
+   "extra": "pierce",
+   "desc": "HPの一番低い敵に攻撃力430%のダメージ。防御を35%無視"
+  },
+  "passives": [
+   "desperate",
+   "weakhit"
+  ],
+  "seed": "arcana-v1:dark:5:0",
+  "glyph": "†"
+ },
+ {
+  "id": "h_dark_5_1",
+  "name": "カナエル",
+  "title": "深淵の星詠み",
+  "element": "dark",
+  "role": "mage",
+  "rarity": 5,
+  "base": {
+   "hp": 435,
+   "atk": 59,
+   "def": 23,
+   "spd": 95
+  },
+  "skill": {
+   "name": "ノクス・ノヴァ",
+   "power": 2,
+   "extra": "burn",
+   "desc": "敵全体に攻撃力200%のダメージ。3ターンのやけど"
+  },
+  "passives": [
+   "crit",
+   "first"
+  ],
+  "seed": "arcana-v1:dark:5:1",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_fire_4_0",
+  "name": "フィディド",
+  "title": "紅蓮の城壁",
+  "element": "fire",
+  "role": "tank",
+  "rarity": 4,
+  "base": {
+   "hp": 887,
+   "atk": 36,
+   "def": 52,
+   "spd": 98
+  },
+  "skill": {
+   "name": "フレア・ウォール",
+   "power": 0.3,
+   "desc": "2ターン挑発し、自分に最大HPの30%のシールド"
+  },
+  "passives": [
+   "first"
+  ],
+  "seed": "arcana-v1:fire:4:0",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_fire_4_1",
+  "name": "セルト",
+  "title": "緋色の巫女",
+  "element": "fire",
+  "role": "healer",
+  "rarity": 4,
+  "base": {
+   "hp": 549,
+   "atk": 49,
+   "def": 32,
+   "spd": 107
+  },
+  "skill": {
+   "name": "フレア・ブレス",
+   "power": 1.9,
+   "desc": "味方全体を攻撃力の190%回復"
+  },
+  "passives": [
+   "endure"
+  ],
+  "seed": "arcana-v1:fire:4:1",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_fire_4_2",
+  "name": "ミミ",
+  "title": "紅蓮の歌姫",
+  "element": "fire",
+  "role": "support",
+  "rarity": 4,
+  "base": {
+   "hp": 587,
+   "atk": 47,
+   "def": 33,
+   "spd": 115
+  },
+  "skill": {
+   "name": "フレア・ハーモニー",
+   "power": 0.25,
+   "desc": "味方全体の攻撃力+25%（2ターン）とエネルギー+15"
+  },
+  "passives": [
+   "first"
+  ],
+  "seed": "arcana-v1:fire:4:2",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_water_4_0",
+  "name": "ルゼン",
+  "title": "水鏡の槍騎士",
+  "element": "water",
+  "role": "attacker",
+  "rarity": 4,
+  "base": {
+   "hp": 499,
+   "atk": 61,
+   "def": 30,
+   "spd": 106
+  },
+  "skill": {
+   "name": "アクア・ストライク",
+   "power": 3.6,
+   "desc": "HPの一番低い敵に攻撃力360%のダメージ"
+  },
+  "passives": [
+   "desperate"
+  ],
+  "seed": "arcana-v1:water:4:0",
+  "glyph": "†"
+ },
+ {
+  "id": "h_water_4_1",
+  "name": "レロ",
+  "title": "水鏡の魔導士",
+  "element": "water",
+  "role": "mage",
+  "rarity": 4,
+  "base": {
+   "hp": 444,
+   "atk": 62,
+   "def": 25,
+   "spd": 100
+  },
+  "skill": {
+   "name": "アクア・ノヴァ",
+   "power": 1.65,
+   "desc": "敵全体に攻撃力165%のダメージ"
+  },
+  "passives": [
+   "weakhit"
+  ],
+  "seed": "arcana-v1:water:4:1",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_water_4_2",
+  "name": "エディル",
+  "title": "潮騒の守護者",
+  "element": "water",
+  "role": "tank",
+  "rarity": 4,
+  "base": {
+   "hp": 887,
+   "atk": 38,
+   "def": 50,
+   "spd": 89
+  },
+  "skill": {
+   "name": "アクア・ウォール",
+   "power": 0.3,
+   "desc": "2ターン挑発し、自分に最大HPの30%のシールド"
+  },
+  "passives": [
+   "endure"
+  ],
+  "seed": "arcana-v1:water:4:2",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_wind_4_0",
+  "name": "ルロン",
+  "title": "疾風の癒し手",
+  "element": "wind",
+  "role": "healer",
+  "rarity": 4,
+  "base": {
+   "hp": 486,
+   "atk": 43,
+   "def": 30,
+   "spd": 116
+  },
+  "skill": {
+   "name": "ゲイル・ブレス",
+   "power": 1.9,
+   "desc": "味方全体を攻撃力の190%回復"
+  },
+  "passives": [
+   "endure"
+  ],
+  "seed": "arcana-v1:wind:4:0",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_wind_4_1",
+  "name": "ノアス",
+  "title": "疾風の楽士",
+  "element": "wind",
+  "role": "support",
+  "rarity": 4,
+  "base": {
+   "hp": 520,
+   "atk": 48,
+   "def": 36,
+   "spd": 119
+  },
+  "skill": {
+   "name": "ゲイル・ラプソディ",
+   "power": 0.25,
+   "desc": "味方全体の攻撃力+25%（2ターン）とエネルギー+15"
+  },
+  "passives": [
+   "fortress"
+  ],
+  "seed": "arcana-v1:wind:4:1",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_wind_4_2",
+  "name": "ノルン",
+  "title": "天翔の槍騎士",
+  "element": "wind",
+  "role": "attacker",
+  "rarity": 4,
+  "base": {
+   "hp": 525,
+   "atk": 67,
+   "def": 30,
+   "spd": 100
+  },
+  "skill": {
+   "name": "ゲイル・ストライク",
+   "power": 3.6,
+   "desc": "HPの一番低い敵に攻撃力360%のダメージ"
+  },
+  "passives": [
+   "first"
+  ],
+  "seed": "arcana-v1:wind:4:2",
+  "glyph": "†"
+ },
+ {
+  "id": "h_earth_4_0",
+  "name": "ソヴス",
+  "title": "大地の呪術師",
+  "element": "earth",
+  "role": "mage",
+  "rarity": 4,
+  "base": {
+   "hp": 433,
+   "atk": 56,
+   "def": 24,
+   "spd": 95
+  },
+  "skill": {
+   "name": "ガイア・バースト",
+   "power": 1.65,
+   "desc": "敵全体に攻撃力165%のダメージ"
+  },
+  "passives": [
+   "swift"
+  ],
+  "seed": "arcana-v1:earth:4:0",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_earth_4_1",
+  "name": "ミスス",
+  "title": "砂塵の城壁",
+  "element": "earth",
+  "role": "tank",
+  "rarity": 4,
+  "base": {
+   "hp": 820,
+   "atk": 36,
+   "def": 50,
+   "spd": 87
+  },
+  "skill": {
+   "name": "ガイア・ウォール",
+   "power": 0.3,
+   "desc": "2ターン挑発し、自分に最大HPの30%のシールド"
+  },
+  "passives": [
+   "fortress"
+  ],
+  "seed": "arcana-v1:earth:4:1",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_earth_4_2",
+  "name": "レディ",
+  "title": "琥珀の巫女",
+  "element": "earth",
+  "role": "healer",
+  "rarity": 4,
+  "base": {
+   "hp": 493,
+   "atk": 48,
+   "def": 31,
+   "spd": 110
+  },
+  "skill": {
+   "name": "ガイア・サンクチュア",
+   "power": 1.9,
+   "desc": "味方全体を攻撃力の190%回復"
+  },
+  "passives": [
+   "fortress"
+  ],
+  "seed": "arcana-v1:earth:4:2",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_light_4_0",
+  "name": "エディエル",
+  "title": "白翼の軍師",
+  "element": "light",
+  "role": "support",
+  "rarity": 4,
+  "base": {
+   "hp": 555,
+   "atk": 47,
+   "def": 34,
+   "spd": 116
+  },
+  "skill": {
+   "name": "ルクス・エール",
+   "power": 0.25,
+   "desc": "味方全体の攻撃力+25%（2ターン）とエネルギー+15"
+  },
+  "passives": [
+   "first"
+  ],
+  "seed": "arcana-v1:light:4:0",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_light_4_1",
+  "name": "クナリア",
+  "title": "聖光の槍騎士",
+  "element": "light",
+  "role": "attacker",
+  "rarity": 4,
+  "base": {
+   "hp": 554,
+   "atk": 61,
+   "def": 29,
+   "spd": 98
+  },
+  "skill": {
+   "name": "ルクス・ブレイド",
+   "power": 3.6,
+   "desc": "HPの一番低い敵に攻撃力360%のダメージ"
+  },
+  "passives": [
+   "desperate"
+  ],
+  "seed": "arcana-v1:light:4:1",
+  "glyph": "†"
+ },
+ {
+  "id": "h_light_4_2",
+  "name": "イミア",
+  "title": "陽光の呪術師",
+  "element": "light",
+  "role": "mage",
+  "rarity": 4,
+  "base": {
+   "hp": 485,
+   "atk": 59,
+   "def": 24,
+   "spd": 94
+  },
+  "skill": {
+   "name": "ルクス・レイン",
+   "power": 1.65,
+   "desc": "敵全体に攻撃力165%のダメージ"
+  },
+  "passives": [
+   "swift"
+  ],
+  "seed": "arcana-v1:light:4:2",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_dark_4_0",
+  "name": "ルゼリア",
+  "title": "冥府の重騎士",
+  "element": "dark",
+  "role": "tank",
+  "rarity": 4,
+  "base": {
+   "hp": 794,
+   "atk": 38,
+   "def": 58,
+   "spd": 94
+  },
+  "skill": {
+   "name": "ノクス・フォート",
+   "power": 0.3,
+   "desc": "2ターン挑発し、自分に最大HPの30%のシールド"
+  },
+  "passives": [
+   "drain"
+  ],
+  "seed": "arcana-v1:dark:4:0",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_dark_4_1",
+  "name": "アシュ",
+  "title": "宵闇の癒し手",
+  "element": "dark",
+  "role": "healer",
+  "rarity": 4,
+  "base": {
+   "hp": 484,
+   "atk": 49,
+   "def": 29,
+   "spd": 109
+  },
+  "skill": {
+   "name": "ノクス・サンクチュア",
+   "power": 1.9,
+   "desc": "味方全体を攻撃力の190%回復"
+  },
+  "passives": [
+   "endure"
+  ],
+  "seed": "arcana-v1:dark:4:1",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_dark_4_2",
+  "name": "ラリア",
+  "title": "深淵の楽士",
+  "element": "dark",
+  "role": "support",
+  "rarity": 4,
+  "base": {
+   "hp": 545,
+   "atk": 45,
+   "def": 35,
+   "spd": 118
+  },
+  "skill": {
+   "name": "ノクス・ハーモニー",
+   "power": 0.25,
+   "desc": "味方全体の攻撃力+25%（2ターン）とエネルギー+15"
+  },
+  "passives": [
+   "swift"
+  ],
+  "seed": "arcana-v1:dark:4:2",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_fire_3_0",
+  "name": "ルシュネ",
+  "title": "緋色の槍騎士",
+  "element": "fire",
+  "role": "attacker",
+  "rarity": 3,
+  "base": {
+   "hp": 521,
+   "atk": 62,
+   "def": 28,
+   "spd": 102
+  },
+  "skill": {
+   "name": "フレア・ブレイド",
+   "power": 3,
+   "desc": "HPの一番低い敵に攻撃力300%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:fire:3:0",
+  "glyph": "†"
+ },
+ {
+  "id": "h_fire_3_1",
+  "name": "ソナ",
+  "title": "紅蓮の賢者",
+  "element": "fire",
+  "role": "mage",
+  "rarity": 3,
+  "base": {
+   "hp": 455,
+   "atk": 58,
+   "def": 26,
+   "spd": 103
+  },
+  "skill": {
+   "name": "フレア・ノヴァ",
+   "power": 1.35,
+   "desc": "敵全体に攻撃力135%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:fire:3:1",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_fire_3_2",
+  "name": "イヴラ",
+  "title": "灼熱の城壁",
+  "element": "fire",
+  "role": "tank",
+  "rarity": 3,
+  "base": {
+   "hp": 884,
+   "atk": 34,
+   "def": 58,
+   "spd": 95
+  },
+  "skill": {
+   "name": "フレア・ウォール",
+   "power": 0.25,
+   "desc": "2ターン挑発し、自分に最大HPの25%のシールド"
+  },
+  "passives": [],
+  "seed": "arcana-v1:fire:3:2",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_water_3_0",
+  "name": "ヴィロ",
+  "title": "蒼海の薬師",
+  "element": "water",
+  "role": "healer",
+  "rarity": 3,
+  "base": {
+   "hp": 511,
+   "atk": 42,
+   "def": 31,
+   "spd": 109
+  },
+  "skill": {
+   "name": "アクア・ヒール",
+   "power": 1.5,
+   "desc": "味方全体を攻撃力の150%回復"
+  },
+  "passives": [],
+  "seed": "arcana-v1:water:3:0",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_water_3_1",
+  "name": "ラアア",
+  "title": "氷晶の踊り子",
+  "element": "water",
+  "role": "support",
+  "rarity": 3,
+  "base": {
+   "hp": 585,
+   "atk": 45,
+   "def": 36,
+   "spd": 121
+  },
+  "skill": {
+   "name": "アクア・ハーモニー",
+   "power": 0.2,
+   "desc": "味方全体の攻撃力+20%（2ターン）とエネルギー+15"
+  },
+  "passives": [],
+  "seed": "arcana-v1:water:3:1",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_water_3_2",
+  "name": "ユル",
+  "title": "潮騒の狩人",
+  "element": "water",
+  "role": "attacker",
+  "rarity": 3,
+  "base": {
+   "hp": 527,
+   "atk": 62,
+   "def": 28,
+   "spd": 109
+  },
+  "skill": {
+   "name": "アクア・ブレイド",
+   "power": 3,
+   "desc": "HPの一番低い敵に攻撃力300%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:water:3:2",
+  "glyph": "†"
+ },
+ {
+  "id": "h_wind_3_0",
+  "name": "ミロ",
+  "title": "疾風の魔導士",
+  "element": "wind",
+  "role": "mage",
+  "rarity": 3,
+  "base": {
+   "hp": 425,
+   "atk": 55,
+   "def": 24,
+   "spd": 103
+  },
+  "skill": {
+   "name": "ゲイル・ノヴァ",
+   "power": 1.35,
+   "desc": "敵全体に攻撃力135%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:wind:3:0",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_wind_3_1",
+  "name": "オンン",
+  "title": "若葉の番人",
+  "element": "wind",
+  "role": "tank",
+  "rarity": 3,
+  "base": {
+   "hp": 854,
+   "atk": 34,
+   "def": 54,
+   "spd": 90
+  },
+  "skill": {
+   "name": "ゲイル・フォート",
+   "power": 0.25,
+   "desc": "2ターン挑発し、自分に最大HPの25%のシールド"
+  },
+  "passives": [],
+  "seed": "arcana-v1:wind:3:1",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_wind_3_2",
+  "name": "ソス",
+  "title": "疾風の癒し手",
+  "element": "wind",
+  "role": "healer",
+  "rarity": 3,
+  "base": {
+   "hp": 556,
+   "atk": 45,
+   "def": 34,
+   "spd": 105
+  },
+  "skill": {
+   "name": "ゲイル・サンクチュア",
+   "power": 1.5,
+   "desc": "味方全体を攻撃力の150%回復"
+  },
+  "passives": [],
+  "seed": "arcana-v1:wind:3:2",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_earth_3_0",
+  "name": "リロネ",
+  "title": "岩窟の歌姫",
+  "element": "earth",
+  "role": "support",
+  "rarity": 3,
+  "base": {
+   "hp": 597,
+   "atk": 50,
+   "def": 36,
+   "spd": 119
+  },
+  "skill": {
+   "name": "ガイア・ラプソディ",
+   "power": 0.2,
+   "desc": "味方全体の攻撃力+20%（2ターン）とエネルギー+15"
+  },
+  "passives": [],
+  "seed": "arcana-v1:earth:3:0",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_earth_3_1",
+  "name": "ジゼ",
+  "title": "大地の拳士",
+  "element": "earth",
+  "role": "attacker",
+  "rarity": 3,
+  "base": {
+   "hp": 507,
+   "atk": 65,
+   "def": 30,
+   "spd": 110
+  },
+  "skill": {
+   "name": "ガイア・ブレイド",
+   "power": 3,
+   "desc": "HPの一番低い敵に攻撃力300%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:earth:3:1",
+  "glyph": "†"
+ },
+ {
+  "id": "h_earth_3_2",
+  "name": "ユシュク",
+  "title": "岩窟の賢者",
+  "element": "earth",
+  "role": "mage",
+  "rarity": 3,
+  "base": {
+   "hp": 439,
+   "atk": 57,
+   "def": 24,
+   "spd": 96
+  },
+  "skill": {
+   "name": "ガイア・バースト",
+   "power": 1.35,
+   "desc": "敵全体に攻撃力135%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:earth:3:2",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_light_3_0",
+  "name": "ティララ",
+  "title": "黎明の城壁",
+  "element": "light",
+  "role": "tank",
+  "rarity": 3,
+  "base": {
+   "hp": 907,
+   "atk": 34,
+   "def": 53,
+   "spd": 97
+  },
+  "skill": {
+   "name": "ルクス・ガード",
+   "power": 0.25,
+   "desc": "2ターン挑発し、自分に最大HPの25%のシールド"
+  },
+  "passives": [],
+  "seed": "arcana-v1:light:3:0",
+  "glyph": "◆"
+ },
+ {
+  "id": "h_light_3_1",
+  "name": "ミゼラ",
+  "title": "陽光の司祭",
+  "element": "light",
+  "role": "healer",
+  "rarity": 3,
+  "base": {
+   "hp": 489,
+   "atk": 47,
+   "def": 31,
+   "spd": 107
+  },
+  "skill": {
+   "name": "ルクス・サンクチュア",
+   "power": 1.5,
+   "desc": "味方全体を攻撃力の150%回復"
+  },
+  "passives": [],
+  "seed": "arcana-v1:light:3:1",
+  "glyph": "✚"
+ },
+ {
+  "id": "h_light_3_2",
+  "name": "ラディラ",
+  "title": "聖光の踊り子",
+  "element": "light",
+  "role": "support",
+  "rarity": 3,
+  "base": {
+   "hp": 567,
+   "atk": 49,
+   "def": 37,
+   "spd": 115
+  },
+  "skill": {
+   "name": "ルクス・ラプソディ",
+   "power": 0.2,
+   "desc": "味方全体の攻撃力+20%（2ターン）とエネルギー+15"
+  },
+  "passives": [],
+  "seed": "arcana-v1:light:3:2",
+  "glyph": "♪"
+ },
+ {
+  "id": "h_dark_3_0",
+  "name": "オンク",
+  "title": "宵闇の拳士",
+  "element": "dark",
+  "role": "attacker",
+  "rarity": 3,
+  "base": {
+   "hp": 494,
+   "atk": 60,
+   "def": 28,
+   "spd": 108
+  },
+  "skill": {
+   "name": "ノクス・ブレイド",
+   "power": 3,
+   "desc": "HPの一番低い敵に攻撃力300%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:dark:3:0",
+  "glyph": "†"
+ },
+ {
+  "id": "h_dark_3_1",
+  "name": "イナス",
+  "title": "月影の星詠み",
+  "element": "dark",
+  "role": "mage",
+  "rarity": 3,
+  "base": {
+   "hp": 472,
+   "atk": 60,
+   "def": 23,
+   "spd": 94
+  },
+  "skill": {
+   "name": "ノクス・レイン",
+   "power": 1.35,
+   "desc": "敵全体に攻撃力135%のダメージ"
+  },
+  "passives": [],
+  "seed": "arcana-v1:dark:3:1",
+  "glyph": "✧"
+ },
+ {
+  "id": "h_dark_3_2",
+  "name": "イミン",
+  "title": "宵闇の城壁",
+  "element": "dark",
+  "role": "tank",
+  "rarity": 3,
+  "base": {
+   "hp": 825,
+   "atk": 35,
+   "def": 57,
+   "spd": 98
+  },
+  "skill": {
+   "name": "ノクス・フォート",
+   "power": 0.25,
+   "desc": "2ターン挑発し、自分に最大HPの25%のシールド"
+  },
+  "passives": [],
+  "seed": "arcana-v1:dark:3:2",
+  "glyph": "◆"
+ }
+]

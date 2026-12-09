@@ -1,0 +1,552 @@
+import { useEffect, useRef, useState } from "preact/hooks";
+import { Icon } from "../../art/Art";
+import { play, vibrate } from "../../core/audio";
+import { count, grant, pay, toast } from "../../core/economy";
+import { GEM, YEN, type Reward } from "../../core/items";
+import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
+import { product } from "../../core/shop";
+import { S, commit, useSave } from "../../core/store";
+import { fmtMinSec } from "../../core/time";
+import { confetti, moneyRain } from "../../ui/fx";
+import { Sheet, closeModal, openModal } from "../../ui/modal";
+import { confirmBuy } from "../../ui/popups";
+import { Btn, RewardRow } from "../../ui/widgets";
+import { vipLevel, vipPerks } from "../../content/common";
+import { CHARS, DTYPE_NAME, ENEMIES, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
+import { advantage } from "./gen";
+import { SV } from "./items";
+import { glowSprite, render } from "./render";
+import { World, xpNeed, type Choice } from "./sim";
+import { STAGES, sv } from "./state";
+
+const REVIVE_GEMS = 50;
+
+function ShapeIcon({ shape, hue, size = 40 }: { shape: string; hue: number; size?: number }) {
+  const spr = glowSprite(shape, hue, size * 0.28, 62);
+  return <img src={spr.toDataURL()} width={size} height={size} />;
+}
+
+function ChoiceIcon({ c }: { c: Choice }) {
+  if (c.kind === "weapon" || c.kind === "evo") {
+    const shape = { bolt: "tri", orbit: "diamond", aura: "circle", laser: "diamond", chain: "star", missile: "tri", nova: "hex", boomerang: "star" }[c.id] ?? "circle";
+    return <ShapeIcon shape={shape} hue={c.hue} size={48} />;
+  }
+  return <span style={{ fontSize: "34px" }}>{c.icon}</span>;
+}
+
+function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolean, dash: boolean) => void; exit: () => void }) {
+  const s = useSave();
+  const st = sv();
+  const [stageId, setStageId] = useState(Math.min(STAGES.length, (Math.max(0, ...Object.keys(st.cleared).map(Number)) || 0) + 1));
+  const [hard, setHard] = useState(false);
+  const [dash, setDash] = useState(false);
+  const stage = STAGES[stageId - 1];
+  const unlocked = (id: number) => id === 1 || !!st.cleared[id - 1];
+  const adv = advantage(stage);
+  const coins = s.inv[SV.coin] ?? 0;
+  const buyMeta = (id: string) => {
+    const m = META.find((x) => x.id === id)!;
+    const lv = st.meta[id] ?? 0;
+    if (lv >= m.max) return;
+    if (!pay([{ item: SV.coin, n: metaCost(m, lv) }])) return;
+    st.meta[id] = lv + 1;
+    play("levelup");
+    commit();
+  };
+  const unlockChar = (c: CharDef) => {
+    if (count(SV.charTicket) > 0) {
+      openModal(() => (
+        <Sheet title={`${c.name} を解放`}>
+          <div class="col gap">
+            <Btn kind="gold" onClick={() => pay([{ item: SV.charTicket, n: 1 }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
+              🎟️ キャラ解放チケットを使う
+            </Btn>
+            <Btn kind="primary" onClick={() => pay([{ item: SV.coin, n: c.cost }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
+              🪙 {c.cost.toLocaleString("ja-JP")} で解放
+            </Btn>
+          </div>
+        </Sheet>
+      ));
+      return;
+    }
+    if (pay([{ item: SV.coin, n: c.cost }])) {
+      st.chars.push(c.id);
+      st.char = c.id;
+      play("levelup");
+      commit();
+    }
+  };
+  const metaTotal = Object.values(st.meta).reduce((a, b) => a + b, 0);
+  return (
+    <div class="game-shell survivor">
+      <div class="gs-top">
+        <button class="back" onClick={exit}>
+          ←
+        </button>
+        <span class="gs-title">🔺 ネオンサバイバー</span>
+        <span class="gs-sub">
+          <Icon icon="geo:coin:180" size={16} /> {coins.toLocaleString("ja-JP")}
+        </span>
+      </div>
+      <div class="sv-stages">
+        {STAGES.map((x) => (
+          <button class={`sv-stage ${x.id === stageId ? "on" : ""} ${unlocked(x.id) ? "" : "locked"}`} style={{ "--hue": x.hue }} disabled={!unlocked(x.id)} onClick={() => setStageId(x.id)}>
+            <b>{x.id}</b>
+            <small>{x.name}</small>
+            {st.cleared[x.id] ? <span class="sv-clear">{st.cleared[x.id] >= 2 ? "👑" : "✔"}</span> : null}
+          </button>
+        ))}
+      </div>
+      <div class="sv-stage-info" style={{ "--hue": stage.hue }}>
+        <div class="si-name">
+          ステージ{stage.id} {stage.name}
+        </div>
+        <div class="si-enemies">
+          {stage.featured.map((id) => {
+            const e = ENEMIES.find((x) => x.id === id)!;
+            return (
+              <div class="si-enemy">
+                <ShapeIcon shape={e.shape} hue={e.hue} size={34} />
+                <div>
+                  <b>{e.name}</b>
+                  <small>{e.hint}</small>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div class="si-adv">
+          {adv.good.length > 0 && <span class="good">有利: {adv.good.map((d) => DTYPE_NAME[d]).join("・")}</span>}
+          {adv.bad.length > 0 && <span class="bad">不利: {adv.bad.map((d) => DTYPE_NAME[d]).join("・")}</span>}
+        </div>
+        <div class="si-boss">
+          ボス: {stage.boss.name}（4:00 に出現）　{st.best[stage.id] ? `最高 ${fmtMinSec(st.best[stage.id] * 1000)}` : ""}
+        </div>
+        {st.cleared[stage.id] ? (
+          <label class="si-hard">
+            <input type="checkbox" checked={hard} onChange={(e) => setHard((e.target as HTMLInputElement).checked)} /> ハードモード（敵が強い・報酬3倍）
+          </label>
+        ) : null}
+      </div>
+
+      <h3 class="sv-h">キャラ</h3>
+      <div class="sv-chars">
+        {CHARS.map((c) => {
+          const own = st.chars.includes(c.id);
+          const w = WEAPONS.find((x) => x.id === c.weapon)!;
+          return (
+            <button class={`sv-char ${st.char === c.id ? "on" : ""} ${own ? "" : "locked"}`} onClick={() => (own ? ((st.char = c.id), commit()) : unlockChar(c))}>
+              <ShapeIcon shape={c.shape} hue={c.hue} size={44} />
+              <b>{c.name}</b>
+              <small>{w.name}</small>
+              <small class="muted">{c.bonusText}</small>
+              {!own && <span class="sv-cost">🪙{c.cost.toLocaleString("ja-JP")}</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      <h3 class="sv-h">
+        パワーアップ <span class="muted small">合計Lv{metaTotal}</span>
+      </h3>
+      <div class="sv-meta">
+        {META.map((m) => {
+          const lv = st.meta[m.id] ?? 0;
+          const max = lv >= m.max;
+          const cost = metaCost(m, lv);
+          return (
+            <button class={`sv-m ${max ? "max" : ""} ${!max && coins >= cost ? "can" : ""}`} onClick={() => buyMeta(m.id)}>
+              <span class="m-ic">{m.icon}</span>
+              <b>{m.name}</b>
+              <small>{m.text(lv)}</small>
+              <div class="m-pips">
+                {Array.from({ length: m.max }, (_, i) => (
+                  <i class={i < lv ? "on" : ""} />
+                ))}
+              </div>
+              <span class="m-cost">{max ? "MAX" : `🪙${cost.toLocaleString("ja-JP")}`}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div class="sv-items">
+        <span>
+          <Icon icon="geo:core:170" size={20} /> 復活コア ×{count(SV.revive)}
+        </span>
+        <span>🎲 リロール ×{count(SV.reroll)}</span>
+        <label>
+          <input type="checkbox" checked={dash} disabled={count(SV.dash) === 0} onChange={(e) => setDash((e.target as HTMLInputElement).checked)} /> ⚡スタートダッシュ（×{count(SV.dash)}）
+        </label>
+        <Btn small kind="pink" onClick={() => confirmBuy(product("survivor.coins")!)}>
+          🪙 コインパック
+        </Btn>
+      </div>
+      <div class="pz-cta">
+        <Btn kind="green" onClick={() => onStart(stage, hard, dash && pay([{ item: SV.dash, n: 1 }]))}>
+          出撃！
+        </Btn>
+      </div>
+    </div>
+  );
+}
+
+interface RunEnd {
+  clear: boolean;
+  stage: SurvivorStage;
+  hard: boolean;
+  time: number;
+  kills: number;
+  level: number;
+  coins: number;
+  yen: number;
+}
+
+function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean; dash: boolean; onEnd: (r: RunEnd) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const worldRef = useRef<World | null>(null);
+  const [, setTick] = useState(0);
+  const [choices, setChoices] = useState<Choice[] | null>(null);
+  const [dead, setDead] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const revives = useRef(0);
+  const ended = useRef(false);
+  const st = sv();
+  const char = CHARS.find((c) => c.id === st.char) ?? CHARS[0];
+
+  useEffect(() => {
+    const w = new World({ stage, char, meta: st.meta, seed: Date.now() & 0xffffff, dash, hard });
+    worldRef.current = w;
+    const canvas = ref.current!;
+    const ctx = canvas.getContext("2d")!;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const resize = () => {
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+    };
+    resize();
+    addEventListener("resize", resize);
+    const keys = new Set<string>();
+    const kd = (e: KeyboardEvent) => keys.add(e.key.toLowerCase());
+    const ku = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase());
+    addEventListener("keydown", kd);
+    addEventListener("keyup", ku);
+    let stick: { ox: number; oy: number; x: number; y: number } | null = null;
+    const pd = (e: PointerEvent) => {
+      stick = { ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
+    };
+    const pm = (e: PointerEvent) => {
+      if (stick) {
+        stick.x = e.clientX;
+        stick.y = e.clientY;
+      }
+    };
+    const pu = () => (stick = null);
+    canvas.addEventListener("pointerdown", pd);
+    canvas.addEventListener("pointermove", pm);
+    canvas.addEventListener("pointerup", pu);
+    canvas.addEventListener("pointercancel", pu);
+    let raf = 0;
+    let last = performance.now();
+    let acc = 0;
+    let hudT = 0;
+    const lastSfx: Record<string, number> = {};
+    const frame = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      let mx = 0;
+      let my = 0;
+      if (keys.has("a") || keys.has("arrowleft")) mx -= 1;
+      if (keys.has("d") || keys.has("arrowright")) mx += 1;
+      if (keys.has("w") || keys.has("arrowup")) my -= 1;
+      if (keys.has("s") || keys.has("arrowdown")) my += 1;
+      if (stick) {
+        const dx = stick.x - stick.ox;
+        const dy = stick.y - stick.oy;
+        const d = Math.hypot(dx, dy);
+        if (d > 4) {
+          mx = (dx / d) * Math.min(1, d / 40);
+          my = (dy / d) * Math.min(1, d / 40);
+        }
+      }
+      if (!pausedRef.current && w.state === "play" && w.pendingLevels === 0 && w.pendingChests === 0) {
+        acc += dt;
+        while (acc >= 1 / 60) {
+          w.step(1 / 60, mx, my);
+          acc -= 1 / 60;
+        }
+      } else acc = 0;
+      for (const name of new Set(w.sfxQueue)) {
+        const gap = name === "shoot" ? 0.12 : name === "pickup" ? 0.05 : name === "hit" ? 0.15 : 0;
+        if (now / 1000 - (lastSfx[name] ?? 0) >= gap) {
+          play(name);
+          lastSfx[name] = now / 1000;
+          if (name === "hit") vibrate(20);
+          if (name === "yen") moneyRain("💴", 10);
+        }
+      }
+      w.sfxQueue.length = 0;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      render(ctx, w, canvas.clientWidth, canvas.clientHeight, char.shape, char.hue);
+      if (stick) {
+        const rc = canvas.getBoundingClientRect();
+        const ox = stick.ox - rc.left;
+        const oy = stick.oy - rc.top;
+        ctx.strokeStyle = "rgba(255,255,255,0.25)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(ox, oy, 40, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.35)";
+        ctx.beginPath();
+        const dx = stick.x - stick.ox;
+        const dy = stick.y - stick.oy;
+        const d = Math.min(40, Math.hypot(dx, dy));
+        const a = Math.atan2(dy, dx);
+        ctx.arc(ox + Math.cos(a) * d, oy + Math.sin(a) * d, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (now - hudT > 100) {
+        hudT = now;
+        setTick((x) => x + 1);
+      }
+      if ((w.pendingLevels > 0 || w.pendingChests > 0) && !choiceOpen.current) {
+        choiceOpen.current = true;
+        setChoices(w.choices(3 + (w.pendingChests > 0 ? 0 : 0)));
+      }
+      if (w.state === "dead" && !deadOpen.current) {
+        deadOpen.current = true;
+        setDead(true);
+        play("lose");
+      }
+      if (w.state === "clear" && !ended.current) {
+        ended.current = true;
+        setTimeout(() => finish(true), 900);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("resize", resize);
+      removeEventListener("keydown", kd);
+      removeEventListener("keyup", ku);
+    };
+  }, []);
+  const choiceOpen = useRef(false);
+  const deadOpen = useRef(false);
+
+  const finish = (clear: boolean) => {
+    const w = worldRef.current!;
+    onEnd({ clear, stage, hard, time: w.t, kills: w.kills, level: w.level, coins: w.coins, yen: w.yen });
+  };
+
+  const pickChoice = (c: Choice) => {
+    const w = worldRef.current!;
+    w.pick(c);
+    play(c.kind === "evo" ? "reveal5" : "tap");
+    if (c.kind === "evo") confetti(60);
+    choiceOpen.current = false;
+    setChoices(null);
+  };
+
+  const reroll = () => {
+    const w = worldRef.current!;
+    if (count(SV.reroll) > 0 ? pay([{ item: SV.reroll, n: 1 }]) : pay([{ item: GEM, n: 10 }])) setChoices(w.choices(3));
+  };
+
+  const revive = (useItem: boolean) => {
+    const price = REVIVE_GEMS * (revives.current + 1);
+    if (useItem ? !pay([{ item: SV.revive, n: 1 }]) : !pay([{ item: GEM, n: price }])) return;
+    revives.current++;
+    worldRef.current!.revive();
+    deadOpen.current = false;
+    setDead(false);
+  };
+
+  const w = worldRef.current;
+  const timeLeft = w ? stage.bossAt - w.t : stage.bossAt;
+  return (
+    <div class="sv-run">
+      <canvas ref={ref} class="sv-canvas" />
+      {w && (
+        <div class="sv-hud">
+          <div class="sv-xp">
+            <div style={{ width: `${(w.xp / xpNeed(w.level)) * 100}%` }} />
+            <span>Lv{w.level}</span>
+          </div>
+          <div class="sv-row">
+            <span class="sv-time">{w.bossSpawned ? "⚠ BOSS" : fmtMinSec(timeLeft * 1000)}</span>
+            <span>💀{w.kills}</span>
+            <span>🪙{w.coins}</span>
+            {w.yen > 0 && <span class="yen">¥{w.yen}</span>}
+            <button class="sv-pause" onClick={() => ((pausedRef.current = !paused), setPaused(!paused))}>
+              {paused ? "▶" : "❚❚"}
+            </button>
+          </div>
+          <div class="sv-hp">
+            <div style={{ width: `${(Math.max(0, w.hp) / w.maxHp) * 100}%` }} />
+            <span>
+              {Math.ceil(Math.max(0, w.hp))}/{w.maxHp}
+            </span>
+          </div>
+          {w.boss && !w.boss.dead && (
+            <div class="sv-bossbar">
+              <span>{stage.boss.name}</span>
+              <div style={{ width: `${(w.boss.hp / w.boss.maxHp) * 100}%` }} />
+            </div>
+          )}
+          <div class="sv-slots">
+            {w.weapons.map((x) => (
+              <span class={x.evo ? "evo" : ""} style={{ "--hue": WEAPONS.find((d) => d.id === x.id)!.hue }}>
+                {x.evo ? "✦" : x.lv}
+              </span>
+            ))}
+            {Object.entries(w.passives).map(([id, lv]) => (
+              <span class="ps">
+                {PASSIVES.find((p) => p.id === id)!.icon}
+                {lv}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      {choices && (
+        <div class="sv-levelup">
+          <div class="lu-title">{w && w.pendingChests > 0 ? "📦 宝箱！" : "LEVEL UP!"}</div>
+          {choices.map((c) => (
+            <button class={`lu-card ${c.kind}`} onClick={() => pickChoice(c)}>
+              <ChoiceIcon c={c} />
+              <div>
+                <b>
+                  {c.name} {c.kind === "evo" ? "" : c.lv > 1 ? `Lv${c.lv}` : c.kind === "heal" || c.kind === "coin" ? "" : "NEW"}
+                </b>
+                <small>{c.desc}</small>
+              </div>
+            </button>
+          ))}
+          <button class="lu-reroll" onClick={reroll}>
+            🎲 引き直す（{count(SV.reroll) > 0 ? `リロール×${count(SV.reroll)}` : "💎10"}）
+          </button>
+        </div>
+      )}
+      {paused && !choices && (
+        <div class="sv-levelup">
+          <div class="lu-title">一時停止</div>
+          <Btn kind="green" onClick={() => ((pausedRef.current = false), setPaused(false))}>
+            再開
+          </Btn>
+          <Btn kind="danger" onClick={() => ((ended.current = true), finish(false))}>
+            あきらめる
+          </Btn>
+        </div>
+      )}
+      {dead && (
+        <div class="sv-levelup dead">
+          <div class="lu-title">💥 やられた！</div>
+          {w?.boss && !w.boss.dead && <div class="cont-hype">ボスのHPはあと {Math.round((w.boss.hp / w.boss.maxHp) * 100)}%！</div>}
+          <div class="col gap">
+            {count(SV.revive) > 0 && (
+              <Btn kind="green" onClick={() => revive(true)}>
+                💠 復活コアで復活（{count(SV.revive)}）
+              </Btn>
+            )}
+            <Btn kind="gold" onClick={() => revive(false)}>
+              💎{REVIVE_GEMS * (revives.current + 1)} で復活
+            </Btn>
+            <button class="link" onClick={() => ((ended.current = true), finish(false))}>
+              結果を見る
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
+  const st = sv();
+  const [doubled, setDoubled] = useState(false);
+  const greed = 1 + (st.meta.greed ?? 0) * 0.12 + vipPerks(vipLevel(S().spent)).coinBonus;
+  const mult = (r.hard ? 3 : 1) * (r.clear ? 1.5 : 1);
+  const base = Math.round((r.coins + r.kills * 0.6 + r.time * 0.8) * greed * mult * (1 + r.stage.id * 0.15));
+  const [rewards] = useState<Reward[]>(() => {
+    const out: Reward[] = [{ item: SV.coin, n: base }];
+    const prev = st.cleared[r.stage.id] ?? 0;
+    const tier = r.hard ? 2 : 1;
+    if (r.clear && prev < tier) {
+      out.push({ item: GEM, n: r.hard ? 100 : 50 });
+      const yen = r.hard ? { 3: 300, 6: 500, 8: 1000 }[r.stage.id] : { 3: 100, 6: 200, 8: 500 }[r.stage.id];
+      if (yen) out.push({ item: YEN, n: yen });
+    }
+    if (r.yen) out.push({ item: YEN, n: r.yen });
+    return out;
+  });
+  useEffect(() => {
+    const prev = st.cleared[r.stage.id] ?? 0;
+    if (r.clear) st.cleared[r.stage.id] = Math.max(prev, r.hard ? 2 : 1);
+    st.best[r.stage.id] = Math.max(st.best[r.stage.id] ?? 0, Math.round(r.time));
+    commit();
+    track("survivor.kills", r.kills);
+    track("survivor.minutes", Math.floor(r.time / 60));
+    if (r.clear) {
+      track("survivor.clear");
+      trackMax("survivor.stage", r.stage.id);
+      confetti(150);
+      play("win");
+    } else startOffer("offer.survivor", 30 * 60_000);
+    trackMax("survivor.level", r.level);
+    reportPlay("survivor", { win: r.clear, xp: 20 + Math.floor(r.time / 15) });
+    const yen = rewards.some((x) => x.item === YEN);
+    grant(rewards, { silent: !yen, title: r.clear ? "ステージクリア報酬" : "獲得報酬" });
+  }, []);
+  const double = () => {
+    if (!pay([{ item: GEM, n: 30 }])) return;
+    grant([{ item: SV.coin, n: base }], { title: "コイン2倍！" });
+    setDoubled(true);
+  };
+  return (
+    <div class="game-shell survivor">
+      <div class={`pz-result ${r.clear ? "win" : "lose"}`}>
+        <div class="res-title">{r.clear ? "ステージクリア！" : "ゲームオーバー"}</div>
+        <div class="res-stage">
+          ステージ{r.stage.id} {r.stage.name}
+          {r.hard ? "（ハード）" : ""}
+        </div>
+        <div class="sv-res-grid">
+          <div>
+            <small>生存時間</small>
+            <b>{fmtMinSec(r.time * 1000)}</b>
+          </div>
+          <div>
+            <small>撃破</small>
+            <b>{r.kills.toLocaleString("ja-JP")}</b>
+          </div>
+          <div>
+            <small>レベル</small>
+            <b>{r.level}</b>
+          </div>
+        </div>
+        <RewardRow rewards={rewards} size={30} />
+        {!doubled ? (
+          <Btn kind="gold" onClick={double}>
+            💎30 でコインを2倍にする
+          </Btn>
+        ) : (
+          <div class="muted">2倍で受け取りました</div>
+        )}
+        <Btn kind="ghost" onClick={onBack}>
+          ロビーへ
+        </Btn>
+      </div>
+    </div>
+  );
+}
+
+export function SurvivorScreen({ exit }: { exit: () => void }) {
+  const [mode, setMode] = useState<{ k: "lobby" } | { k: "run"; stage: SurvivorStage; hard: boolean; dash: boolean; key: number } | { k: "result"; r: RunEnd }>({ k: "lobby" });
+  if (mode.k === "run") return <Run key={mode.key} stage={mode.stage} hard={mode.hard} dash={mode.dash} onEnd={(r) => setMode({ k: "result", r })} />;
+  if (mode.k === "result") return <Results r={mode.r} onBack={() => setMode({ k: "lobby" })} />;
+  return <Lobby exit={exit} onStart={(stage, hard, dash) => (toast("ジョイスティック：画面をドラッグ／WASD", "🕹️"), setMode({ k: "run", stage, hard, dash, key: Date.now() }))} />;
+}

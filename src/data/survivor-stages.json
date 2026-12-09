@@ -1,0 +1,1583 @@
+[
+ {
+  "id": 1,
+  "name": "ネオンの草原",
+  "hue": 150,
+  "hpMul": 1,
+  "hpGrowth": 0.3,
+  "dmgMul": 1,
+  "bossAt": 240,
+  "boss": {
+   "name": "グリーンコア",
+   "hue": 140,
+   "shape": 5,
+   "resist": {},
+   "pattern": "ring"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "drone": 1.905,
+     "grunt": 0.633
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "drone": 2.381,
+     "grunt": 0.791
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "drone": 2.858,
+     "grunt": 0.95
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "drone": 3.334,
+     "grunt": 1.108
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "drone": 3.81,
+     "grunt": 1.266
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "drone": 4.287,
+     "grunt": 1.425
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "drone": 4.763,
+     "grunt": 1.583
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "drone": 5.239,
+     "grunt": 1.741
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "drone": 5.715,
+     "grunt": 1.9
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "drone": 6.192,
+     "grunt": 2.058
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "drone": 6.668,
+     "grunt": 2.216
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "drone": 7.144,
+     "grunt": 2.374
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "drone": 3.8105,
+     "grunt": 1.2665
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "drone": 4.0485,
+     "grunt": 1.3455
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "drone": 4.2865,
+     "grunt": 1.4245
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "drone": 4.525,
+     "grunt": 1.504
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "drone": 4.763,
+     "grunt": 1.583
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "drone": 5.001,
+     "grunt": 1.662
+    }
+   }
+  ],
+  "featured": [
+   "drone",
+   "grunt"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "虫の巣",
+  "hue": 60,
+  "hpMul": 1.25,
+  "hpGrowth": 0.36,
+  "dmgMul": 1.1,
+  "bossAt": 240,
+  "boss": {
+   "name": "ハイブマザー",
+   "hue": 55,
+   "shape": 8,
+   "resist": {
+    "chain": 1.3
+   },
+   "pattern": "ring"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "drone": 3.292
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "drone": 4.115
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "drone": 4.938
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "swarm": 0.635,
+     "drone": 2.81,
+     "splitter": 0.544
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "swarm": 0.726,
+     "drone": 3.212,
+     "splitter": 0.622
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "swarm": 0.816,
+     "drone": 3.613,
+     "splitter": 0.7
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "swarm": 1.2,
+     "drone": 2.655,
+     "splitter": 1.028
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "swarm": 1.32,
+     "drone": 2.92,
+     "splitter": 1.131
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "swarm": 1.44,
+     "drone": 3.186,
+     "splitter": 1.234
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "swarm": 1.56,
+     "drone": 3.451,
+     "splitter": 1.337
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "swarm": 1.68,
+     "drone": 3.717,
+     "splitter": 1.44
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "swarm": 1.8,
+     "drone": 3.982,
+     "splitter": 1.542
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "swarm": 0.9595,
+     "drone": 2.124,
+     "splitter": 0.8225
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "swarm": 1.0195,
+     "drone": 2.2565,
+     "splitter": 0.874
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "swarm": 1.0795,
+     "drone": 2.3895,
+     "splitter": 0.9255
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "swarm": 1.1395,
+     "drone": 2.522,
+     "splitter": 0.977
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "swarm": 1.1995,
+     "drone": 2.655,
+     "splitter": 1.0285
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "swarm": 1.2595,
+     "drone": 2.7875,
+     "splitter": 1.0795
+    }
+   }
+  ],
+  "featured": [
+   "swarm",
+   "splitter"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "鉄の工場",
+  "hue": 30,
+  "hpMul": 1.5,
+  "hpGrowth": 0.42,
+  "dmgMul": 1.2,
+  "bossAt": 240,
+  "boss": {
+   "name": "アイアンフォート",
+   "hue": 30,
+   "shape": 6,
+   "resist": {
+    "proj": 0.5,
+    "area": 1.3
+   },
+   "pattern": "burst"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "drone": 1.768,
+     "grunt": 0.979
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "drone": 2.21,
+     "grunt": 1.224
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "drone": 2.652,
+     "grunt": 1.469
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "drone": 2.615,
+     "grunt": 1.448,
+     "tank": 0.193
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "drone": 2.988,
+     "grunt": 1.655,
+     "tank": 0.221
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "drone": 3.362,
+     "grunt": 1.862,
+     "tank": 0.248
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "drone": 3.234,
+     "grunt": 1.791,
+     "tank": 0.478
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "drone": 3.558,
+     "grunt": 1.971,
+     "tank": 0.526
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "drone": 3.881,
+     "grunt": 2.15,
+     "tank": 0.573
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "drone": 4.204,
+     "grunt": 2.329,
+     "tank": 0.621
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "drone": 4.528,
+     "grunt": 2.508,
+     "tank": 0.669
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "drone": 4.851,
+     "grunt": 2.687,
+     "tank": 0.717
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "drone": 2.5875,
+     "grunt": 1.433,
+     "tank": 0.3825
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "drone": 2.749,
+     "grunt": 1.5225,
+     "tank": 0.406
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "drone": 2.9105,
+     "grunt": 1.6125,
+     "tank": 0.43
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "drone": 3.0725,
+     "grunt": 1.702,
+     "tank": 0.454
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "drone": 3.234,
+     "grunt": 1.7915,
+     "tank": 0.478
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "drone": 3.396,
+     "grunt": 1.881,
+     "tank": 0.502
+    }
+   }
+  ],
+  "featured": [
+   "tank",
+   "drone"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "幽霊の回廊",
+  "hue": 270,
+  "hpMul": 1.8,
+  "hpGrowth": 0.5,
+  "dmgMul": 1.3,
+  "bossAt": 240,
+  "boss": {
+   "name": "ファントムクイーン",
+   "hue": 275,
+   "shape": 7,
+   "resist": {
+    "area": 0.5,
+    "beam": 1.5,
+    "chain": 1.3
+   },
+   "pattern": "spiral"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "drone": 1.89,
+     "grunt": 1.047
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "drone": 2.362,
+     "grunt": 1.309
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "drone": 2.835,
+     "grunt": 1.57
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "drone": 2.496,
+     "grunt": 1.383,
+     "ghost": 0.628
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "drone": 2.853,
+     "grunt": 1.58,
+     "ghost": 0.718
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "drone": 3.209,
+     "grunt": 1.778,
+     "ghost": 0.808
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "drone": 2.864,
+     "grunt": 1.586,
+     "ghost": 1.442
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "drone": 3.15,
+     "grunt": 1.745,
+     "ghost": 1.586
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "drone": 3.436,
+     "grunt": 1.903,
+     "ghost": 1.73
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "drone": 3.723,
+     "grunt": 2.062,
+     "ghost": 1.874
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "drone": 4.009,
+     "grunt": 2.221,
+     "ghost": 2.018
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "drone": 4.295,
+     "grunt": 2.379,
+     "ghost": 2.163
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "drone": 2.291,
+     "grunt": 1.269,
+     "ghost": 1.1535
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "drone": 2.434,
+     "grunt": 1.348,
+     "ghost": 1.2255
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "drone": 2.577,
+     "grunt": 1.4275,
+     "ghost": 1.2975
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "drone": 2.7205,
+     "grunt": 1.507,
+     "ghost": 1.3695
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "drone": 2.8635,
+     "grunt": 1.586,
+     "ghost": 1.4415
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "drone": 3.0065,
+     "grunt": 1.6655,
+     "ghost": 1.514
+    }
+   }
+  ],
+  "featured": [
+   "ghost",
+   "drone"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "砲台の荒野",
+  "hue": 0,
+  "hpMul": 2.1,
+  "hpGrowth": 0.58,
+  "dmgMul": 1.45,
+  "bossAt": 240,
+  "boss": {
+   "name": "バスティオン",
+   "hue": 0,
+   "shape": 4,
+   "resist": {
+    "beam": 1.2
+   },
+   "pattern": "burst"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "grunt": 1.337,
+     "shooter": 0.763
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "grunt": 1.672,
+     "shooter": 0.954
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "grunt": 2.006,
+     "shooter": 1.145
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "grunt": 1.95,
+     "shooter": 1.113,
+     "dasher": 0.367
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "grunt": 2.229,
+     "shooter": 1.272,
+     "dasher": 0.419
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "grunt": 2.507,
+     "shooter": 1.431,
+     "dasher": 0.472
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "grunt": 2.388,
+     "shooter": 1.363,
+     "dasher": 0.899
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "grunt": 2.627,
+     "shooter": 1.5,
+     "dasher": 0.989
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "grunt": 2.866,
+     "shooter": 1.636,
+     "dasher": 1.079
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "grunt": 3.104,
+     "shooter": 1.772,
+     "dasher": 1.169
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "grunt": 3.343,
+     "shooter": 1.909,
+     "dasher": 1.258
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "grunt": 3.582,
+     "shooter": 2.045,
+     "dasher": 1.348
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "grunt": 1.9105,
+     "shooter": 1.0905,
+     "dasher": 0.719
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "grunt": 2.03,
+     "shooter": 1.159,
+     "dasher": 0.764
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "grunt": 2.149,
+     "shooter": 1.227,
+     "dasher": 0.809
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "grunt": 2.2685,
+     "shooter": 1.295,
+     "dasher": 0.854
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "grunt": 2.388,
+     "shooter": 1.3635,
+     "dasher": 0.899
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "grunt": 2.5075,
+     "shooter": 1.4315,
+     "dasher": 0.944
+    }
+   }
+  ],
+  "featured": [
+   "shooter",
+   "dasher"
+  ]
+ },
+ {
+  "id": 6,
+  "name": "深淵",
+  "hue": 300,
+  "hpMul": 2.5,
+  "hpGrowth": 0.66,
+  "dmgMul": 1.6,
+  "bossAt": 240,
+  "boss": {
+   "name": "アビス",
+   "hue": 300,
+   "shape": 10,
+   "resist": {},
+   "pattern": "ring"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "drone": 1.707,
+     "grunt": 0.946,
+     "shooter": 0.405
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "drone": 2.134,
+     "grunt": 1.182,
+     "shooter": 0.506
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "drone": 2.561,
+     "grunt": 1.418,
+     "shooter": 0.607
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "drone": 1.867,
+     "grunt": 1.034,
+     "tank": 0.141,
+     "ghost": 0.271,
+     "swarm": 0.192,
+     "shooter": 0.443,
+     "dasher": 0.146,
+     "splitter": 0.181
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "drone": 2.134,
+     "grunt": 1.182,
+     "tank": 0.161,
+     "ghost": 0.31,
+     "swarm": 0.219,
+     "shooter": 0.506,
+     "dasher": 0.167,
+     "splitter": 0.207
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "drone": 2.4,
+     "grunt": 1.33,
+     "tank": 0.181,
+     "ghost": 0.349,
+     "swarm": 0.247,
+     "shooter": 0.569,
+     "dasher": 0.188,
+     "splitter": 0.232
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "drone": 1.94,
+     "grunt": 1.074,
+     "tank": 0.293,
+     "ghost": 0.563,
+     "swarm": 0.398,
+     "shooter": 0.46,
+     "dasher": 0.303,
+     "splitter": 0.376
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "drone": 2.134,
+     "grunt": 1.182,
+     "tank": 0.322,
+     "ghost": 0.62,
+     "swarm": 0.438,
+     "shooter": 0.506,
+     "dasher": 0.334,
+     "splitter": 0.413
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "drone": 2.328,
+     "grunt": 1.289,
+     "tank": 0.352,
+     "ghost": 0.676,
+     "swarm": 0.478,
+     "shooter": 0.552,
+     "dasher": 0.364,
+     "splitter": 0.451
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "drone": 2.522,
+     "grunt": 1.397,
+     "tank": 0.381,
+     "ghost": 0.732,
+     "swarm": 0.518,
+     "shooter": 0.598,
+     "dasher": 0.394,
+     "splitter": 0.488
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "drone": 2.716,
+     "grunt": 1.504,
+     "tank": 0.41,
+     "ghost": 0.789,
+     "swarm": 0.558,
+     "shooter": 0.644,
+     "dasher": 0.425,
+     "splitter": 0.526
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "drone": 2.91,
+     "grunt": 1.612,
+     "tank": 0.44,
+     "ghost": 0.845,
+     "swarm": 0.598,
+     "shooter": 0.69,
+     "dasher": 0.455,
+     "splitter": 0.563
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "drone": 1.552,
+     "grunt": 0.8595,
+     "tank": 0.2345,
+     "ghost": 0.451,
+     "swarm": 0.3185,
+     "shooter": 0.368,
+     "dasher": 0.2425,
+     "splitter": 0.3005
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "drone": 1.649,
+     "grunt": 0.9135,
+     "tank": 0.249,
+     "ghost": 0.479,
+     "swarm": 0.3385,
+     "shooter": 0.391,
+     "dasher": 0.258,
+     "splitter": 0.3195
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "drone": 1.746,
+     "grunt": 0.967,
+     "tank": 0.264,
+     "ghost": 0.507,
+     "swarm": 0.3585,
+     "shooter": 0.414,
+     "dasher": 0.273,
+     "splitter": 0.338
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "drone": 1.843,
+     "grunt": 1.021,
+     "tank": 0.2785,
+     "ghost": 0.5355,
+     "swarm": 0.3785,
+     "shooter": 0.437,
+     "dasher": 0.288,
+     "splitter": 0.357
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "drone": 1.94,
+     "grunt": 1.0745,
+     "tank": 0.293,
+     "ghost": 0.5635,
+     "swarm": 0.3985,
+     "shooter": 0.46,
+     "dasher": 0.3035,
+     "splitter": 0.3755
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "drone": 2.037,
+     "grunt": 1.128,
+     "tank": 0.308,
+     "ghost": 0.5915,
+     "swarm": 0.4185,
+     "shooter": 0.483,
+     "dasher": 0.3185,
+     "splitter": 0.3945
+    }
+   }
+  ],
+  "featured": [
+   "tank",
+   "ghost"
+  ]
+ },
+ {
+  "id": 7,
+  "name": "混沌の結晶",
+  "hue": 200,
+  "hpMul": 3,
+  "hpGrowth": 0.75,
+  "dmgMul": 1.75,
+  "bossAt": 240,
+  "boss": {
+   "name": "プリズムロード",
+   "hue": 200,
+   "shape": 9,
+   "resist": {
+    "proj": 0.7,
+    "area": 0.7
+   },
+   "pattern": "spiral"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "grunt": 2.499
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "grunt": 3.124
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "grunt": 3.748
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "tank": 0.354,
+     "ghost": 0.679,
+     "grunt": 1.944,
+     "splitter": 0.34
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "tank": 0.404,
+     "ghost": 0.777,
+     "grunt": 2.221,
+     "splitter": 0.388
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "tank": 0.455,
+     "ghost": 0.874,
+     "grunt": 2.499,
+     "splitter": 0.437
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "tank": 0.649,
+     "ghost": 1.248,
+     "grunt": 1.785,
+     "splitter": 0.624
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "tank": 0.714,
+     "ghost": 1.373,
+     "grunt": 1.963,
+     "splitter": 0.686
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "tank": 0.779,
+     "ghost": 1.498,
+     "grunt": 2.142,
+     "splitter": 0.749
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "tank": 0.844,
+     "ghost": 1.622,
+     "grunt": 2.32,
+     "splitter": 0.811
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "tank": 0.909,
+     "ghost": 1.747,
+     "grunt": 2.499,
+     "splitter": 0.874
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "tank": 0.974,
+     "ghost": 1.872,
+     "grunt": 2.677,
+     "splitter": 0.936
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "tank": 0.5195,
+     "ghost": 0.9985,
+     "grunt": 1.428,
+     "splitter": 0.499
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "tank": 0.552,
+     "ghost": 1.061,
+     "grunt": 1.517,
+     "splitter": 0.5305
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "tank": 0.5845,
+     "ghost": 1.123,
+     "grunt": 1.6065,
+     "splitter": 0.5615
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "tank": 0.617,
+     "ghost": 1.1855,
+     "grunt": 1.6955,
+     "splitter": 0.593
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "tank": 0.6495,
+     "ghost": 1.248,
+     "grunt": 1.785,
+     "splitter": 0.624
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "tank": 0.682,
+     "ghost": 1.3105,
+     "grunt": 1.874,
+     "splitter": 0.655
+    }
+   }
+  ],
+  "featured": [
+   "tank",
+   "ghost"
+  ]
+ },
+ {
+  "id": 8,
+  "name": "特異点",
+  "hue": 330,
+  "hpMul": 3.6,
+  "hpGrowth": 0.85,
+  "dmgMul": 2,
+  "bossAt": 240,
+  "boss": {
+   "name": "シンギュラリティ",
+   "hue": 330,
+   "shape": 12,
+   "resist": {
+    "proj": 0.8,
+    "area": 0.8,
+    "beam": 0.8,
+    "chain": 0.8
+   },
+   "pattern": "spiral"
+  },
+  "waves": [
+   {
+    "t0": 0,
+    "t1": 20,
+    "rates": {
+     "shooter": 2.256
+    }
+   },
+   {
+    "t0": 20,
+    "t1": 40,
+    "rates": {
+     "shooter": 2.82
+    }
+   },
+   {
+    "t0": 40,
+    "t1": 60,
+    "rates": {
+     "shooter": 3.383
+    }
+   },
+   {
+    "t0": 60,
+    "t1": 80,
+    "rates": {
+     "tank": 0.305,
+     "ghost": 0.586,
+     "swarm": 0.466,
+     "shooter": 1.077,
+     "dasher": 0.355,
+     "splitter": 0.293
+    }
+   },
+   {
+    "t0": 80,
+    "t1": 100,
+    "rates": {
+     "tank": 0.348,
+     "ghost": 0.67,
+     "swarm": 0.533,
+     "shooter": 1.23,
+     "dasher": 0.406,
+     "splitter": 0.335
+    }
+   },
+   {
+    "t0": 100,
+    "t1": 120,
+    "rates": {
+     "tank": 0.392,
+     "ghost": 0.753,
+     "swarm": 0.599,
+     "shooter": 1.384,
+     "dasher": 0.456,
+     "splitter": 0.377
+    }
+   },
+   {
+    "t0": 120,
+    "t1": 140,
+    "rates": {
+     "tank": 0.504,
+     "ghost": 0.969,
+     "swarm": 0.771,
+     "shooter": 0.89,
+     "dasher": 0.587,
+     "splitter": 0.485
+    }
+   },
+   {
+    "t0": 140,
+    "t1": 160,
+    "rates": {
+     "tank": 0.555,
+     "ghost": 1.066,
+     "swarm": 0.848,
+     "shooter": 0.979,
+     "dasher": 0.646,
+     "splitter": 0.533
+    }
+   },
+   {
+    "t0": 160,
+    "t1": 180,
+    "rates": {
+     "tank": 0.605,
+     "ghost": 1.163,
+     "swarm": 0.925,
+     "shooter": 1.068,
+     "dasher": 0.705,
+     "splitter": 0.582
+    }
+   },
+   {
+    "t0": 180,
+    "t1": 200,
+    "rates": {
+     "tank": 0.656,
+     "ghost": 1.26,
+     "swarm": 1.002,
+     "shooter": 1.157,
+     "dasher": 0.763,
+     "splitter": 0.63
+    }
+   },
+   {
+    "t0": 200,
+    "t1": 220,
+    "rates": {
+     "tank": 0.706,
+     "ghost": 1.357,
+     "swarm": 1.08,
+     "shooter": 1.247,
+     "dasher": 0.822,
+     "splitter": 0.679
+    }
+   },
+   {
+    "t0": 220,
+    "t1": 240,
+    "rates": {
+     "tank": 0.756,
+     "ghost": 1.454,
+     "swarm": 1.157,
+     "shooter": 1.336,
+     "dasher": 0.881,
+     "splitter": 0.727
+    }
+   },
+   {
+    "t0": 240,
+    "t1": 260,
+    "rates": {
+     "tank": 0.4035,
+     "ghost": 0.7755,
+     "swarm": 0.617,
+     "shooter": 0.7125,
+     "dasher": 0.4695,
+     "splitter": 0.3875
+    }
+   },
+   {
+    "t0": 260,
+    "t1": 280,
+    "rates": {
+     "tank": 0.4285,
+     "ghost": 0.824,
+     "swarm": 0.6555,
+     "shooter": 0.757,
+     "dasher": 0.499,
+     "splitter": 0.412
+    }
+   },
+   {
+    "t0": 280,
+    "t1": 300,
+    "rates": {
+     "tank": 0.454,
+     "ghost": 0.8725,
+     "swarm": 0.694,
+     "shooter": 0.8015,
+     "dasher": 0.5285,
+     "splitter": 0.436
+    }
+   },
+   {
+    "t0": 300,
+    "t1": 320,
+    "rates": {
+     "tank": 0.479,
+     "ghost": 0.921,
+     "swarm": 0.7325,
+     "shooter": 0.846,
+     "dasher": 0.5575,
+     "splitter": 0.4605
+    }
+   },
+   {
+    "t0": 320,
+    "t1": 340,
+    "rates": {
+     "tank": 0.5045,
+     "ghost": 0.9695,
+     "swarm": 0.771,
+     "shooter": 0.8905,
+     "dasher": 0.587,
+     "splitter": 0.4845
+    }
+   },
+   {
+    "t0": 340,
+    "t1": 360,
+    "rates": {
+     "tank": 0.5295,
+     "ghost": 1.018,
+     "swarm": 0.8095,
+     "shooter": 0.935,
+     "dasher": 0.6165,
+     "splitter": 0.509
+    }
+   }
+  ],
+  "featured": [
+   "tank",
+   "ghost"
+  ]
+ }
+]

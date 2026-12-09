@@ -1,0 +1,24 @@
+{
+  "name": "pocket-arcade",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "gen": "rolldown tools/gen.ts -p node -o node_modules/.cache/gen.mjs --log-level silent && node node_modules/.cache/gen.mjs",
+    "balance": "rolldown tools/balance.ts -p node -o node_modules/.cache/balance.mjs --log-level silent && node node_modules/.cache/balance.mjs",
+    "headless": "rolldown tools/screenshot.ts -p node -o node_modules/.cache/screenshot.mjs --external playwright-core --log-level silent && node node_modules/.cache/screenshot.mjs"
+  },
+  "dependencies": {
+    "preact": "^11.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.64.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}

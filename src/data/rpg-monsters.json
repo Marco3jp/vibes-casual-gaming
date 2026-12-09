@@ -1,0 +1,176 @@
+[
+ {
+  "id": "m_fire_1",
+  "name": "サラマンダー",
+  "emoji": "🦎",
+  "element": "fire",
+  "role": "attacker"
+ },
+ {
+  "id": "m_fire_2",
+  "name": "ヘルハウンド",
+  "emoji": "🐺",
+  "element": "fire",
+  "role": "tank"
+ },
+ {
+  "id": "m_fire_3",
+  "name": "炎鬼",
+  "emoji": "👹",
+  "element": "fire",
+  "role": "mage"
+ },
+ {
+  "id": "m_fire_b",
+  "name": "紅竜",
+  "emoji": "🐉",
+  "element": "fire",
+  "role": "mage",
+  "boss": true
+ },
+ {
+  "id": "m_water_1",
+  "name": "クラーケン",
+  "emoji": "🐙",
+  "element": "water",
+  "role": "mage"
+ },
+ {
+  "id": "m_water_2",
+  "name": "シャーク",
+  "emoji": "🦈",
+  "element": "water",
+  "role": "attacker"
+ },
+ {
+  "id": "m_water_3",
+  "name": "フロッグ",
+  "emoji": "🐸",
+  "element": "water",
+  "role": "healer"
+ },
+ {
+  "id": "m_water_b",
+  "name": "リヴァイアサン",
+  "emoji": "🐋",
+  "element": "water",
+  "role": "attacker",
+  "boss": true
+ },
+ {
+  "id": "m_wind_1",
+  "name": "ホーク",
+  "emoji": "🦅",
+  "element": "wind",
+  "role": "attacker"
+ },
+ {
+  "id": "m_wind_2",
+  "name": "キラービー",
+  "emoji": "🐝",
+  "element": "wind",
+  "role": "support"
+ },
+ {
+  "id": "m_wind_3",
+  "name": "バット",
+  "emoji": "🦇",
+  "element": "wind",
+  "role": "mage"
+ },
+ {
+  "id": "m_wind_b",
+  "name": "グリフォン",
+  "emoji": "🦄",
+  "element": "wind",
+  "role": "mage",
+  "boss": true
+ },
+ {
+  "id": "m_earth_1",
+  "name": "スコーピオン",
+  "emoji": "🦂",
+  "element": "earth",
+  "role": "attacker"
+ },
+ {
+  "id": "m_earth_2",
+  "name": "ボア",
+  "emoji": "🐗",
+  "element": "earth",
+  "role": "tank"
+ },
+ {
+  "id": "m_earth_3",
+  "name": "ゴーレム",
+  "emoji": "🗿",
+  "element": "earth",
+  "role": "tank"
+ },
+ {
+  "id": "m_earth_b",
+  "name": "タイタン",
+  "emoji": "🦖",
+  "element": "earth",
+  "role": "attacker",
+  "boss": true
+ },
+ {
+  "id": "m_light_1",
+  "name": "ライオン",
+  "emoji": "🦁",
+  "element": "light",
+  "role": "attacker"
+ },
+ {
+  "id": "m_light_2",
+  "name": "聖鹿",
+  "emoji": "🦌",
+  "element": "light",
+  "role": "healer"
+ },
+ {
+  "id": "m_light_3",
+  "name": "エンジェル",
+  "emoji": "👼",
+  "element": "light",
+  "role": "support"
+ },
+ {
+  "id": "m_light_b",
+  "name": "セラフィム",
+  "emoji": "😇",
+  "element": "light",
+  "role": "mage",
+  "boss": true
+ },
+ {
+  "id": "m_dark_1",
+  "name": "スケルトン",
+  "emoji": "💀",
+  "element": "dark",
+  "role": "attacker"
+ },
+ {
+  "id": "m_dark_2",
+  "name": "ゴースト",
+  "emoji": "👻",
+  "element": "dark",
+  "role": "mage"
+ },
+ {
+  "id": "m_dark_3",
+  "name": "スパイダー",
+  "emoji": "🕷️",
+  "element": "dark",
+  "role": "support"
+ },
+ {
+  "id": "m_dark_b",
+  "name": "魔王",
+  "emoji": "😈",
+  "element": "dark",
+  "role": "attacker",
+  "boss": true
+ }
+]

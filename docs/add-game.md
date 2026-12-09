@@ -1,0 +1,55 @@
+# ゲームを足す・中身を足す
+
+## ゲームを1本足す
+
+1. `src/games/<id>/` を作る。`<id>` を `src/core/items.ts` の `GameId` に足す
+2. `items.ts` にそのゲームのアイテムを書く。`yen` は円に換算した値打ちで、バンドルのお得度の計算に使う。ジェム1個が ¥1.6
+3. `missions.ts` にデイリー・ウィークリーのミッションと実績を書く。`key` は `track()` で数える項目の名前
+4. 画面のコンポーネントを書き、`index.ts` で `registerGame()` する
+5. `src/main.tsx` で `import "./games/<id>";` を足す
+
+ゲームの中から使う共通の処理：
+
+| 処理 | 関数 | 場所 |
+|---|---|---|
+| アイテムを渡す（受け取り演出つき） | `grant(rewards, { title })` | `src/core/economy.ts` |
+| 払う（足りなければ不足の案内を出して false） | `pay(cost)` | 同上 |
+| 1回遊び終えた | `reportPlay(id, { win, xp })` | `src/core/progress.ts` |
+| ミッション・実績の数を進める | `track(key, n)` / `trackMax(key, v)` | 同上 |
+| 期間限定オファーを出す | `startOffer(productId, ms)` | 同上 |
+| ゲームのセーブ | `gameState(id, init)` | `src/core/store.ts` |
+
+`reportPlay` を呼ぶと、デイリーの「遊ぶ」系ミッション、パス経験値、アカウント経験値、たまに出るキャッシュバックがまとめて進む。
+
+## 商品を足す
+
+`src/content/shop.ts` の `PRODUCT_SPECS` に書いて `npm run gen -- economy` を回す。
+
+```ts
+{
+  id: "puzzle.mega", name: "メガブースター箱", kind: "bundle", section: "パズル", game: "puzzle",
+  price: 980, limit: { n: 1, per: "week" }, tag: "週1回", icon: "🧰", hue: 330,
+  // ハンマー5個を必ず入れ、お得度が6倍になるまで残りを重みどおりに足す
+  auto: { ratio: 6, must: [r(PZ.hammer, 5)], pool: [{ item: PZ.startPrism, w: 1 }, { item: PZ.coin, w: 2 }] },
+}
+```
+
+期間限定オファーにするときは `kind: "offer"` にして、ゲームの中から `startOffer(id, ms)` で出す。
+
+## パズルのステージを増やす
+
+`tools/gen.ts` の `PUZZLE_STAGES` を増やして `npm run gen -- puzzle` を回す。種（`PUZZLE_SEED`）が同じなら、既存のステージは変わらない。狙いのクリア率は `src/games/puzzle/gen.ts` の `targetRate`。
+
+## アルカナのキャラ・章を増やす
+
+- キャラの人数：`src/games/rpg/gen.ts` の `genHeroes` の `counts`。ID は `h_属性_レア度_番号` なので、増やしても既存のキャラの ID は変わらない
+- 章：`CHAPTERS` に足す。想定レベルは `refLevel`、勝率の狙いは `genStage` の `target`
+
+作り直したら `npm run balance -- rpg` で勝率の表を確かめる。
+
+## サバイバーのステージ・武器
+
+- ステージ：`src/games/survivor/gen.ts` の `THEMES` と `DEFAULT_TUNING`
+- 武器・敵・永続強化：`src/games/survivor/data.ts`。敵の `resist` が攻撃の種類ごとのダメージ倍率
+
+武器や敵を変えたら `npm run balance -- survivor` で、永続強化の段階ごとのクリア率と、弱点を突いたときの差を確かめる。

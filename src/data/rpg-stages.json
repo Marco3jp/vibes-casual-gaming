@@ -1,0 +1,5923 @@
+{
+ "chapters": [
+  {
+   "name": "はじまりの森",
+   "element": "wind"
+  },
+  {
+   "name": "灼けた峡谷",
+   "element": "fire"
+  },
+  {
+   "name": "沈んだ神殿",
+   "element": "water"
+  },
+  {
+   "name": "琥珀の坑道",
+   "element": "earth"
+  },
+  {
+   "name": "白亜の聖堂",
+   "element": "light"
+  },
+  {
+   "name": "月影の墓所",
+   "element": "dark"
+  },
+  {
+   "name": "嵐の尖塔",
+   "element": "wind"
+  },
+  {
+   "name": "竜の火口",
+   "element": "fire"
+  },
+  {
+   "name": "氷結の海溝",
+   "element": "water"
+  },
+  {
+   "name": "星紋の玉座",
+   "element": "dark"
+  }
+ ],
+ "stages": [
+  {
+   "id": 1,
+   "chapter": 1,
+   "index": 1,
+   "name": "はじまりの森 1",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 1,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 1,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 1,
+     "mul": 1.273
+    }
+   ],
+   "power": 1592,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:gold",
+     "n": 600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 300
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 1,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.95,
+    "disadv": 0.1375,
+    "over": 1
+   }
+  },
+  {
+   "id": 2,
+   "chapter": 1,
+   "index": 2,
+   "name": "はじまりの森 2",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_2",
+     "level": 2,
+     "mul": 1.247
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 2,
+     "mul": 1.247
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 2,
+     "mul": 1.247
+    }
+   ],
+   "power": 1652,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 360
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 2,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.9125,
+    "disadv": 0.1125,
+    "over": 1
+   }
+  },
+  {
+   "id": 3,
+   "chapter": 1,
+   "index": 3,
+   "name": "はじまりの森 3",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_2",
+     "level": 3,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 3,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 3,
+     "mul": 1.605
+    }
+   ],
+   "power": 1710,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 420
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 3,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.95,
+    "disadv": 0.0125,
+    "over": 1
+   }
+  },
+  {
+   "id": 4,
+   "chapter": 1,
+   "index": 4,
+   "name": "はじまりの森 4",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 4,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 4,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 4,
+     "mul": 1.373
+    }
+   ],
+   "power": 1770,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 480
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 4,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.675,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 5,
+   "chapter": 1,
+   "index": 5,
+   "name": "はじまりの森 5",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_3",
+     "level": 5,
+     "mul": 1.363
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 5,
+     "mul": 1.363
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 5,
+     "mul": 1.363
+    }
+   ],
+   "power": 1828,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1200
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 540
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 5,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7625,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 6,
+   "chapter": 1,
+   "index": 6,
+   "name": "はじまりの森 6",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_3",
+     "level": 5,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 5,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 5,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 5,
+     "mul": 1.273
+    }
+   ],
+   "power": 1828,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1200
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 600
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 5,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5625,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 7,
+   "chapter": 1,
+   "index": 7,
+   "name": "はじまりの森 7",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 6,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 6,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 6,
+     "mul": 1.273
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 6,
+     "mul": 1.273
+    }
+   ],
+   "power": 1890,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1300
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 660
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 6,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.375,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 8,
+   "chapter": 1,
+   "index": 8,
+   "name": "はじまりの森 8",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_2",
+     "level": 7,
+     "mul": 1.178
+    },
+    {
+     "monster": "m_wind_b",
+     "level": 7,
+     "mul": 1.178
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 7,
+     "mul": 1.178
+    }
+   ],
+   "power": 1944,
+   "stamina": 6,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1400
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 720
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 2
+    }
+   ],
+   "refLevel": 7,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5375,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 9,
+   "chapter": 2,
+   "index": 1,
+   "name": "灼けた峡谷 1",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_1",
+     "level": 8,
+     "mul": 1.331
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 8,
+     "mul": 1.331
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 8,
+     "mul": 1.331
+    }
+   ],
+   "power": 2357,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 1
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 780
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 8,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.75,
+    "disadv": 0.025,
+    "over": 1
+   }
+  },
+  {
+   "id": 10,
+   "chapter": 2,
+   "index": 2,
+   "name": "灼けた峡谷 2",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_1",
+     "level": 9,
+     "mul": 1.6
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 9,
+     "mul": 1.6
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 9,
+     "mul": 1.6
+    }
+   ],
+   "power": 2424,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 1
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 840
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 9,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7375,
+    "disadv": 0,
+    "over": 0.9875
+   }
+  },
+  {
+   "id": 11,
+   "chapter": 2,
+   "index": 3,
+   "name": "灼けた峡谷 3",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_3",
+     "level": 10,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 10,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 10,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 10,
+     "mul": 1.394
+    }
+   ],
+   "power": 2497,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 1
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 1900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 900
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 10,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.85,
+    "disadv": 0.05,
+    "over": 1
+   }
+  },
+  {
+   "id": 12,
+   "chapter": 2,
+   "index": 4,
+   "name": "灼けた峡谷 4",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_1",
+     "level": 11,
+     "mul": 1.241
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 11,
+     "mul": 1.241
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 11,
+     "mul": 1.241
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 11,
+     "mul": 1.241
+    }
+   ],
+   "power": 2570,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 1
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 960
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 11,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8125,
+    "disadv": 0.025,
+    "over": 1
+   }
+  },
+  {
+   "id": 13,
+   "chapter": 2,
+   "index": 5,
+   "name": "灼けた峡谷 5",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_3",
+     "level": 12,
+     "mul": 1.115
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 12,
+     "mul": 1.115
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 12,
+     "mul": 1.115
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 12,
+     "mul": 1.115
+    }
+   ],
+   "power": 2640,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 2
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1020
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 12,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.75,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 14,
+   "chapter": 2,
+   "index": 6,
+   "name": "灼けた峡谷 6",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_2",
+     "level": 12,
+     "mul": 1.046
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 12,
+     "mul": 1.046
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 12,
+     "mul": 1.046
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 12,
+     "mul": 1.046
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 12,
+     "mul": 1.046
+    }
+   ],
+   "power": 2640,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 2
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1080
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 12,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 15,
+   "chapter": 2,
+   "index": 7,
+   "name": "灼けた峡谷 7",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_2",
+     "level": 13,
+     "mul": 0.951
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 13,
+     "mul": 0.951
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 13,
+     "mul": 0.951
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 13,
+     "mul": 0.951
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 13,
+     "mul": 0.951
+    }
+   ],
+   "power": 2711,
+   "stamina": 6,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 2
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2300
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1140
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 13,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.525,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 16,
+   "chapter": 2,
+   "index": 8,
+   "name": "灼けた峡谷 8",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_2",
+     "level": 14,
+     "mul": 1.336
+    },
+    {
+     "monster": "m_fire_b",
+     "level": 14,
+     "mul": 1.336
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 14,
+     "mul": 1.336
+    }
+   ],
+   "power": 2782,
+   "stamina": 6,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 2
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2400
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1200
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 3
+    }
+   ],
+   "refLevel": 14,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.35,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 17,
+   "chapter": 3,
+   "index": 1,
+   "name": "沈んだ神殿 1",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 15,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_water_3",
+     "level": 15,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_water_1",
+     "level": 15,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_water_1",
+     "level": 15,
+     "mul": 1.378
+    }
+   ],
+   "power": 2852,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2500
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1260
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 15,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.675,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 18,
+   "chapter": 3,
+   "index": 2,
+   "name": "沈んだ神殿 2",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 16,
+     "mul": 1.315
+    },
+    {
+     "monster": "m_water_3",
+     "level": 16,
+     "mul": 1.315
+    },
+    {
+     "monster": "m_water_1",
+     "level": 16,
+     "mul": 1.315
+    },
+    {
+     "monster": "m_water_2",
+     "level": 16,
+     "mul": 1.315
+    }
+   ],
+   "power": 2930,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 3
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1320
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 16,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.725,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 19,
+   "chapter": 3,
+   "index": 3,
+   "name": "沈んだ神殿 3",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 17,
+     "mul": 1.384
+    },
+    {
+     "monster": "m_water_1",
+     "level": 17,
+     "mul": 1.384
+    },
+    {
+     "monster": "m_water_3",
+     "level": 17,
+     "mul": 1.384
+    },
+    {
+     "monster": "m_water_1",
+     "level": 17,
+     "mul": 1.384
+    }
+   ],
+   "power": 3000,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 3
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1380
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 17,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7125,
+    "disadv": 0.0125,
+    "over": 1
+   }
+  },
+  {
+   "id": 20,
+   "chapter": 3,
+   "index": 4,
+   "name": "沈んだ神殿 4",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 18,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_water_2",
+     "level": 18,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_water_1",
+     "level": 18,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_water_2",
+     "level": 18,
+     "mul": 1.373
+    }
+   ],
+   "power": 3067,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 3
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 2900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1440
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 18,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7375,
+    "disadv": 0.0125,
+    "over": 0.95
+   }
+  },
+  {
+   "id": 21,
+   "chapter": 3,
+   "index": 5,
+   "name": "沈んだ神殿 5",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_1",
+     "level": 19,
+     "mul": 1.236
+    },
+    {
+     "monster": "m_water_2",
+     "level": 19,
+     "mul": 1.236
+    },
+    {
+     "monster": "m_water_2",
+     "level": 19,
+     "mul": 1.236
+    },
+    {
+     "monster": "m_water_1",
+     "level": 19,
+     "mul": 1.236
+    },
+    {
+     "monster": "m_water_2",
+     "level": 19,
+     "mul": 1.236
+    }
+   ],
+   "power": 3135,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 4
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1500
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 19,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7125,
+    "disadv": 0,
+    "over": 0.975
+   }
+  },
+  {
+   "id": 22,
+   "chapter": 3,
+   "index": 6,
+   "name": "沈んだ神殿 6",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_3",
+     "level": 19,
+     "mul": 1.146
+    },
+    {
+     "monster": "m_water_1",
+     "level": 19,
+     "mul": 1.146
+    },
+    {
+     "monster": "m_water_3",
+     "level": 19,
+     "mul": 1.146
+    },
+    {
+     "monster": "m_water_2",
+     "level": 19,
+     "mul": 1.146
+    },
+    {
+     "monster": "m_water_1",
+     "level": 19,
+     "mul": 1.146
+    }
+   ],
+   "power": 3135,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 4
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1560
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 19,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.6625,
+    "disadv": 0,
+    "over": 0.9875
+   }
+  },
+  {
+   "id": 23,
+   "chapter": 3,
+   "index": 7,
+   "name": "沈んだ神殿 7",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 20,
+     "mul": 1.21
+    },
+    {
+     "monster": "m_water_2",
+     "level": 20,
+     "mul": 1.21
+    },
+    {
+     "monster": "m_water_2",
+     "level": 20,
+     "mul": 1.21
+    },
+    {
+     "monster": "m_water_2",
+     "level": 20,
+     "mul": 1.21
+    },
+    {
+     "monster": "m_water_1",
+     "level": 20,
+     "mul": 1.21
+    }
+   ],
+   "power": 3208,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 4
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3200
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1620
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 20,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5875,
+    "disadv": 0,
+    "over": 0.9
+   }
+  },
+  {
+   "id": 24,
+   "chapter": 3,
+   "index": 8,
+   "name": "沈んだ神殿 8",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_1",
+     "level": 21,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_water_b",
+     "level": 21,
+     "mul": 1.373
+    },
+    {
+     "monster": "m_water_1",
+     "level": 21,
+     "mul": 1.373
+    }
+   ],
+   "power": 3433,
+   "stamina": 7,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 4
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3300
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1680
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 4
+    }
+   ],
+   "refLevel": 21,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.4875,
+    "disadv": 0,
+    "over": 0.6125
+   }
+  },
+  {
+   "id": 25,
+   "chapter": 4,
+   "index": 1,
+   "name": "琥珀の坑道 1",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_3",
+     "level": 22,
+     "mul": 0.983
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 22,
+     "mul": 0.983
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 22,
+     "mul": 0.983
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 22,
+     "mul": 0.983
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 22,
+     "mul": 0.983
+    }
+   ],
+   "power": 3504,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 5
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3500
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1740
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 22,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8125,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 26,
+   "chapter": 4,
+   "index": 2,
+   "name": "琥珀の坑道 2",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_1",
+     "level": 23,
+     "mul": 0.999
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 23,
+     "mul": 0.999
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 23,
+     "mul": 0.999
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 23,
+     "mul": 0.999
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 23,
+     "mul": 0.999
+    }
+   ],
+   "power": 3580,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 5
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1800
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 23,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.6125,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 27,
+   "chapter": 4,
+   "index": 3,
+   "name": "琥珀の坑道 3",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_3",
+     "level": 24,
+     "mul": 0.835
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 24,
+     "mul": 0.835
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 24,
+     "mul": 0.835
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 24,
+     "mul": 0.835
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 24,
+     "mul": 0.835
+    }
+   ],
+   "power": 3653,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 6
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1860
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 24,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 28,
+   "chapter": 4,
+   "index": 4,
+   "name": "琥珀の坑道 4",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_1",
+     "level": 25,
+     "mul": 1.141
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 25,
+     "mul": 1.141
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 25,
+     "mul": 1.141
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 25,
+     "mul": 1.141
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 25,
+     "mul": 1.141
+    }
+   ],
+   "power": 3729,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 6
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 3900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1920
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 25,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8875,
+    "disadv": 0.0125,
+    "over": 0.975
+   }
+  },
+  {
+   "id": 29,
+   "chapter": 4,
+   "index": 5,
+   "name": "琥珀の坑道 5",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_3",
+     "level": 26,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 26,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 26,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 26,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 26,
+     "mul": 1.051
+    }
+   ],
+   "power": 3805,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 6
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 1980
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 26,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.775,
+    "disadv": 0.05,
+    "over": 0.95
+   }
+  },
+  {
+   "id": 30,
+   "chapter": 4,
+   "index": 6,
+   "name": "琥珀の坑道 6",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_2",
+     "level": 27,
+     "mul": 0.914
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 27,
+     "mul": 0.914
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 27,
+     "mul": 0.914
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 27,
+     "mul": 0.914
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 27,
+     "mul": 0.914
+    }
+   ],
+   "power": 3879,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 7
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2040
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 27,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.575,
+    "disadv": 0,
+    "over": 1
+   }
+  },
+  {
+   "id": 31,
+   "chapter": 4,
+   "index": 7,
+   "name": "琥珀の坑道 7",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_1",
+     "level": 27,
+     "mul": 1.162
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 27,
+     "mul": 1.162
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 27,
+     "mul": 1.162
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 27,
+     "mul": 1.162
+    },
+    {
+     "monster": "m_earth_2",
+     "level": 27,
+     "mul": 1.162
+    }
+   ],
+   "power": 3879,
+   "stamina": 7,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 7
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2100
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 27,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7625,
+    "disadv": 0,
+    "over": 0.9625
+   }
+  },
+  {
+   "id": 32,
+   "chapter": 4,
+   "index": 8,
+   "name": "琥珀の坑道 8",
+   "element": "earth",
+   "enemies": [
+    {
+     "monster": "m_earth_3",
+     "level": 28,
+     "mul": 1.247
+    },
+    {
+     "monster": "m_earth_b",
+     "level": 28,
+     "mul": 1.247
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 28,
+     "mul": 1.247
+    }
+   ],
+   "power": 3955,
+   "stamina": 7,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 7
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4300
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2160
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 5
+    }
+   ],
+   "refLevel": 28,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.525,
+    "disadv": 0,
+    "over": 0.875
+   }
+  },
+  {
+   "id": 33,
+   "chapter": 5,
+   "index": 1,
+   "name": "白亜の聖堂 1",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_2",
+     "level": 29,
+     "mul": 1.067
+    },
+    {
+     "monster": "m_light_1",
+     "level": 29,
+     "mul": 1.067
+    },
+    {
+     "monster": "m_light_1",
+     "level": 29,
+     "mul": 1.067
+    },
+    {
+     "monster": "m_light_3",
+     "level": 29,
+     "mul": 1.067
+    },
+    {
+     "monster": "m_light_2",
+     "level": 29,
+     "mul": 1.067
+    }
+   ],
+   "power": 4028,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 7
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4400
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2220
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 29,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7875,
+    "disadv": 1,
+    "over": 1
+   }
+  },
+  {
+   "id": 34,
+   "chapter": 5,
+   "index": 2,
+   "name": "白亜の聖堂 2",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_3",
+     "level": 30,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_light_2",
+     "level": 30,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_light_3",
+     "level": 30,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_light_3",
+     "level": 30,
+     "mul": 1.051
+    },
+    {
+     "monster": "m_light_2",
+     "level": 30,
+     "mul": 1.051
+    }
+   ],
+   "power": 4100,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 8
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2280
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 30,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.675,
+    "disadv": 1,
+    "over": 1
+   }
+  },
+  {
+   "id": 35,
+   "chapter": 5,
+   "index": 3,
+   "name": "白亜の聖堂 3",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_2",
+     "level": 31,
+     "mul": 1.02
+    },
+    {
+     "monster": "m_light_2",
+     "level": 31,
+     "mul": 1.02
+    },
+    {
+     "monster": "m_light_3",
+     "level": 31,
+     "mul": 1.02
+    },
+    {
+     "monster": "m_light_1",
+     "level": 31,
+     "mul": 1.02
+    },
+    {
+     "monster": "m_light_2",
+     "level": 31,
+     "mul": 1.02
+    }
+   ],
+   "power": 4367,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 8
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2340
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 31,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8,
+    "disadv": 1,
+    "over": 1
+   }
+  },
+  {
+   "id": 36,
+   "chapter": 5,
+   "index": 4,
+   "name": "白亜の聖堂 4",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_1",
+     "level": 32,
+     "mul": 1.252
+    },
+    {
+     "monster": "m_light_3",
+     "level": 32,
+     "mul": 1.252
+    },
+    {
+     "monster": "m_light_3",
+     "level": 32,
+     "mul": 1.252
+    },
+    {
+     "monster": "m_light_2",
+     "level": 32,
+     "mul": 1.252
+    },
+    {
+     "monster": "m_light_3",
+     "level": 32,
+     "mul": 1.252
+    }
+   ],
+   "power": 4439,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 9
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 4800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2400
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 32,
+   "rates": {
+    "adv": 0.975,
+    "neutral": 0.725,
+    "disadv": 0.975,
+    "over": 1
+   }
+  },
+  {
+   "id": 37,
+   "chapter": 5,
+   "index": 5,
+   "name": "白亜の聖堂 5",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_2",
+     "level": 33,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_1",
+     "level": 33,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_3",
+     "level": 33,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_2",
+     "level": 33,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_1",
+     "level": 33,
+     "mul": 1.131
+    }
+   ],
+   "power": 4521,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 9
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2460
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 33,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7,
+    "disadv": 1,
+    "over": 1
+   }
+  },
+  {
+   "id": 38,
+   "chapter": 5,
+   "index": 6,
+   "name": "白亜の聖堂 6",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_2",
+     "level": 34,
+     "mul": 1.109
+    },
+    {
+     "monster": "m_light_3",
+     "level": 34,
+     "mul": 1.109
+    },
+    {
+     "monster": "m_light_2",
+     "level": 34,
+     "mul": 1.109
+    },
+    {
+     "monster": "m_light_3",
+     "level": 34,
+     "mul": 1.109
+    },
+    {
+     "monster": "m_light_3",
+     "level": 34,
+     "mul": 1.109
+    }
+   ],
+   "power": 4598,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 9
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2520
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 34,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.625,
+    "disadv": 1,
+    "over": 1
+   }
+  },
+  {
+   "id": 39,
+   "chapter": 5,
+   "index": 7,
+   "name": "白亜の聖堂 7",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_1",
+     "level": 34,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_2",
+     "level": 34,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_2",
+     "level": 34,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_3",
+     "level": 34,
+     "mul": 1.131
+    },
+    {
+     "monster": "m_light_3",
+     "level": 34,
+     "mul": 1.131
+    }
+   ],
+   "power": 4598,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 9
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2580
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 34,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.6625,
+    "disadv": 1,
+    "over": 1
+   }
+  },
+  {
+   "id": 40,
+   "chapter": 5,
+   "index": 8,
+   "name": "白亜の聖堂 8",
+   "element": "light",
+   "enemies": [
+    {
+     "monster": "m_light_1",
+     "level": 35,
+     "mul": 1.579
+    },
+    {
+     "monster": "m_light_b",
+     "level": 35,
+     "mul": 1.579
+    },
+    {
+     "monster": "m_light_3",
+     "level": 35,
+     "mul": 1.579
+    }
+   ],
+   "power": 4680,
+   "stamina": 8,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 10
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5200
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2640
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 6
+    }
+   ],
+   "refLevel": 35,
+   "rates": {
+    "adv": 0.0125,
+    "neutral": 0.475,
+    "disadv": 0.0125,
+    "over": 1
+   }
+  },
+  {
+   "id": 41,
+   "chapter": 6,
+   "index": 1,
+   "name": "月影の墓所 1",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_3",
+     "level": 36,
+     "mul": 1.357
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 36,
+     "mul": 1.357
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 36,
+     "mul": 1.357
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 36,
+     "mul": 1.357
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 36,
+     "mul": 1.357
+    }
+   ],
+   "power": 4751,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 10
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5400
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2700
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 36,
+   "rates": {
+    "adv": 0.625,
+    "neutral": 0.7,
+    "disadv": 0.6375,
+    "over": 1
+   }
+  },
+  {
+   "id": 42,
+   "chapter": 6,
+   "index": 2,
+   "name": "月影の墓所 2",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_1",
+     "level": 37,
+     "mul": 1.431
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 37,
+     "mul": 1.431
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 37,
+     "mul": 1.431
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 37,
+     "mul": 1.431
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 37,
+     "mul": 1.431
+    }
+   ],
+   "power": 4834,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 11
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5500
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2760
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 37,
+   "rates": {
+    "adv": 0.4125,
+    "neutral": 0.6875,
+    "disadv": 0.4,
+    "over": 1
+   }
+  },
+  {
+   "id": 43,
+   "chapter": 6,
+   "index": 3,
+   "name": "月影の墓所 3",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_1",
+     "level": 38,
+     "mul": 1.452
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 38,
+     "mul": 1.452
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 38,
+     "mul": 1.452
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 38,
+     "mul": 1.452
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 38,
+     "mul": 1.452
+    }
+   ],
+   "power": 4910,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 11
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2820
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 38,
+   "rates": {
+    "adv": 0.575,
+    "neutral": 0.6875,
+    "disadv": 0.575,
+    "over": 1
+   }
+  },
+  {
+   "id": 44,
+   "chapter": 6,
+   "index": 4,
+   "name": "月影の墓所 4",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_2",
+     "level": 39,
+     "mul": 1.4
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 39,
+     "mul": 1.4
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 39,
+     "mul": 1.4
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 39,
+     "mul": 1.4
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 39,
+     "mul": 1.4
+    }
+   ],
+   "power": 4989,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 12
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2880
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 39,
+   "rates": {
+    "adv": 0.3,
+    "neutral": 0.725,
+    "disadv": 0.3,
+    "over": 1
+   }
+  },
+  {
+   "id": 45,
+   "chapter": 6,
+   "index": 5,
+   "name": "月影の墓所 5",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_1",
+     "level": 40,
+     "mul": 1.389
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 40,
+     "mul": 1.389
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 40,
+     "mul": 1.389
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 40,
+     "mul": 1.389
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 40,
+     "mul": 1.389
+    }
+   ],
+   "power": 5065,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 12
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 5900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 2940
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 40,
+   "rates": {
+    "adv": 0.3875,
+    "neutral": 0.65,
+    "disadv": 0.3875,
+    "over": 1
+   }
+  },
+  {
+   "id": 46,
+   "chapter": 6,
+   "index": 6,
+   "name": "月影の墓所 6",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_1",
+     "level": 41,
+     "mul": 1.547
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.547
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.547
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.547
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 41,
+     "mul": 1.547
+    }
+   ],
+   "power": 5363,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 13
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3000
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 41,
+   "rates": {
+    "adv": 0.2875,
+    "neutral": 0.4375,
+    "disadv": 0.275,
+    "over": 0.8
+   }
+  },
+  {
+   "id": 47,
+   "chapter": 6,
+   "index": 7,
+   "name": "月影の墓所 7",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.869
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.869
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 41,
+     "mul": 1.869
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.869
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 41,
+     "mul": 1.869
+    }
+   ],
+   "power": 5363,
+   "stamina": 8,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 13
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3060
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 41,
+   "rates": {
+    "adv": 0.1375,
+    "neutral": 0.6,
+    "disadv": 0.1375,
+    "over": 0.725
+   }
+  },
+  {
+   "id": 48,
+   "chapter": 6,
+   "index": 8,
+   "name": "月影の墓所 8",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_2",
+     "level": 42,
+     "mul": 1.516
+    },
+    {
+     "monster": "m_dark_b",
+     "level": 42,
+     "mul": 1.516
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 42,
+     "mul": 1.516
+    }
+   ],
+   "power": 5447,
+   "stamina": 8,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 13
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6200
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3120
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 7
+    }
+   ],
+   "refLevel": 42,
+   "rates": {
+    "adv": 0.2,
+    "neutral": 0.5125,
+    "disadv": 0.2125,
+    "over": 0.9
+   }
+  },
+  {
+   "id": 49,
+   "chapter": 7,
+   "index": 1,
+   "name": "嵐の尖塔 1",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_2",
+     "level": 43,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 43,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 43,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 43,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 43,
+     "mul": 1.61
+    }
+   ],
+   "power": 5529,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 14
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6300
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3180
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 43,
+   "rates": {
+    "adv": 0.8875,
+    "neutral": 0.625,
+    "disadv": 0.05,
+    "over": 0.7375
+   }
+  },
+  {
+   "id": 50,
+   "chapter": 7,
+   "index": 2,
+   "name": "嵐の尖塔 2",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_3",
+     "level": 44,
+     "mul": 1.458
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 44,
+     "mul": 1.458
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 44,
+     "mul": 1.458
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 44,
+     "mul": 1.458
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 44,
+     "mul": 1.458
+    }
+   ],
+   "power": 5614,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 14
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6400
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3240
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 44,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.6875,
+    "disadv": 0.0125,
+    "over": 0.775
+   }
+  },
+  {
+   "id": 51,
+   "chapter": 7,
+   "index": 3,
+   "name": "嵐の尖塔 3",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 45,
+     "mul": 1.231
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 45,
+     "mul": 1.231
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 45,
+     "mul": 1.231
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 45,
+     "mul": 1.231
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 45,
+     "mul": 1.231
+    }
+   ],
+   "power": 5693,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 14
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3300
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 45,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8625,
+    "disadv": 0.475,
+    "over": 1
+   }
+  },
+  {
+   "id": 52,
+   "chapter": 7,
+   "index": 4,
+   "name": "嵐の尖塔 4",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 46,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 46,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 46,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 46,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 46,
+     "mul": 1.342
+    }
+   ],
+   "power": 5774,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 15
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3360
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 46,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.8,
+    "disadv": 0,
+    "over": 0.75
+   }
+  },
+  {
+   "id": 53,
+   "chapter": 7,
+   "index": 5,
+   "name": "嵐の尖塔 5",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 47,
+     "mul": 1.336
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 47,
+     "mul": 1.336
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 47,
+     "mul": 1.336
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 47,
+     "mul": 1.336
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 47,
+     "mul": 1.336
+    }
+   ],
+   "power": 5860,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 15
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 6800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3420
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 47,
+   "rates": {
+    "adv": 0.9,
+    "neutral": 0.6125,
+    "disadv": 0.025,
+    "over": 0.725
+   }
+  },
+  {
+   "id": 54,
+   "chapter": 7,
+   "index": 6,
+   "name": "嵐の尖塔 6",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_earth_1",
+     "level": 48,
+     "mul": 1.442
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 48,
+     "mul": 1.442
+    },
+    {
+     "monster": "m_water_1",
+     "level": 48,
+     "mul": 1.442
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 48,
+     "mul": 1.442
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 48,
+     "mul": 1.442
+    }
+   ],
+   "power": 5934,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 16
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3480
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 48,
+   "rates": {
+    "adv": 0.6625,
+    "neutral": 0.5875,
+    "disadv": 0.3625,
+    "over": 0.9625
+   }
+  },
+  {
+   "id": 55,
+   "chapter": 7,
+   "index": 7,
+   "name": "嵐の尖塔 7",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_1",
+     "level": 49,
+     "mul": 1.436
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 49,
+     "mul": 1.436
+    },
+    {
+     "monster": "m_wind_3",
+     "level": 49,
+     "mul": 1.436
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 49,
+     "mul": 1.436
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 49,
+     "mul": 1.436
+    }
+   ],
+   "power": 6020,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 16
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3540
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 49,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5875,
+    "disadv": 0,
+    "over": 0.625
+   }
+  },
+  {
+   "id": 56,
+   "chapter": 7,
+   "index": 8,
+   "name": "嵐の尖塔 8",
+   "element": "wind",
+   "enemies": [
+    {
+     "monster": "m_wind_2",
+     "level": 49,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_wind_b",
+     "level": 49,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 49,
+     "mul": 1.605
+    }
+   ],
+   "power": 6020,
+   "stamina": 9,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 16
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7100
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3600
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 8
+    }
+   ],
+   "refLevel": 49,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.6125,
+    "disadv": 0,
+    "over": 0.3625
+   }
+  },
+  {
+   "id": 57,
+   "chapter": 8,
+   "index": 1,
+   "name": "竜の火口 1",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_light_3",
+     "level": 50,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 50,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 50,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 50,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 50,
+     "mul": 1.294
+    }
+   ],
+   "power": 6102,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 17
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7300
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3660
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 50,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7125,
+    "disadv": 0.1125,
+    "over": 1
+   }
+  },
+  {
+   "id": 58,
+   "chapter": 8,
+   "index": 2,
+   "name": "竜の火口 2",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_2",
+     "level": 51,
+     "mul": 1.352
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 51,
+     "mul": 1.352
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 51,
+     "mul": 1.352
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 51,
+     "mul": 1.352
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 51,
+     "mul": 1.352
+    }
+   ],
+   "power": 6441,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 17
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7400
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3720
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 51,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.775,
+    "disadv": 0.025,
+    "over": 0.4875
+   }
+  },
+  {
+   "id": 59,
+   "chapter": 8,
+   "index": 3,
+   "name": "竜の火口 3",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_1",
+     "level": 52,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 52,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 52,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 52,
+     "mul": 1.378
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 52,
+     "mul": 1.378
+    }
+   ],
+   "power": 6526,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 18
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7500
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3780
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 52,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7625,
+    "disadv": 0,
+    "over": 0.2375
+   }
+  },
+  {
+   "id": 60,
+   "chapter": 8,
+   "index": 4,
+   "name": "竜の火口 4",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_3",
+     "level": 53,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 53,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 53,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 53,
+     "mul": 1.294
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 53,
+     "mul": 1.294
+    }
+   ],
+   "power": 6612,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 18
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3840
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 53,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.7125,
+    "disadv": 0.05,
+    "over": 0.9125
+   }
+  },
+  {
+   "id": 61,
+   "chapter": 8,
+   "index": 5,
+   "name": "竜の火口 5",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_3",
+     "level": 54,
+     "mul": 1.479
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 54,
+     "mul": 1.479
+    },
+    {
+     "monster": "m_earth_1",
+     "level": 54,
+     "mul": 1.479
+    },
+    {
+     "monster": "m_fire_3",
+     "level": 54,
+     "mul": 1.479
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 54,
+     "mul": 1.479
+    }
+   ],
+   "power": 6693,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 19
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3900
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 54,
+   "rates": {
+    "adv": 0.925,
+    "neutral": 0.6375,
+    "disadv": 0.025,
+    "over": 0.9
+   }
+  },
+  {
+   "id": 62,
+   "chapter": 8,
+   "index": 6,
+   "name": "竜の火口 6",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_1",
+     "level": 55,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 55,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 55,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 55,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 55,
+     "mul": 1.342
+    }
+   ],
+   "power": 6780,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 20
+    },
+    {
+     "item": "rpg:gold",
+     "n": 7900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 3960
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 55,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5375,
+    "disadv": 0,
+    "over": 0.575
+   }
+  },
+  {
+   "id": 63,
+   "chapter": 8,
+   "index": 7,
+   "name": "竜の火口 7",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_3",
+     "level": 56,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_wind_2",
+     "level": 56,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 56,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_1",
+     "level": 56,
+     "mul": 1.342
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 56,
+     "mul": 1.342
+    }
+   ],
+   "power": 6867,
+   "stamina": 9,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 20
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4020
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 56,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5375,
+    "disadv": 0.0125,
+    "over": 0.725
+   }
+  },
+  {
+   "id": 64,
+   "chapter": 8,
+   "index": 8,
+   "name": "竜の火口 8",
+   "element": "fire",
+   "enemies": [
+    {
+     "monster": "m_fire_2",
+     "level": 56,
+     "mul": 1.389
+    },
+    {
+     "monster": "m_fire_b",
+     "level": 56,
+     "mul": 1.389
+    },
+    {
+     "monster": "m_fire_2",
+     "level": 56,
+     "mul": 1.389
+    }
+   ],
+   "power": 6867,
+   "stamina": 9,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 20
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8100
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4080
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 9
+    }
+   ],
+   "refLevel": 56,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.55,
+    "disadv": 0,
+    "over": 0.9
+   }
+  },
+  {
+   "id": 65,
+   "chapter": 9,
+   "index": 1,
+   "name": "氷結の海溝 1",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_earth_3",
+     "level": 57,
+     "mul": 1.078
+    },
+    {
+     "monster": "m_water_2",
+     "level": 57,
+     "mul": 1.078
+    },
+    {
+     "monster": "m_water_3",
+     "level": 57,
+     "mul": 1.078
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 57,
+     "mul": 1.078
+    },
+    {
+     "monster": "m_water_3",
+     "level": 57,
+     "mul": 1.078
+    }
+   ],
+   "power": 6955,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 21
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8200
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4140
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 57,
+   "rates": {
+    "adv": 0.9625,
+    "neutral": 0.725,
+    "disadv": 0.175,
+    "over": 1
+   }
+  },
+  {
+   "id": 66,
+   "chapter": 9,
+   "index": 2,
+   "name": "氷結の海溝 2",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 58,
+     "mul": 1.041
+    },
+    {
+     "monster": "m_water_3",
+     "level": 58,
+     "mul": 1.041
+    },
+    {
+     "monster": "m_water_3",
+     "level": 58,
+     "mul": 1.041
+    },
+    {
+     "monster": "m_water_3",
+     "level": 58,
+     "mul": 1.041
+    },
+    {
+     "monster": "m_water_3",
+     "level": 58,
+     "mul": 1.041
+    }
+   ],
+   "power": 7042,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 21
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8300
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4200
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 58,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.6625,
+    "disadv": 0.0625,
+    "over": 0.6375
+   }
+  },
+  {
+   "id": 67,
+   "chapter": 9,
+   "index": 3,
+   "name": "氷結の海溝 3",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_3",
+     "level": 59,
+     "mul": 1.099
+    },
+    {
+     "monster": "m_water_3",
+     "level": 59,
+     "mul": 1.099
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 59,
+     "mul": 1.099
+    },
+    {
+     "monster": "m_earth_3",
+     "level": 59,
+     "mul": 1.099
+    },
+    {
+     "monster": "m_wind_1",
+     "level": 59,
+     "mul": 1.099
+    }
+   ],
+   "power": 7121,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 22
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8500
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4260
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 59,
+   "rates": {
+    "adv": 0.975,
+    "neutral": 0.7125,
+    "disadv": 0.225,
+    "over": 1
+   }
+  },
+  {
+   "id": 68,
+   "chapter": 9,
+   "index": 4,
+   "name": "氷結の海溝 4",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_1",
+     "level": 60,
+     "mul": 1.558
+    },
+    {
+     "monster": "m_water_1",
+     "level": 60,
+     "mul": 1.558
+    },
+    {
+     "monster": "m_water_1",
+     "level": 60,
+     "mul": 1.558
+    },
+    {
+     "monster": "m_water_2",
+     "level": 60,
+     "mul": 1.558
+    },
+    {
+     "monster": "m_water_1",
+     "level": 60,
+     "mul": 1.558
+    }
+   ],
+   "power": 7210,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 22
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8600
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4320
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 60,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.675,
+    "disadv": 0,
+    "over": 0.3375
+   }
+  },
+  {
+   "id": 69,
+   "chapter": 9,
+   "index": 5,
+   "name": "氷結の海溝 5",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_light_2",
+     "level": 61,
+     "mul": 1.225
+    },
+    {
+     "monster": "m_water_1",
+     "level": 61,
+     "mul": 1.225
+    },
+    {
+     "monster": "m_water_3",
+     "level": 61,
+     "mul": 1.225
+    },
+    {
+     "monster": "m_water_3",
+     "level": 61,
+     "mul": 1.225
+    },
+    {
+     "monster": "m_water_1",
+     "level": 61,
+     "mul": 1.225
+    }
+   ],
+   "power": 7585,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 23
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4380
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 61,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.825,
+    "disadv": 0.175,
+    "over": 0.85
+   }
+  },
+  {
+   "id": 70,
+   "chapter": 9,
+   "index": 6,
+   "name": "氷結の海溝 6",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_3",
+     "level": 62,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_water_2",
+     "level": 62,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_water_2",
+     "level": 62,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_light_1",
+     "level": 62,
+     "mul": 1.394
+    },
+    {
+     "monster": "m_water_2",
+     "level": 62,
+     "mul": 1.394
+    }
+   ],
+   "power": 7678,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 23
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 8900
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4440
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 62,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.5875,
+    "disadv": 0.0125,
+    "over": 0.375
+   }
+  },
+  {
+   "id": 71,
+   "chapter": 9,
+   "index": 7,
+   "name": "氷結の海溝 7",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_water_2",
+     "level": 63,
+     "mul": 1.468
+    },
+    {
+     "monster": "m_water_3",
+     "level": 63,
+     "mul": 1.468
+    },
+    {
+     "monster": "m_light_1",
+     "level": 63,
+     "mul": 1.468
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 63,
+     "mul": 1.468
+    },
+    {
+     "monster": "m_water_1",
+     "level": 63,
+     "mul": 1.468
+    }
+   ],
+   "power": 7766,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 24
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4500
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 63,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.575,
+    "disadv": 0.0125,
+    "over": 0.6
+   }
+  },
+  {
+   "id": 72,
+   "chapter": 9,
+   "index": 8,
+   "name": "氷結の海溝 8",
+   "element": "water",
+   "enemies": [
+    {
+     "monster": "m_earth_1",
+     "level": 63,
+     "mul": 1.521
+    },
+    {
+     "monster": "m_water_b",
+     "level": 63,
+     "mul": 1.521
+    },
+    {
+     "monster": "m_water_3",
+     "level": 63,
+     "mul": 1.521
+    }
+   ],
+   "power": 7766,
+   "stamina": 10,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 24
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9000
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4560
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 10
+    }
+   ],
+   "refLevel": 63,
+   "rates": {
+    "adv": 1,
+    "neutral": 0.4125,
+    "disadv": 0,
+    "over": 0.15
+   }
+  },
+  {
+   "id": 73,
+   "chapter": 10,
+   "index": 1,
+   "name": "星紋の玉座 1",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_3",
+     "level": 64,
+     "mul": 1.647
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 64,
+     "mul": 1.647
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 64,
+     "mul": 1.647
+    },
+    {
+     "monster": "m_light_3",
+     "level": 64,
+     "mul": 1.647
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 64,
+     "mul": 1.647
+    }
+   ],
+   "power": 7856,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 24
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 4
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9100
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4620
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 64,
+   "rates": {
+    "adv": 0.7125,
+    "neutral": 0.75,
+    "disadv": 0.7,
+    "over": 0.95
+   }
+  },
+  {
+   "id": 74,
+   "chapter": 10,
+   "index": 2,
+   "name": "星紋の玉座 2",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_1",
+     "level": 65,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 65,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 65,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 65,
+     "mul": 1.605
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 65,
+     "mul": 1.605
+    }
+   ],
+   "power": 7944,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 25
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9300
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4680
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 65,
+   "rates": {
+    "adv": 0.2125,
+    "neutral": 0.7375,
+    "disadv": 0.2125,
+    "over": 0.875
+   }
+  },
+  {
+   "id": 75,
+   "chapter": 10,
+   "index": 3,
+   "name": "星紋の玉座 3",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_2",
+     "level": 66,
+     "mul": 1.537
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 66,
+     "mul": 1.537
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 66,
+     "mul": 1.537
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 66,
+     "mul": 1.537
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 66,
+     "mul": 1.537
+    }
+   ],
+   "power": 8030,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 26
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9400
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4740
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 66,
+   "rates": {
+    "adv": 0.2,
+    "neutral": 0.6625,
+    "disadv": 0.2,
+    "over": 0.775
+   }
+  },
+  {
+   "id": 76,
+   "chapter": 10,
+   "index": 4,
+   "name": "星紋の玉座 4",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_1",
+     "level": 67,
+     "mul": 1.484
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 67,
+     "mul": 1.484
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 67,
+     "mul": 1.484
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 67,
+     "mul": 1.484
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 67,
+     "mul": 1.484
+    }
+   ],
+   "power": 8121,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 26
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9500
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4800
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 67,
+   "rates": {
+    "adv": 0.225,
+    "neutral": 0.7,
+    "disadv": 0.225,
+    "over": 0.75
+   }
+  },
+  {
+   "id": 77,
+   "chapter": 10,
+   "index": 5,
+   "name": "星紋の玉座 5",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_2",
+     "level": 68,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 68,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 68,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 68,
+     "mul": 1.61
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 68,
+     "mul": 1.61
+    }
+   ],
+   "power": 8208,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 27
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 1
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9700
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4860
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 68,
+   "rates": {
+    "adv": 0.1875,
+    "neutral": 0.5625,
+    "disadv": 0.1875,
+    "over": 0.7375
+   }
+  },
+  {
+   "id": 78,
+   "chapter": 10,
+   "index": 6,
+   "name": "星紋の玉座 6",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_3",
+     "level": 69,
+     "mul": 1.183
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 69,
+     "mul": 1.183
+    },
+    {
+     "monster": "m_water_3",
+     "level": 69,
+     "mul": 1.183
+    },
+    {
+     "monster": "m_dark_3",
+     "level": 69,
+     "mul": 1.183
+    },
+    {
+     "monster": "m_water_3",
+     "level": 69,
+     "mul": 1.183
+    }
+   ],
+   "power": 8296,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 27
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 3
+    },
+    {
+     "item": "rpg:gold",
+     "n": 9800
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4920
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 69,
+   "rates": {
+    "adv": 0.9875,
+    "neutral": 0.75,
+    "disadv": 0.9875,
+    "over": 1
+   }
+  },
+  {
+   "id": 79,
+   "chapter": 10,
+   "index": 7,
+   "name": "星紋の玉座 7",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_2",
+     "level": 70,
+     "mul": 1.6
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 70,
+     "mul": 1.6
+    },
+    {
+     "monster": "m_water_2",
+     "level": 70,
+     "mul": 1.6
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 70,
+     "mul": 1.6
+    },
+    {
+     "monster": "m_dark_2",
+     "level": 70,
+     "mul": 1.6
+    }
+   ],
+   "power": 8383,
+   "stamina": 10,
+   "boss": false,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 28
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 10000
+    },
+    {
+     "item": "acct:gem",
+     "n": 30
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 4980
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 70,
+   "rates": {
+    "adv": 0.175,
+    "neutral": 0.5875,
+    "disadv": 0.175,
+    "over": 0.925
+   }
+  },
+  {
+   "id": 80,
+   "chapter": 10,
+   "index": 8,
+   "name": "星紋の玉座 8",
+   "element": "dark",
+   "enemies": [
+    {
+     "monster": "m_dark_3",
+     "level": 70,
+     "mul": 1.547
+    },
+    {
+     "monster": "m_dark_b",
+     "level": 70,
+     "mul": 1.547
+    },
+    {
+     "monster": "m_dark_1",
+     "level": 70,
+     "mul": 1.547
+    }
+   ],
+   "power": 8383,
+   "stamina": 10,
+   "boss": true,
+   "firstRewards": [
+    {
+     "item": "rpg:exp3",
+     "n": 28
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 2
+    },
+    {
+     "item": "rpg:gold",
+     "n": 10000
+    },
+    {
+     "item": "acct:gem",
+     "n": 100
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 8
+    },
+    {
+     "item": "acct:yen",
+     "n": 200
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "rpg:gold",
+     "n": 5040
+    },
+    {
+     "item": "rpg:exp1",
+     "n": 11
+    }
+   ],
+   "refLevel": 70,
+   "rates": {
+    "adv": 0.1625,
+    "neutral": 0.4625,
+    "disadv": 0.1625,
+    "over": 0.7
+   }
+  }
+ ]
+}

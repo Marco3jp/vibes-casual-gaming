@@ -1,0 +1,773 @@
+{
+ "sections": [
+  "おすすめ",
+  "期間限定",
+  "毎日・毎週",
+  "パス・カード",
+  "パズル",
+  "サバイバー",
+  "アルカナ",
+  "ジェム"
+ ],
+ "products": [
+  {
+   "id": "free.daily",
+   "name": "デイリー無料ギフト",
+   "kind": "bundle",
+   "section": "毎日・毎週",
+   "price": 0,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 10
+    },
+    {
+     "item": "acct:lucky",
+     "n": 1
+    }
+   ],
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "無料",
+   "icon": "🎁",
+   "hue": 140,
+   "value": 56,
+   "ratio": 0
+  },
+  {
+   "id": "starter",
+   "name": "スターターパック",
+   "kind": "bundle",
+   "section": "おすすめ",
+   "price": 610,
+   "limit": {
+    "n": 1,
+    "per": "ever"
+   },
+   "tag": "初回限定",
+   "icon": "🌠",
+   "hue": 280,
+   "desc": "3つのゲームすべてがはかどる最初の一歩",
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 600
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 10
+    },
+    {
+     "item": "puzzle:moves5",
+     "n": 3
+    },
+    {
+     "item": "survivor:revive",
+     "n": 2
+    },
+    {
+     "item": "puzzle:coin",
+     "n": 15000
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 125
+    },
+    {
+     "item": "survivor:coin",
+     "n": 25000
+    },
+    {
+     "item": "rpg:gold",
+     "n": 300000
+    }
+   ],
+   "value": 8565,
+   "ratio": 14.04
+  },
+  {
+   "id": "daily.deal",
+   "name": "デイリーお得パック",
+   "kind": "bundle",
+   "section": "毎日・毎週",
+   "price": 120,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "毎日1回",
+   "icon": "☀️",
+   "hue": 45,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 120
+    },
+    {
+     "item": "acct:lucky",
+     "n": 1
+    },
+    {
+     "item": "acct:drink",
+     "n": 3
+    },
+    {
+     "item": "rpg:exp2",
+     "n": 25
+    }
+   ],
+   "value": 697,
+   "ratio": 5.81
+  },
+  {
+   "id": "weekly.deal",
+   "name": "ウィークリーパック",
+   "kind": "bundle",
+   "section": "毎日・毎週",
+   "price": 480,
+   "limit": {
+    "n": 1,
+    "per": "week"
+   },
+   "tag": "毎週1回",
+   "icon": "📅",
+   "hue": 200,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 600
+    },
+    {
+     "item": "rpg:pticket",
+     "n": 3
+    },
+    {
+     "item": "puzzle:coin",
+     "n": 7000
+    },
+    {
+     "item": "survivor:coin",
+     "n": 10000
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 18
+    }
+   ],
+   "value": 3364,
+   "ratio": 7.01
+  },
+  {
+   "id": "monthly",
+   "name": "マンスリーカード",
+   "kind": "monthly",
+   "section": "パス・カード",
+   "price": 610,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 300
+    }
+   ],
+   "tag": "人気No.1",
+   "icon": "📆",
+   "hue": 210,
+   "desc": "購入時に💎300、さらに30日間毎日💎90。合計💎3,000",
+   "value": 4800,
+   "ratio": 7.87
+  },
+  {
+   "id": "pass",
+   "name": "プレミアムパス",
+   "kind": "pass",
+   "section": "パス・カード",
+   "price": 980,
+   "tag": "実質無料",
+   "icon": "🎫",
+   "hue": 45,
+   "desc": "今シーズンのプレミアム報酬がすべて解放される",
+   "contents": [],
+   "value": 19368,
+   "ratio": 19.76
+  },
+  {
+   "id": "passplus",
+   "name": "プレミアムパス+",
+   "kind": "passplus",
+   "section": "パス・カード",
+   "price": 2440,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 500
+    }
+   ],
+   "tag": "10レベル即解放",
+   "icon": "👑",
+   "hue": 330,
+   "desc": "プレミアムパスに加えて、パスレベル+10と💎500",
+   "value": 20168,
+   "ratio": 8.27
+  },
+  {
+   "id": "lucky.bag",
+   "name": "ジェム福袋",
+   "kind": "bundle",
+   "section": "おすすめ",
+   "price": 3060,
+   "limit": {
+    "n": 2,
+    "per": "season"
+   },
+   "tag": "シーズン限定",
+   "icon": "🧧",
+   "hue": 0,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 4000
+    },
+    {
+     "item": "rpg:ticket",
+     "n": 16
+    },
+    {
+     "item": "acct:emblem_box",
+     "n": 20
+    }
+   ],
+   "value": 12496,
+   "ratio": 4.08
+  },
+  {
+   "id": "offer.levelup",
+   "name": "レベルアップ記念パック",
+   "kind": "offer",
+   "section": "期間限定",
+   "price": 980,
+   "limit": {
+    "n": 1,
+    "per": "ever"
+   },
+   "tag": "24時間限定",
+   "icon": "🎉",
+   "hue": 300,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 1000
+    },
+    {
+     "item": "rpg:pticket",
+     "n": 5
+    },
+    {
+     "item": "puzzle:coin",
+     "n": 30000
+    },
+    {
+     "item": "survivor:coin",
+     "n": 50000
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 70
+    }
+   ],
+   "value": 10020,
+   "ratio": 10.22
+  },
+  {
+   "id": "puzzle.boosters",
+   "name": "ブースター箱",
+   "kind": "bundle",
+   "section": "パズル",
+   "game": "puzzle",
+   "price": 360,
+   "limit": {
+    "n": 3,
+    "per": "week"
+   },
+   "icon": "🧰",
+   "hue": 330,
+   "contents": [
+    {
+     "item": "puzzle:hammer",
+     "n": 12
+    },
+    {
+     "item": "puzzle:start_bomb",
+     "n": 7
+    },
+    {
+     "item": "puzzle:start_line",
+     "n": 8
+    },
+    {
+     "item": "puzzle:start_prism",
+     "n": 4
+    },
+    {
+     "item": "puzzle:shuffle",
+     "n": 10
+    }
+   ],
+   "value": 1435,
+   "ratio": 3.99
+  },
+  {
+   "id": "puzzle.inf",
+   "name": "ライフ無限セット",
+   "kind": "bundle",
+   "section": "パズル",
+   "game": "puzzle",
+   "price": 240,
+   "icon": "💗",
+   "hue": 340,
+   "contents": [
+    {
+     "item": "puzzle:inf30",
+     "n": 4
+    },
+    {
+     "item": "puzzle:coin",
+     "n": 6000
+    }
+   ],
+   "value": 760,
+   "ratio": 3.17
+  },
+  {
+   "id": "offer.puzzle",
+   "name": "あと一歩！お助けパック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "puzzle",
+   "price": 160,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "30分限定",
+   "icon": "🆘",
+   "hue": 350,
+   "desc": "あと少しで届きそうなあなたに",
+   "contents": [
+    {
+     "item": "puzzle:moves5",
+     "n": 3
+    },
+    {
+     "item": "puzzle:hammer",
+     "n": 3
+    },
+    {
+     "item": "puzzle:coin",
+     "n": 6000
+    },
+    {
+     "item": "puzzle:start_prism",
+     "n": 4
+    }
+   ],
+   "value": 970,
+   "ratio": 6.06
+  },
+  {
+   "id": "survivor.chars",
+   "name": "キャラ解放パック",
+   "kind": "bundle",
+   "section": "サバイバー",
+   "game": "survivor",
+   "price": 480,
+   "limit": {
+    "n": 3,
+    "per": "ever"
+   },
+   "icon": "🦸",
+   "hue": 180,
+   "contents": [
+    {
+     "item": "survivor:char_ticket",
+     "n": 1
+    },
+    {
+     "item": "survivor:coin",
+     "n": 20000
+    }
+   ],
+   "value": 1400,
+   "ratio": 2.92
+  },
+  {
+   "id": "survivor.coins",
+   "name": "ネオンコイン大量パック",
+   "kind": "bundle",
+   "section": "サバイバー",
+   "game": "survivor",
+   "price": 980,
+   "limit": {
+    "n": 2,
+    "per": "week"
+   },
+   "icon": "🪙",
+   "hue": 175,
+   "contents": [
+    {
+     "item": "survivor:coin",
+     "n": 90000
+    },
+    {
+     "item": "survivor:reroll",
+     "n": 35
+    }
+   ],
+   "value": 5025,
+   "ratio": 5.13
+  },
+  {
+   "id": "offer.survivor",
+   "name": "リベンジパック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "survivor",
+   "price": 160,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "30分限定",
+   "icon": "🔥",
+   "hue": 15,
+   "desc": "次こそボスを倒そう",
+   "contents": [
+    {
+     "item": "survivor:revive",
+     "n": 3
+    },
+    {
+     "item": "survivor:reroll",
+     "n": 5
+    },
+    {
+     "item": "survivor:coin",
+     "n": 20000
+    }
+   ],
+   "value": 1255,
+   "ratio": 7.84
+  },
+  {
+   "id": "rpg.ssr",
+   "name": "★5確定パック",
+   "kind": "bundle",
+   "section": "アルカナ",
+   "game": "rpg",
+   "price": 4900,
+   "limit": {
+    "n": 1,
+    "per": "season"
+   },
+   "tag": "★5確定",
+   "icon": "🌟",
+   "hue": 50,
+   "contents": [
+    {
+     "item": "rpg:ssr_ticket",
+     "n": 1
+    },
+    {
+     "item": "acct:gem",
+     "n": 1600
+    },
+    {
+     "item": "rpg:exp3",
+     "n": 90
+    },
+    {
+     "item": "rpg:gold",
+     "n": 710000
+    }
+   ],
+   "value": 12280,
+   "ratio": 2.51
+  },
+  {
+   "id": "rpg.pull10",
+   "name": "ピックアップ10連パック",
+   "kind": "bundle",
+   "section": "アルカナ",
+   "game": "rpg",
+   "price": 2440,
+   "limit": {
+    "n": 1,
+    "per": "week"
+   },
+   "icon": "🎟️",
+   "hue": 290,
+   "contents": [
+    {
+     "item": "rpg:pticket",
+     "n": 10
+    },
+    {
+     "item": "rpg:stardust",
+     "n": 500
+    }
+   ],
+   "value": 4560,
+   "ratio": 1.87
+  },
+  {
+   "id": "rpg.grow",
+   "name": "育成応援パック",
+   "kind": "bundle",
+   "section": "アルカナ",
+   "game": "rpg",
+   "price": 980,
+   "limit": {
+    "n": 2,
+    "per": "week"
+   },
+   "icon": "📈",
+   "hue": 120,
+   "contents": [
+    {
+     "item": "rpg:exp3",
+     "n": 70
+    },
+    {
+     "item": "rpg:gold",
+     "n": 370000
+    },
+    {
+     "item": "rpg:crys_fire",
+     "n": 16
+    },
+    {
+     "item": "rpg:crys_water",
+     "n": 16
+    },
+    {
+     "item": "rpg:crys_wind",
+     "n": 16
+    },
+    {
+     "item": "rpg:crys_earth",
+     "n": 16
+    },
+    {
+     "item": "rpg:crys_light",
+     "n": 16
+    },
+    {
+     "item": "rpg:crys_dark",
+     "n": 16
+    }
+   ],
+   "value": 6024,
+   "ratio": 6.15
+  },
+  {
+   "id": "offer.rpg_unlucky",
+   "name": "ピックアップ応援パック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "rpg",
+   "price": 980,
+   "limit": {
+    "n": 1,
+    "per": "week"
+   },
+   "tag": "1時間限定",
+   "icon": "🍀",
+   "hue": 130,
+   "desc": "★5が出なかったあなたへ。天井まであと少し",
+   "contents": [
+    {
+     "item": "rpg:pticket",
+     "n": 10
+    },
+    {
+     "item": "acct:gem",
+     "n": 1500
+    }
+   ],
+   "value": 4960,
+   "ratio": 5.06
+  },
+  {
+   "id": "offer.rpg_lose",
+   "name": "戦力アップ応援パック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "rpg",
+   "price": 480,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "30分限定",
+   "icon": "💪",
+   "hue": 25,
+   "desc": "あと少しの戦力をすぐに",
+   "contents": [
+    {
+     "item": "rpg:exp3",
+     "n": 60
+    },
+    {
+     "item": "rpg:gold",
+     "n": 500000
+    },
+    {
+     "item": "rpg:sweep",
+     "n": 50
+    }
+   ],
+   "value": 4220,
+   "ratio": 8.79
+  },
+  {
+   "id": "gems.160",
+   "name": "💎100",
+   "kind": "gems",
+   "section": "ジェム",
+   "price": 160,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 100
+    }
+   ],
+   "firstBonus": [
+    {
+     "item": "acct:gem",
+     "n": 100
+    }
+   ],
+   "icon": "💎",
+   "hue": 200,
+   "value": 160,
+   "ratio": 1
+  },
+  {
+   "id": "gems.480",
+   "name": "💎310",
+   "kind": "gems",
+   "section": "ジェム",
+   "price": 480,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 310
+    }
+   ],
+   "firstBonus": [
+    {
+     "item": "acct:gem",
+     "n": 310
+    }
+   ],
+   "icon": "💎",
+   "hue": 200,
+   "value": 496,
+   "ratio": 1.03
+  },
+  {
+   "id": "gems.980",
+   "name": "💎650",
+   "kind": "gems",
+   "section": "ジェム",
+   "price": 980,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 650
+    }
+   ],
+   "firstBonus": [
+    {
+     "item": "acct:gem",
+     "n": 650
+    }
+   ],
+   "icon": "💎",
+   "hue": 200,
+   "value": 1040,
+   "ratio": 1.06
+  },
+  {
+   "id": "gems.2440",
+   "name": "💎1,650",
+   "kind": "gems",
+   "section": "ジェム",
+   "price": 2440,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 1650
+    }
+   ],
+   "firstBonus": [
+    {
+     "item": "acct:gem",
+     "n": 1650
+    }
+   ],
+   "tag": "人気",
+   "icon": "💎",
+   "hue": 200,
+   "value": 2640,
+   "ratio": 1.08
+  },
+  {
+   "id": "gems.4900",
+   "name": "💎3,400",
+   "kind": "gems",
+   "section": "ジェム",
+   "price": 4900,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 3400
+    }
+   ],
+   "firstBonus": [
+    {
+     "item": "acct:gem",
+     "n": 3400
+    }
+   ],
+   "icon": "💎",
+   "hue": 200,
+   "value": 5440,
+   "ratio": 1.11
+  },
+  {
+   "id": "gems.9800",
+   "name": "💎7,000",
+   "kind": "gems",
+   "section": "ジェム",
+   "price": 9800,
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 7000
+    }
+   ],
+   "firstBonus": [
+    {
+     "item": "acct:gem",
+     "n": 7000
+    }
+   ],
+   "icon": "💎",
+   "hue": 200,
+   "value": 11200,
+   "ratio": 1.14
+  }
+ ]
+}
