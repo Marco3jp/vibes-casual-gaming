@@ -19,7 +19,7 @@ import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { CHARS, type SurvivorStage } from "../src/games/survivor/data";
-import { botRun, type BotResult } from "../src/games/survivor/bot";
+import { BOT_BOSS_LIMIT, botRun, type BotResult } from "../src/games/survivor/bot";
 import { advantage, genSurvivorStages } from "../src/games/survivor/gen";
 import { DTYPE_NAME, WEAPONS } from "../src/games/survivor/data";
 
@@ -95,11 +95,11 @@ async function survivor(): Promise<string> {
   const stages = genSurvivorStages();
   const jobs: Job[] = [];
   for (const s of stages) for (const p of Object.keys(META_PROFILES)) for (let k = 0; k < runs; k++) jobs.push({ stage: s.id, profile: p, char: CHARS[k % CHARS.length].id, seed: s.id * 1000 + k, style: "weak" });
-  // 弱点を無視した遊び方との差を見る。段階「中」だけ
-  for (const s of stages) for (let k = 0; k < runs; k++) jobs.push({ stage: s.id, profile: "中", char: CHARS[k % CHARS.length].id, seed: s.id * 1000 + k, style: "ignore" });
+  // 弱点を無視した遊び方との差を見る。後半の面は「中」だとどちらも勝てないので「多め」でも見る
+  for (const s of stages) for (const p of ["中", "多め"]) for (let k = 0; k < runs; k++) jobs.push({ stage: s.id, profile: p, char: CHARS[k % CHARS.length].id, seed: s.id * 1000 + k, style: "ignore" });
   const t0 = performance.now();
   const res = await pool<Job, BotResult>(jobs, "survivor", null);
-  const lines = ["## サバイバー", "", `ボットが各ステージ・永続強化の段階ごとに ${runs} 回（キャラを順に替えて）遊んだ結果。クリア率と、クリアできなかった回の平均時間（秒）。390秒はボスを倒しきれずに時間切れになった回。`, ""];
+  const lines = ["## サバイバー", "", `ボットが各ステージ・永続強化の段階ごとに ${runs} 回（キャラを順に替えて）遊んだ結果。クリア率と、クリアできなかった回の平均時間（秒）。${stages[0].bossAt + BOT_BOSS_LIMIT}秒はボスを倒しきれずに時間切れになった回。`, ""];
   lines.push(`| ステージ | ${Object.keys(META_PROFILES).join(" | ")} |`, `|---|${Object.keys(META_PROFILES).map(() => "---").join("|")}|`);
   for (const s of stages) {
     const cells = Object.keys(META_PROFILES).map((p) => {
@@ -111,14 +111,34 @@ async function survivor(): Promise<string> {
     });
     lines.push(`| ${s.id} ${s.name} | ${cells.join(" | ")} |`);
   }
-  lines.push("", "段階「中」での、ボスが出た時点のレベル・平均の秒間ダメージ・残ったボスのHP・倒した数。最後は、有利な攻撃の武器を優先したときと、不利な武器ばかり取ったときのクリア率", "");
+  const avgOf = (l: BotResult[], f: (r: BotResult) => number) => (l.length ? Math.round(l.reduce((a, r) => a + f(r), 0) / l.length) : 0);
+  lines.push("", "1プレイの平均の長さ（全ステージ）と、クリアした回でボスが出てから倒すまでの平均（秒）", "");
+  lines.push(`| | ${Object.keys(META_PROFILES).join(" | ")} |`, `|---|${Object.keys(META_PROFILES).map(() => "---").join("|")}|`);
+  const byProfile = (p: string) => res.filter((_, i) => jobs[i].profile === p && jobs[i].style === "weak");
+  lines.push(`| 1プレイ | ${Object.keys(META_PROFILES).map((p) => `${avgOf(byProfile(p), (r) => r.time)}秒`).join(" | ")} |`);
+  lines.push(`| ボス撃破まで | ${Object.keys(META_PROFILES).map((p) => { const c = byProfile(p).filter((r) => r.clear); return c.length ? `${avgOf(c, (r) => r.bossTime)}秒` : "-"; }).join(" | ")} |`);
+  lines.push("", "ボスへの秒間ダメージ（ボスまで生き残った回）と、クリアした回でボスを倒すまでの秒数", "");
+  lines.push(`| ステージ | ${Object.keys(META_PROFILES).join(" | ")} |`, `|---|${Object.keys(META_PROFILES).map(() => "---").join("|")}|`);
+  for (const s of stages) {
+    const cells = Object.keys(META_PROFILES).map((p) => {
+      const rs = res.filter((_, i) => jobs[i].stage === s.id && jobs[i].profile === p && jobs[i].style === "weak");
+      const met = rs.filter((r) => r.levelAtBoss > 0);
+      const c = rs.filter((r) => r.clear);
+      return met.length ? `${avgOf(met, (r) => r.bossDps)}/秒${c.length ? `・${avgOf(c, (r) => r.bossTime)}秒` : ""}` : "-";
+    });
+    lines.push(`| ${s.id} ${s.name} | ${cells.join(" | ")} |`);
+  }
+  const all = res.filter((_, i) => jobs[i].style === "weak");
+  const clears = all.filter((r) => r.clear);
+  lines.push("", `全体：1プレイ平均 ${avgOf(all, (r) => r.time)}秒、クリアした回の平均 ${avgOf(clears, (r) => r.time)}秒（ボス撃破まで ${avgOf(clears, (r) => r.bossTime)}秒）`);
+  lines.push("", "段階「中」での、ボスが出た時点のレベル・平均の秒間ダメージ・残ったボスのHP・倒した数。最後は、有利な攻撃の武器を優先したときと、不利な武器ばかり取ったときのクリア率（段階「中」と「多め」）", "");
   for (const s of stages) {
     const rs = res.filter((_, i) => jobs[i].stage === s.id && jobs[i].profile === "中" && jobs[i].style === "weak");
-    const ig = res.filter((_, i) => jobs[i].stage === s.id && jobs[i].style === "ignore");
+    const pick = (p: string, style: Job["style"]) => res.filter((_, i) => jobs[i].stage === s.id && jobs[i].profile === p && jobs[i].style === style);
     const avg = (f: (r: BotResult) => number) => Math.round(rs.reduce((a, r) => a + f(r), 0) / rs.length);
     const rate = (l: BotResult[]) => Math.round((l.filter((r) => r.clear).length / l.length) * 100);
     const adv = advantage(s);
-    lines.push(`- ${s.id} ${s.name}（有利: ${adv.good.map((d) => DTYPE_NAME[d]).join("・") || "なし"}／不利: ${adv.bad.map((d) => DTYPE_NAME[d]).join("・") || "なし"}）: Lv${avg((r) => r.levelAtBoss)}・${avg((r) => r.dps)}/秒・ボスHP残り${avg((r) => Math.max(0, r.bossHpLeft))}%・撃破${avg((r) => r.kills)}・弱点を突く ${rate(rs)}% → 無視 ${rate(ig)}%`);
+    lines.push(`- ${s.id} ${s.name}（有利: ${adv.good.map((d) => DTYPE_NAME[d]).join("・") || "なし"}／不利: ${adv.bad.map((d) => DTYPE_NAME[d]).join("・") || "なし"}）: Lv${avg((r) => r.levelAtBoss)}・${avg((r) => r.dps)}/秒・ボスへ${avg((r) => r.bossDps)}/秒・ボスHP残り${avg((r) => Math.max(0, r.bossHpLeft))}%・撃破${avg((r) => r.kills)}・弱点を突く／無視 中 ${rate(rs)}%／${rate(pick("中", "ignore"))}%・多め ${rate(pick("多め", "weak"))}%／${rate(pick("多め", "ignore"))}%`);
   }
   lines.push("", "キャラ別のクリア率（全ステージ・全段階）", "");
   for (const c of CHARS) {

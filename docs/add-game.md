@@ -53,7 +53,7 @@
 
 ## サバイバーのステージ・武器
 
-- ステージ：`src/games/survivor/gen.ts` の `THEMES` と `DEFAULT_TUNING`
+- ステージ：`src/games/survivor/gen.ts` の `THEMES` と `DEFAULT_TUNING`。ボスの HP も `DEFAULT_TUNING.bossHp` にあり、そのステージを越えられるはずの永続強化の段階で30秒ほどで倒せる量にする
 - 武器・敵・永続強化：`src/games/survivor/data.ts`。敵の `resist` が攻撃の種類ごとのダメージ倍率
 
 武器や敵を変えたら `npm run balance -- survivor` で、永続強化の段階ごとのクリア率と、弱点を突いたときの差を確かめる。

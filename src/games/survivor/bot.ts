@@ -12,7 +12,14 @@ export interface BotResult {
   dps: number;
   bossHpLeft: number;
   levelAtBoss: number;
+  /** ボスが出てから倒すまでの秒数。倒せなかったら -1 */
+  bossTime: number;
+  /** ボスに与えた秒間ダメージ */
+  bossDps: number;
 }
+
+/** ボスが出てからこの秒数で倒しきれなければ、ボットは時間切れで終える */
+export const BOT_BOSS_LIMIT = 90;
 
 function choose(w: World, cs: Choice[], favor: string[]): Choice {
   const score = (c: Choice) => {
@@ -37,7 +44,8 @@ export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
   const dt = 1 / 30;
   let wander = 0;
   let levelAtBoss = 0;
-  while (w.state === "play" && w.t < cfg.stage.bossAt + 150) {
+  let bossT0 = -1;
+  while (w.state === "play" && w.t < cfg.stage.bossAt + BOT_BOSS_LIMIT) {
     while (w.pendingChests > 0 || w.pendingLevels > 0) w.pick(choose(w, w.choices(3), favor));
     let dx0 = 0;
     let dy0 = 0;
@@ -93,7 +101,10 @@ export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
       my += Math.sin(wander) * 0.5;
     }
     w.step(dt, mx, my);
-    if (!levelAtBoss && w.bossSpawned) levelAtBoss = w.level;
+    if (!levelAtBoss && w.bossSpawned) {
+      levelAtBoss = w.level;
+      bossT0 = w.t;
+    }
     if ((w.state as string) === "dead" && w.revivesLeft > 0) w.revive();
   }
   const total = Object.values(w.dmgByType).reduce((a, b) => a + b, 0) || 1;
@@ -106,6 +117,8 @@ export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
     dps: Math.round(w.dmgDealt / Math.max(1, w.t)),
     bossHpLeft: w.boss ? Math.round((w.boss.hp / w.boss.maxHp) * 100) : -1,
     levelAtBoss,
+    bossTime: w.state === "clear" ? Math.round(w.t - bossT0) : -1,
+    bossDps: w.boss && w.t > bossT0 ? Math.round((w.boss.maxHp - Math.max(0, w.boss.hp)) / (w.t - bossT0)) : 0,
     dmgShare: Object.fromEntries(Object.entries(w.dmgByType).map(([k, v]) => [k, Math.round((v / total) * 100)])),
   };
 }
