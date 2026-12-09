@@ -333,7 +333,7 @@ function Wheel() {
   };
   const free = freeSpinsLeft();
   return (
-    <Sheet title="ラッキールーレット">
+    <Sheet title="ラッキールーレット" closable={!spinning}>
       <div class="wheel-wrap">
         <div class="wheel-pin">▼</div>
         <div class="wheel" style={{ background: `conic-gradient(${grad})`, transform: `rotate(${angle}deg)` }}>
@@ -353,7 +353,7 @@ function Wheel() {
 }
 
 export function openRoulette() {
-  openModal(() => <Wheel />);
+  openModal(() => <Wheel />, { dismissable: false });
 }
 
 function VipSheet() {
