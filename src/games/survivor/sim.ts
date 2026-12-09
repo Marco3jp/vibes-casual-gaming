@@ -103,9 +103,11 @@ export interface RunConfig {
 
 const VIEW_R = 520;
 const MAX_ENEMIES = 420;
+/** 精鋭が出る間隔（秒） */
+const ELITE_EVERY = 30;
 
 export function xpNeed(level: number): number {
-  return Math.floor(6 + (level - 1) * 5 + Math.pow(level, 1.6));
+  return Math.floor(3 + (level - 1) * 2.5 + Math.pow(level, 1.6) / 2);
 }
 
 export class World {
@@ -139,7 +141,7 @@ export class World {
   dmgDealt = 0;
   dmgByType: Record<DType, number> = { proj: 0, area: 0, beam: 0, chain: 0 };
   private grid = new Map<number, Enemy[]>();
-  private eliteAt = 60;
+  private eliteAt = ELITE_EVERY;
   sfxQueue: string[] = [];
 
   constructor(cfg: RunConfig) {
@@ -265,7 +267,7 @@ export class World {
       }
     }
     if (this.t >= this.eliteAt && !this.bossSpawned) {
-      this.eliteAt += 60;
+      this.eliteAt += ELITE_EVERY;
       const pickId = this.rng.pick(st.featured);
       const def = ENEMIES.find((e) => e.id === pickId)!;
       this.spawnAt(def, { elite: true });
@@ -275,7 +277,7 @@ export class World {
       this.bossSpawned = true;
       const b = st.boss;
       const hard = this.cfg.hard ? 2.2 : 1;
-      const hp = BOSS_BASE.hp * st.hpMul * hard;
+      const hp = st.bossHp * hard;
       const a = this.rng.next() * Math.PI * 2;
       this.boss = {
         id: this.nextId++, def: { ...ENEMIES[1], id: "boss", name: b.name, hp, r: BOSS_BASE.r, speed: BOSS_BASE.speed, dmg: BOSS_BASE.dmg, xp: BOSS_BASE.xp, trait: "none" },

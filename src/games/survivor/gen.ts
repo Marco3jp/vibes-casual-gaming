@@ -31,6 +31,11 @@ export interface SurvivorTuning {
   hpMul: number[];
   hpGrowth: number[];
   dmgMul: number[];
+  /**
+   * ボスの HP。そのステージを越えられるはずの永続強化の段階（1〜2面はなし、3面は少し、4〜5面は中、6〜7面は多め、8面は最大）で、
+   * ボスが出た時点の火力から30秒ほどで倒せる量にする
+   */
+  bossHp: number[];
   /** 毎秒の出現の重さ。時間とともに増える */
   baseBudget: number;
   budgetGrowth: number;
@@ -38,8 +43,9 @@ export interface SurvivorTuning {
 
 export const DEFAULT_TUNING: SurvivorTuning = {
   hpMul: [1, 1.25, 1.5, 1.8, 2.1, 2.5, 3, 3.6],
-  hpGrowth: [0.3, 0.36, 0.42, 0.5, 0.58, 0.66, 0.75, 0.85],
+  hpGrowth: [0.6, 0.72, 0.84, 1, 1.16, 1.32, 1.5, 1.7],
   dmgMul: [1, 1.1, 1.2, 1.3, 1.45, 1.6, 1.75, 2],
+  bossHp: [4300, 5000, 3000, 10400, 6300, 14000, 9000, 8000],
   baseBudget: 1.6,
   budgetGrowth: 0.25,
 };
@@ -47,11 +53,11 @@ export const DEFAULT_TUNING: SurvivorTuning = {
 export function genSurvivorStages(tuning: SurvivorTuning = DEFAULT_TUNING): SurvivorStage[] {
   return THEMES.map((th, i) => {
     const waves: StageWave[] = [];
-    const seg = 20;
-    const bossAt = 240;
-    for (let k = 0; k * seg < bossAt + 120; k++) {
+    const seg = 10;
+    const bossAt = 120;
+    for (let k = 0; k * seg < bossAt + 60; k++) {
       const budget = tuning.baseBudget * (1 + k * tuning.budgetGrowth) * (1 + i * 0.08);
-      // 最初の1分は軽い敵だけ、次の1分は重い敵を半分にする。初期武器でも削れるところから始める
+      // 最初の30秒は軽い敵だけ、次の30秒は重い敵を半分にする。初期武器でも削れるところから始める
       const weights: Record<string, number> = {};
       for (const [id, w] of Object.entries(th.weights)) {
         const heavy = cost(id) > 1.2;
@@ -72,7 +78,7 @@ export function genSurvivorStages(tuning: SurvivorTuning = DEFAULT_TUNING): Surv
       .sort((a, b) => Number(ENEMIES.find((e) => e.id === b[0])!.trait !== "none") - Number(ENEMIES.find((e) => e.id === a[0])!.trait !== "none") || b[1] - a[1])
       .slice(0, 2)
       .map(([id]) => id);
-    return { id: i + 1, name: th.name, hue: th.hue, hpMul: tuning.hpMul[i], hpGrowth: tuning.hpGrowth[i], dmgMul: tuning.dmgMul[i], bossAt, boss: th.boss, waves, featured };
+    return { id: i + 1, name: th.name, hue: th.hue, hpMul: tuning.hpMul[i], hpGrowth: tuning.hpGrowth[i], dmgMul: tuning.dmgMul[i], bossAt, bossHp: tuning.bossHp[i], boss: th.boss, waves, featured };
   });
 }
 

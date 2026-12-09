@@ -4,7 +4,7 @@ import { SV } from "./items";
 
 export const missions: MissionDef[] = [
   { id: "sv.d.kills", period: "daily", game: "survivor", key: "survivor.kills", target: 500, label: "サバイバーで敵を500体倒す", rewards: [{ item: GEM, n: 30 }, { item: SV.coin, n: 300 }], passXp: 30 },
-  { id: "sv.d.min", period: "daily", game: "survivor", key: "survivor.minutes", target: 6, label: "サバイバーで合計6分生き残る", rewards: [{ item: SV.reroll, n: 2 }, { item: GEM, n: 20 }], passXp: 30 },
+  { id: "sv.d.min", period: "daily", game: "survivor", key: "survivor.minutes", target: 5, label: "サバイバーで合計5分生き残る", rewards: [{ item: SV.reroll, n: 2 }, { item: GEM, n: 20 }], passXp: 30 },
   { id: "sv.d.play", period: "daily", game: "survivor", key: "play.survivor", target: 2, label: "サバイバーを2回遊ぶ", rewards: [{ item: SV.revive, n: 1 }, { item: GEM, n: 20 }], passXp: 25 },
   { id: "sv.w.clear", period: "weekly", game: "survivor", key: "survivor.clear", target: 4, label: "サバイバーのステージを4回クリア", rewards: [{ item: GEM, n: 150 }, { item: SV.coin, n: 3000 }], passXp: 80 },
   { id: "sv.w.kills", period: "weekly", game: "survivor", key: "survivor.kills", target: 5000, label: "サバイバーで敵を5000体倒す", rewards: [{ item: GEM, n: 120 }, { item: SV.dash, n: 2 }], passXp: 80 },

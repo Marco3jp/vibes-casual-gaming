@@ -19,7 +19,7 @@ export interface BotResult {
 }
 
 /** ボスが出てからこの秒数で倒しきれなければ、ボットは時間切れで終える */
-export const BOT_BOSS_LIMIT = 150;
+export const BOT_BOSS_LIMIT = 90;
 
 function choose(w: World, cs: Choice[], favor: string[]): Choice {
   const score = (c: Choice) => {
