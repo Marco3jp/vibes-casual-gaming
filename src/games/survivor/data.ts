@@ -129,7 +129,7 @@ export const ENEMIES: EnemyDef[] = [
   { id: "dasher", name: "ダッシャー", shape: "star", hue: 300, hp: 46, speed: 50, dmg: 12, r: 12, xp: 4, trait: "dasher", resist: { chain: 1.3 }, hint: "ときどき突進してくる" },
 ];
 
-export const BOSS_BASE = { hp: 1500, speed: 42, dmg: 22, r: 34, xp: 60 };
+export const BOSS_BASE = { speed: 42, dmg: 22, r: 34, xp: 60 };
 
 export interface CharDef {
   id: string;
@@ -196,6 +196,7 @@ export interface SurvivorStage {
   hpGrowth: number;
   dmgMul: number;
   bossAt: number;
+  bossHp: number;
   boss: { name: string; hue: number; shape: number; resist: Partial<Record<DType, number>>; pattern: "ring" | "spiral" | "burst" };
   waves: StageWave[];
   /** 出現の多い敵。ステージ選択で弱点の案内に使う */

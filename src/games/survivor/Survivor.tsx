@@ -119,7 +119,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
           {adv.bad.length > 0 && <span class="bad">不利: {adv.bad.map((d) => DTYPE_NAME[d]).join("・")}</span>}
         </div>
         <div class="si-boss">
-          ボス: {stage.boss.name}（4:00 に出現）　{st.best[stage.id] ? `最高 ${fmtMinSec(st.best[stage.id] * 1000)}` : ""}
+          ボス: {stage.boss.name}（{fmtMinSec(stage.bossAt * 1000)} に出現）　{st.best[stage.id] ? `最高 ${fmtMinSec(st.best[stage.id] * 1000)}` : ""}
         </div>
         {st.cleared[stage.id] ? (
           <label class="si-hard">
@@ -492,7 +492,8 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
     st.best[r.stage.id] = Math.max(st.best[r.stage.id] ?? 0, Math.round(r.time));
     commit();
     track("survivor.kills", r.kills);
-    track("survivor.minutes", Math.floor(r.time / 60));
+    // 1プレイが2分半ほどなので、分で切り捨てると半端の30秒が毎回消える
+    track("survivor.minutes", Math.floor(r.time / 30) / 2);
     if (r.clear) {
       track("survivor.clear");
       trackMax("survivor.stage", r.stage.id);
