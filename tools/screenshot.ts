@@ -131,8 +131,8 @@ try {
   await page.locator(".rpg-tabs button").nth(1).click();
   await shot("23-rpg-heroes", 600);
   await page.locator(".hero-card").first().click();
-  await shot("24-rpg-hero-detail", 600);
-  await closeTop();
+  await shot("24-rpg-hero-page", 600);
+  await page.locator(".hero-page .back").click();
   await page.locator(".rpg-tabs button").nth(0).click();
   await page.locator(".stage-row").first().click();
   await shot("25-rpg-prebattle", 500);

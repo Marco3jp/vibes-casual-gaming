@@ -2,7 +2,7 @@ import { useEffect } from "preact/hooks";
 import { Emblem, profileEmblem } from "../art/Art";
 import { play } from "../core/audio";
 import { ui } from "../core/economy";
-import { GEM, YEN } from "../core/items";
+import { GEM, YEN, type Reward } from "../core/items";
 import { badgeCounts, rollover, vip } from "../core/progress";
 import { gameById } from "../core/registry";
 import { claimMonthly, shopBadge } from "../core/shop";
@@ -12,11 +12,12 @@ import { Catalog } from "./Catalog";
 import { Home } from "./Home";
 import { Inventory } from "./Inventory";
 import { Missions } from "./Missions";
+import { useHeld } from "./flight";
 import { ModalHost, modalCount, openModal, closeModal } from "./modal";
 import { Pass } from "./Pass";
 import { openLogin, openVip, showLevelUp, showOffer, showRewards, showShortage, welcome } from "./popups";
 import { Profile } from "./Profile";
-import { go, useRoute, type Route } from "./router";
+import { current, go, useRoute, type Route } from "./router";
 import { Shop } from "./Shop";
 import { Toasts } from "./Toasts";
 import { Badge, RollingNumber } from "./widgets";
@@ -24,6 +25,8 @@ import { Badge, RollingNumber } from "./widgets";
 function TopBar() {
   const s = useSave();
   const need = acctXpNeed(s.acct.level);
+  const heldYen = useHeld(YEN);
+  const heldGem = useHeld(GEM);
   return (
     <header class="topbar">
       <button class="tb-profile" onClick={() => go({ name: "profile" })}>
@@ -39,25 +42,25 @@ function TopBar() {
         VIP{vip()}
       </button>
       <div class="tb-spacer" />
-      <button class="pill pill-yen" onClick={() => go({ name: "shop" })}>
+      <button class="pill pill-yen" data-fly={YEN} onClick={() => go({ name: "shop" })}>
         <span class="pill-icon">💴</span>
-        <RollingNumber value={s.inv[YEN] ?? 0} prefix="¥" />
+        <RollingNumber value={(s.inv[YEN] ?? 0) - heldYen} prefix="¥" />
       </button>
-      <button class="pill pill-gem" onClick={() => go({ name: "shop", section: "ジェム" })}>
+      <button class="pill pill-gem" data-fly={GEM} onClick={() => go({ name: "shop", section: "ジェム" })}>
         <span class="pill-icon">💎</span>
-        <RollingNumber value={s.inv[GEM] ?? 0} />
+        <RollingNumber value={(s.inv[GEM] ?? 0) - heldGem} />
         <span class="pill-plus">+</span>
       </button>
     </header>
   );
 }
 
-const TABS: { route: Route; label: string; icon: string; badge: () => number }[] = [
+const TABS: { route: Route; label: string; icon: string; badge: () => number; fly?: string }[] = [
   { route: { name: "home" }, label: "ホーム", icon: "🏠", badge: () => badgeCounts().home },
   { route: { name: "missions" }, label: "ミッション", icon: "📋", badge: () => badgeCounts().missions },
   { route: { name: "pass" }, label: "パス", icon: "🎫", badge: () => badgeCounts().pass },
   { route: { name: "shop" }, label: "ショップ", icon: "🛒", badge: () => shopBadge() },
-  { route: { name: "inventory" }, label: "もちもの", icon: "🎒", badge: () => 0 },
+  { route: { name: "inventory" }, label: "もちもの", icon: "🎒", badge: () => 0, fly: "bag" },
 ];
 
 function BottomNav({ route }: { route: Route }) {
@@ -65,7 +68,7 @@ function BottomNav({ route }: { route: Route }) {
   return (
     <nav class="bottomnav">
       {TABS.map((t) => (
-        <button class={`tab ${route.name === t.route.name ? "on" : ""}`} onClick={() => (play("tap"), go(t.route))}>
+        <button class={`tab ${route.name === t.route.name ? "on" : ""}`} data-fly={t.fly} onClick={() => (play("tap"), go(t.route))}>
           <span class="tab-icon">{t.icon}</span>
           <span class="tab-label">{t.label}</span>
           <Badge n={t.badge()} />
@@ -75,9 +78,19 @@ function BottomNav({ route }: { route: Route }) {
   );
 }
 
+// ゲームの画面にいる間は、¥（ウォレット残高）が見える演出とオファーを出さずに溜めておき、外に出てから出す
+const deferred: (() => void)[] = [];
+const hasYen = (rs: Reward[]) => rs.some((r) => r.item === YEN);
+function outsideGame(show: () => void) {
+  if (current().name === "game") deferred.push(show);
+  else show();
+}
+
 /** 起動時や画面に戻ったときに出すポップアップを1つずつ順に出す */
 function popupScheduler() {
   if (modalCount() > 0) return;
+  const next = deferred.shift();
+  if (next) return next();
   const s = S();
   if (!s.tutorialDone) return welcome();
   if (s.login.pendingDay) return openLogin();
@@ -90,10 +103,16 @@ export function App() {
   useEffect(() => {
     rollover();
     const offs = [
-      ui.on("rewards", (e) => showRewards(e.rewards, e.title, e.sub)),
+      ui.on("rewards", (e) => {
+        const show = () => showRewards(e.rewards, e.title, e.sub, e.purchase);
+        hasYen(e.rewards) ? outsideGame(show) : show();
+      }),
       ui.on("shortage", (e) => showShortage(e.item, e.need)),
-      ui.on("offer", (e) => showOffer(e.id)),
-      ui.on("levelup", (e) => showLevelUp(e.level, e.rewards)),
+      ui.on("offer", (e) => outsideGame(() => showOffer(e.id))),
+      ui.on("levelup", (e) => {
+        const show = () => showLevelUp(e.level, e.rewards);
+        hasYen(e.rewards) ? outsideGame(show) : show();
+      }),
       ui.on("sfx", (e) => play(e.name)),
     ];
     const id = setInterval(() => {

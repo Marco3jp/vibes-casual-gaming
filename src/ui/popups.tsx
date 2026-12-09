@@ -12,14 +12,20 @@ import { PRODUCTS, buy, firstBonusAvailable, offerActive, product, remaining, ty
 import { S, commit, useSave } from "../core/store";
 import { dayKey } from "../core/time";
 import { Rng } from "../core/rng";
+import { fly, hold, release } from "./flight";
 import { confetti, moneyRain } from "./fx";
 import { Sheet, closeModal, openModal } from "./modal";
-import { go } from "./router";
+import { current, go } from "./router";
 import { Btn, Countdown, Ratio, RewardRow } from "./widgets";
 
-export function showRewards(rewards: Reward[], title: string, sub?: string) {
+export function showRewards(rewards: Reward[], title: string, sub?: string, purchase = false) {
   const yen = rewards.find((r) => r.item === YEN);
+  const gem = rewards.find((r) => r.item === GEM);
   const big = yen || rewards.some((r) => (item(r.item).rarity ?? 0) >= 5 || (r.item === GEM && r.n >= 300));
+  if (purchase) {
+    confetti(70);
+    vibrate([30, 30, 30]);
+  }
   if (yen) {
     moneyRain("💴", Math.min(60, 12 + Math.floor(yen.n / 25)));
     sfx("yen");
@@ -28,31 +34,75 @@ export function showRewards(rewards: Reward[], title: string, sub?: string) {
     sfx("reward");
   }
   if (big) confetti(yen && yen.n >= 500 ? 200 : 90);
-  openModal(() => (
-    <div class={`reward-pop ${yen ? "has-yen" : ""}`} onClick={() => closeModal()}>
-      <div class="reward-title">{title}</div>
-      {sub && <div class="reward-sub">{sub}</div>}
-      {yen && (
-        <div class="yen-get">
-          <span class="yen-amount">{fmtYen(yen.n)}</span>
-          <span class="yen-label">GET!!</span>
-          <div class="yen-wallet">ウォレット残高 {fmtYen(count(YEN))}</div>
+  hold(rewards);
+  let flown = false;
+  let ref: HTMLDivElement | null = null;
+  const close = () => {
+    flown = true;
+    const sources = ref ? [...ref.querySelectorAll<HTMLElement>("[data-item]")].map((el) => ({ el, reward: rewards.find((r) => r.item === el.dataset.item)! })).filter((x) => x.reward) : [];
+    closeModal(id);
+    fly(sources);
+    const rest = rewards.filter((r) => !sources.some((x) => x.reward === r));
+    if (rest.length) release(rest);
+  };
+  const id = openModal(
+    () => (
+      <div class={`reward-pop ${yen ? "has-yen" : ""} ${purchase ? "purchase" : ""}`} ref={(el) => {
+          ref = el;
+        }} onClick={close}>
+        {purchase && <div class="buy-stamp">購入完了</div>}
+        <div class="reward-title">{title}</div>
+        {sub && <div class="reward-sub">{sub}</div>}
+        {yen && (
+          <div class="yen-get" data-item={YEN}>
+            <span class="icon yen-icon">💴</span>
+            <span class="yen-amount">{fmtYen(yen.n)}</span>
+            <span class="yen-label">GET!!</span>
+          </div>
+        )}
+        {gem && gem.n >= 100 && (
+          <div class="gem-get" data-item={GEM}>
+            <Icon icon={item(GEM).icon} size={52} />
+            <span class="gem-amount">
+              +<CountUp to={gem.n} />
+            </span>
+          </div>
+        )}
+        <div class="reward-grid">
+          {rewards
+            .filter((r) => r !== yen && !(r === gem && gem.n >= 100))
+            .map((r, i) => (
+              <div class="reward-cell" style={{ animationDelay: `${i * 70}ms` }} key={r.item} data-item={r.item}>
+                <Icon icon={item(r.item).icon} size={44} />
+                <div class="reward-n">×{fmtNum(r.n)}</div>
+                <div class="reward-name">{item(r.item).name}</div>
+              </div>
+            ))}
         </div>
-      )}
-      <div class="reward-grid">
-        {rewards
-          .filter((r) => r !== yen)
-          .map((r, i) => (
-            <div class="reward-cell" style={{ animationDelay: `${i * 70}ms` }} key={r.item}>
-              <Icon icon={item(r.item).icon} size={44} />
-              <div class="reward-n">×{fmtNum(r.n)}</div>
-              <div class="reward-name">{item(r.item).name}</div>
-            </div>
-          ))}
+        <div class="tap-hint">タップして受け取る</div>
       </div>
-      <div class="tap-hint">タップして閉じる</div>
-    </div>
-  ));
+    ),
+    { onClose: () => !flown && release(rewards) },
+  );
+}
+
+/** 0 から数え上げる。ジェムの大きな受け取りで使う */
+function CountUp({ to }: { to: number }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now();
+    const dur = Math.min(1400, 500 + to / 4);
+    let raf = 0;
+    const step = (now: number) => {
+      const u = Math.min(1, (now - t0) / dur);
+      setN(Math.round(to * (1 - Math.pow(1 - u, 3))));
+      if (u < 1) raf = requestAnimationFrame(step);
+      else play("coin");
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return <>{fmtNum(n)}</>;
 }
 
 export function showLevelUp(level: number, rewards: Reward[]) {
@@ -68,7 +118,7 @@ export function showLevelUp(level: number, rewards: Reward[]) {
   ));
 }
 
-function ProductBig({ p, onBought }: { p: Product; onBought?: () => void }) {
+function ProductBig({ p, onBought }: { p: Product; onBought: () => void }) {
   const until = offerActive(p);
   return (
     <div class="product-big" style={{ "--hue": p.hue }}>
@@ -83,7 +133,7 @@ function ProductBig({ p, onBought }: { p: Product; onBought?: () => void }) {
       </div>
       <RewardRow rewards={[...p.contents, ...(firstBonusAvailable(p) ? p.firstBonus! : [])]} size={30} />
       {until && <Countdown until={until} />}
-      <Btn kind="gold" onClick={() => buy(p.id) && (closeModal(), onBought?.())}>
+      <Btn kind="gold" onClick={() => buy(p.id) && onBought()}>
         {p.price === 0 ? "無料で受け取る" : `${fmtYen(p.price)} で購入`}
       </Btn>
     </div>
@@ -94,10 +144,10 @@ export function showOffer(id: string) {
   const p = product(id);
   if (!p || !offerActive(p) || remaining(p) <= 0) return;
   play("levelup");
-  openModal(() => (
-    <Sheet title={<span class="offer-title">⚡ あなただけの特別オファー ⚡</span>} class="offer-sheet">
-      <ProductBig p={p} />
-      <button class="link" onClick={() => closeModal()}>
+  const mid = openModal(() => (
+    <Sheet title={<span class="offer-title">⚡ あなただけの特別オファー ⚡</span>} class="offer-sheet" onClose={() => closeModal(mid)}>
+      <ProductBig p={p} onBought={() => closeModal(mid)} />
+      <button class="link" onClick={() => closeModal(mid)}>
         今はいい
       </button>
     </Sheet>
@@ -105,15 +155,16 @@ export function showOffer(id: string) {
 }
 
 export function confirmBuy(p: Product) {
-  openModal(() => <ConfirmBuy p={p} />);
+  const id = openModal(() => <ConfirmBuy p={p} close={() => closeModal(id)} />);
 }
 
-function ConfirmBuy({ p }: { p: Product }) {
+// buy() の中で受け取り演出のモーダルが上に積まれるので、閉じるときは一番上ではなく自分を id で閉じる
+function ConfirmBuy({ p, close }: { p: Product; close: () => void }) {
   const s = useSave();
   const wallet = s.inv[YEN] ?? 0;
   const contents = [...p.contents, ...(firstBonusAvailable(p) ? p.firstBonus! : [])];
   return (
-    <Sheet title="購入の確認">
+    <Sheet title="購入の確認" onClose={close}>
       <div class="confirm-product" style={{ "--hue": p.hue }}>
         <Icon icon={p.icon} size={56} />
         <div class="pb-name">{p.name}</div>
@@ -137,7 +188,7 @@ function ConfirmBuy({ p }: { p: Product }) {
           購入後 <b class={wallet < p.price ? "neg" : ""}>{fmtYen(wallet - p.price)}</b>
         </div>
       </div>
-      <Btn kind="gold" onClick={() => buy(p.id) && closeModal()}>
+      <Btn kind="gold" onClick={() => buy(p.id) && close()}>
         {p.price === 0 ? "受け取る" : `${fmtYen(p.price)} で購入する`}
       </Btn>
     </Sheet>
@@ -146,16 +197,32 @@ function ConfirmBuy({ p }: { p: Product }) {
 
 export function showShortage(itemId: string, need: number) {
   sfx("bad");
+  if (current().name === "game") {
+    // ゲームの中では ¥ の値札を出さない。足りない数と手に入る場所だけ伝える
+    const d = item(itemId);
+    openModal(() => (
+      <Sheet title={`${d.name}が足りません`}>
+        <p class="center">
+          <Icon icon={d.icon} size={28} /> あと ×{fmtNum(need)}
+        </p>
+        {itemId === GEM && <p class="center muted">ジェムはミッション・ログインボーナス・ルーレットで手に入ります</p>}
+        <Btn kind="ghost" onClick={() => closeModal()}>
+          とじる
+        </Btn>
+      </Sheet>
+    ));
+    return;
+  }
   if (itemId === GEM) {
     const packs = PRODUCTS.filter((p) => p.kind === "gems").slice(0, 4);
-    openModal(() => (
-      <Sheet title="ジェムが足りません">
+    const id = openModal(() => (
+      <Sheet title="ジェムが足りません" onClose={() => closeModal(id)}>
         <p class="center">
           あと <b>💎{fmtNum(need)}</b> 必要です
         </p>
         <div class="gem-quick">
           {packs.map((p) => (
-            <button class="gem-pack" onClick={() => buy(p.id) && closeModal()}>
+            <button class="gem-pack" onClick={() => buy(p.id) && closeModal(id)}>
               {firstBonusAvailable(p) && <span class="first2x">初回2倍</span>}
               <Icon icon="💎" size={30} />
               <b>{p.name}</b>
@@ -191,13 +258,13 @@ export function showShortage(itemId: string, need: number) {
   }
   const d = item(itemId);
   const related = PRODUCTS.filter((p) => p.kind !== "offer" && p.contents.some((r) => r.item === itemId)).slice(0, 2);
-  openModal(() => (
-    <Sheet title={`${d.name}が足りません`}>
+  const id = openModal(() => (
+    <Sheet title={`${d.name}が足りません`} onClose={() => closeModal(id)}>
       <p class="center">
         <Icon icon={d.icon} size={28} /> あと ×{fmtNum(need)}
       </p>
       {related.map((p) => (
-        <ProductBig p={p} />
+        <ProductBig p={p} onBought={() => closeModal(id)} />
       ))}
     </Sheet>
   ));
@@ -331,6 +398,30 @@ function VipSheet() {
 
 export function openVip() {
   openModal(() => <VipSheet />);
+}
+
+function EmblemInfo({ close }: { close: () => void }) {
+  const s = useSave();
+  const boxes = s.inv["acct:emblem_box"] ?? 0;
+  return (
+    <Sheet title="紋章" onClose={close}>
+      <div class="emblem-info">
+        <Emblem spec={profileEmblem(s.acct.emblem)} size={120} />
+        <p>紋章はあなたのアイコンです。画面の左上と、プロフィールに出ます。</p>
+        <p class="muted small">紋章カプセルを開けると、紋章がランダムで1つ手に入ります。レアな紋章ほど形が複雑になり、★4からは光り、★5は動きます。カプセルはアカウントのレベルアップ・ログインボーナス・パスの報酬で手に入ります。</p>
+      </div>
+      <Btn kind="gold" disabled={boxes === 0} onClick={() => (close(), openCapsule())}>
+        🔮 カプセルを開ける（{boxes}）
+      </Btn>
+      <Btn kind="ghost" onClick={() => (close(), go({ name: "profile" }))}>
+        紋章を付け替える（{s.acct.emblems.length}個）
+      </Btn>
+    </Sheet>
+  );
+}
+
+export function openEmblemInfo() {
+  const id = openModal(() => <EmblemInfo close={() => closeModal(id)} />);
 }
 
 const CAPSULE_WEIGHTS = [0, 48, 30, 15, 5.5, 1.5];

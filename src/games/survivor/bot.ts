@@ -80,7 +80,7 @@ export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
     let best = null as null | { x: number; y: number; d: number };
     for (const p of w.pickups) {
       const d = Math.hypot(p.x - w.px, p.y - w.py);
-      const v = d - (p.kind === "chest" || p.kind === "yen" ? 200 : 0);
+      const v = d - (p.kind === "chest" || p.kind === "bag" ? 200 : 0);
       if (d < 420 && (!best || v < best.d)) best = { x: p.x, y: p.y, d: v };
     }
     if (best) {

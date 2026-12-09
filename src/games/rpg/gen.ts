@@ -3,7 +3,7 @@
 import { Rng } from "../../core/rng";
 import { simulate, type CombatantInit } from "./battle";
 import {
-  ROLE_BASE, elemMul, expNeed, goldNeed, heroStats, monsterStats, powerOf,
+  CHAPTER_CLEAR_GEMS, ROLE_BASE, elemMul, expNeed, goldNeed, heroStats, monsterStats, powerOf,
   type HeroDef, type MonsterDef, type PassiveId, type Role, type SkillDef, type StageDef,
 } from "./data";
 import { ELEMENTS, ELEMENT_INFO, RP, type Element } from "./items";
@@ -227,9 +227,9 @@ function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element
   if (exp3) first.push({ item: RP.exp3, n: exp3 });
   if (exp2) first.push({ item: RP.exp2, n: exp2 });
   first.push({ item: RP.gold, n: Math.round(gold / 100) * 100 + 500 });
-  first.push({ item: "acct:gem", n: boss ? 100 : 30 });
+  first.push({ item: "acct:gem", n: (boss ? 100 : 30) + (chapterEnd ? CHAPTER_CLEAR_GEMS : 0) });
   first.push({ item: RP.crystal(el), n: boss ? 8 : 2 });
-  if (chapterEnd) first.push({ item: "acct:yen", n: 200 }, { item: RP.ticket, n: 1 });
+  if (chapterEnd) first.push({ item: RP.ticket, n: 1 });
   const repeat = [
     { item: RP.gold, n: Math.round((300 + i * 60) / 10) * 10 },
     { item: RP.exp1, n: 2 + Math.floor(i / 8) },

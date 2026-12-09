@@ -2,21 +2,19 @@ import { useState } from "preact/hooks";
 import { Emblem, Icon } from "../../art/Art";
 import { play } from "../../core/audio";
 import { count, grant, pay, toast } from "../../core/economy";
-import { GEM, YEN, item, type Reward } from "../../core/items";
+import { GEM, item, type Reward } from "../../core/items";
 import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
-import { product } from "../../core/shop";
 import { commit, useSave, useTick } from "../../core/store";
 import { fmtMinSec, weekKey } from "../../core/time";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
-import { confirmBuy } from "../../ui/popups";
 import { Badge, Btn, RewardRow } from "../../ui/widgets";
 import { confetti } from "../../ui/fx";
 import { simulate, type BattleResult } from "./battle";
 import { BattleView } from "./BattleView";
-import { elemMul, strongAgainst, type StageDef } from "./data";
+import { CHAPTER_CLEAR_GEMS, elemMul, strongAgainst, type StageDef } from "./data";
 import { DUNGEONS } from "./gen";
 import { ElemBadge, HeroCard, heroSpec } from "./HeroCard";
-import { Heroes } from "./Heroes";
+import { HeroPage, Heroes, seeHero } from "./Heroes";
 import {
   CHAPTERS, DUNGEON_STAGES, IDLE_CAP_H, MONSTERS, STAGES, STAMINA_MS, allyTeam, autoTeam, claimIdle, dungeonUsed, enemyTeamOf, hero,
   idlePreview, maxStamina, powerOfOwned, refillCost, refillWithGems, rpg, syncStamina, teamPower, useSsrTicket,
@@ -207,7 +205,7 @@ function Adventure({ onBattle }: { onBattle: (s: StageDef) => void }) {
       </div>
       <div class="chapter-head" style={{ "--hue": ELEMENT_INFO[CHAPTERS[ch - 1].element].hue }}>
         第{ch}章 {CHAPTERS[ch - 1].name}
-        <small>クリアで ¥200</small>
+        <small>クリアで 💎{CHAPTER_CLEAR_GEMS}</small>
       </div>
       <div class="stage-list">
         {stages.map((s) => {
@@ -302,7 +300,8 @@ function Exchange() {
             </div>
             <Btn
               small
-              kind="gold"
+              kind="primary"
+              class="ex-buy"
               disabled={n >= x.limit}
               onClick={() => {
                 if (!pay([{ item: RP.dust, n: x.cost }])) return;
@@ -311,7 +310,7 @@ function Exchange() {
                 grant([x.reward], { title: "交換しました" });
               }}
             >
-              ✨{x.cost}
+              ✨ {x.cost}
             </Btn>
           </div>
         );
@@ -368,8 +367,7 @@ function Result({ b, onClose, onRetry }: { b: BattleState; onClose: () => void; 
         trackMax("rpg.maxstage", b.stage.id);
       }
       commit();
-      const yen = rewards.some((r) => r.item === YEN);
-      grant(rewards, { silent: !yen, title: "第" + b.stage.chapter + "章 クリア！" });
+      grant(rewards, { silent: !(b.stage.boss && !prev && !b.dungeon), title: "第" + b.stage.chapter + "章 クリア！" });
       confetti(stars * 40);
     } else {
       // 負けたらスタミナは半分戻す
@@ -401,9 +399,6 @@ function Result({ b, onClose, onRetry }: { b: BattleState; onClose: () => void; 
           <p>💡 敵は {ELEMENT_INFO[b.stage.element].icon}{ELEMENT_INFO[b.stage.element].name}属性。{strongAgainst(b.stage.element).map((e) => ELEMENT_INFO[e].icon + ELEMENT_INFO[e].name).join("・")}属性のキャラで弱点を突こう</p>
           <p>💡 キャラのレベル上げ・限界突破で戦力アップ（推奨 {b.stage.power.toLocaleString("ja-JP")}／今 {teamPower().toLocaleString("ja-JP")}）</p>
           <p class="muted small">スタミナを半分返しました</p>
-          <Btn kind="pink" onClick={() => confirmBuy(product("offer.rpg_lose") ?? product("rpg.grow")!)}>
-            💪 戦力アップ応援パックを見る
-          </Btn>
         </div>
       )}
       <Btn kind="green" onClick={onRetry}>
@@ -420,6 +415,7 @@ export function RpgScreen({ exit }: { exit: () => void }) {
   const s = useSave();
   const [tab, setTab] = useState<Tab>("adventure");
   const [battle, setBattle] = useState<BattleState | null>(null);
+  const [heroPage, setHeroPage] = useState<{ id: string; ids: string[] } | null>(null);
   const [phase, setPhase] = useState<"fight" | "result">("fight");
   const [speed, setSpeedState] = useState(() => Number(localStorage.getItem("rpg-speed") ?? 2));
   const setSpeed = (n: number) => {
@@ -466,6 +462,14 @@ export function RpgScreen({ exit }: { exit: () => void }) {
       </div>
     );
   }
+  if (heroPage) {
+    const show = (id: string) => (seeHero(id), setHeroPage({ ...heroPage, id }));
+    return (
+      <div class="game-shell rpg">
+        <HeroPage id={heroPage.id} ids={heroPage.ids} onMove={show} onBack={() => setHeroPage(null)} />
+      </div>
+    );
+  }
   return (
     <div class="game-shell rpg">
       <div class="gs-top">
@@ -502,7 +506,7 @@ export function RpgScreen({ exit }: { exit: () => void }) {
         ))}
       </div>
       {tab === "adventure" && <Adventure onBattle={(st2) => open(st2)} />}
-      {tab === "heroes" && <Heroes />}
+      {tab === "heroes" && <Heroes onOpen={(id, ids) => (seeHero(id), setHeroPage({ id, ids }), scrollTo(0, 0))} />}
       {tab === "summon" && <Summon />}
       {tab === "dungeon" && <Dungeon onBattle={(st2, d) => open(st2, d)} />}
       {tab === "exchange" && <Exchange />}

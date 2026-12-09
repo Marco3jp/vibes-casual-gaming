@@ -6,15 +6,18 @@ import { item } from "../../core/items";
 import { track } from "../../core/progress";
 import { commit, useSave } from "../../core/store";
 import { confetti } from "../../ui/fx";
-import { Sheet, closeModal, openModal } from "../../ui/modal";
 import { Btn } from "../../ui/widgets";
 import { MAX_RANK, PASSIVE_INFO, ROLE_INFO, levelCap, rankCost } from "./data";
 import { ElemBadge, HeroCard, Stars, heroSpec } from "./HeroCard";
 import { applyLevel, canRankUp, hero, planLevel, powerOfOwned, rankUp, rpg, statsOf, type OwnedHero } from "./logic";
 import { ELEMENTS, ELEMENT_INFO, RP, type Element } from "./items";
 
-function HeroDetail({ id }: { id: string }) {
+/** キャラのページ。一覧の並び（ids）の中で前後のキャラへ移れる */
+export function HeroPage({ id, ids, onMove, onBack }: { id: string; ids: string[]; onMove: (id: string) => void; onBack: () => void }) {
   useSave();
+  const at = ids.indexOf(id);
+  const prev = at > 0 ? ids[at - 1] : null;
+  const next = at >= 0 && at < ids.length - 1 ? ids[at + 1] : null;
   const o = rpg().heroes[id];
   const h = hero(id);
   const st = statsOf(o);
@@ -37,9 +40,26 @@ function HeroDetail({ id }: { id: string }) {
     }
   };
   return (
-    <Sheet title={`${h.title}`}>
-      <div class={`hd-top r${h.rarity}`} style={{ "--hue": ELEMENT_INFO[h.element].hue }}>
-        <Emblem spec={heroSpec(h)} size={150} />
+    <div class={`hero-page r${h.rarity}`} style={{ "--hue": ELEMENT_INFO[h.element].hue }}>
+      <div class="gs-top">
+        <button class="back" onClick={onBack}>
+          ←
+        </button>
+        <span class="gs-title">キャラ</span>
+        {ids.length > 1 && <span class="muted small">{at + 1}/{ids.length}</span>}
+      </div>
+      <div class={`hd-top r${h.rarity}`}>
+        <div class="hd-halo" />
+        <button class="hd-nav prev" disabled={!prev} onClick={() => prev && (play("tap"), onMove(prev))}>
+          ‹
+        </button>
+        <div class="hd-art" key={id}>
+          <Emblem spec={heroSpec(h)} size={220} />
+        </div>
+        <button class="hd-nav next" disabled={!next} onClick={() => next && (play("tap"), onMove(next))}>
+          ›
+        </button>
+        <div class="hd-title">{h.title}</div>
         <div class="hd-name">{h.name}</div>
         <Stars n={h.rarity} />
         <div class="hd-meta">
@@ -131,23 +151,24 @@ function HeroDetail({ id }: { id: string }) {
           else if (team.length < 5) team.push(id);
           else team[team.length - 1] = id;
           commit();
-          closeModal();
+          play("tap");
         }}
       >
         {inTeam ? "パーティから外す" : "パーティに入れる"}
       </Btn>
-    </Sheet>
+    </div>
   );
 }
 
-export function openHero(id: string) {
+/** 新しく手に入れた印を消す */
+export function seeHero(id: string) {
   const st = rpg();
+  if (!st.fresh.includes(id)) return;
   st.fresh = st.fresh.filter((x) => x !== id);
   commit();
-  openModal(() => <HeroDetail id={id} />);
 }
 
-export function Heroes() {
+export function Heroes({ onOpen }: { onOpen: (id: string, ids: string[]) => void }) {
   useSave();
   const st = rpg();
   const [el, setEl] = useState<Element | "all">("all");
@@ -168,7 +189,7 @@ export function Heroes() {
       </div>
       <div class="hero-grid">
         {list.map((o: OwnedHero) => (
-          <HeroCard h={hero(o.id)} lv={o.lv} dupes={o.dupes} size={62} onClick={() => openHero(o.id)} sel={st.team.includes(o.id)} fresh={st.fresh.includes(o.id)} animate={false} />
+          <HeroCard h={hero(o.id)} lv={o.lv} dupes={o.dupes} size={62} onClick={() => onOpen(o.id, list.map((x) => x.id))} sel={st.team.includes(o.id)} fresh={st.fresh.includes(o.id)} animate={false} />
         ))}
       </div>
     </div>

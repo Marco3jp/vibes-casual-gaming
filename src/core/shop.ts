@@ -128,7 +128,7 @@ export function buy(id: string): boolean {
     s.shop.monthlyUntil = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
   commit();
-  grant(rewards, { title: "購入ありがとうございます！", sub: p.name });
+  grant(rewards, { title: "購入ありがとうございます！", sub: p.name, purchase: true });
   if (p.kind === "monthly") setTimeout(claimMonthly, 600);
   const vipAfter = vipLevel(s.spent);
   if (vipAfter > vipBefore) setTimeout(() => toast(`VIP${vipAfter} にランクアップ！特典が増えました`, "👑"), 1200);

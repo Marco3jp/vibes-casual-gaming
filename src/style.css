@@ -743,10 +743,111 @@ h3 {
   animation: blink 0.5s 4;
 }
 
-.yen-wallet {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--gold);
+.yen-icon {
+  display: inline-block;
+  font-size: 44px;
+  line-height: 1;
+  animation: coinSpin 1.2s ease-in-out infinite;
+}
+
+@keyframes coinSpin {
+  50% {
+    transform: rotateY(180deg) scale(1.1);
+  }
+}
+
+.gem-get {
+  margin: 14px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: yenIn 0.6s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.gem-get .icon {
+  filter: drop-shadow(0 0 14px #6fe3ff);
+  animation: gemFloat 1.6s ease-in-out infinite;
+}
+
+@keyframes gemFloat {
+  50% {
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
+.gem-amount {
+  font-size: 46px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 10%, #8ff0ff 50%, #2a8cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(90, 200, 255, 0.8));
+  font-variant-numeric: tabular-nums;
+}
+
+.buy-stamp {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 16px;
+  border: 3px solid #ff5f7a;
+  border-radius: 10px;
+  color: #ff8aa0;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  transform: rotate(-8deg);
+  box-shadow: 0 0 18px rgba(255, 95, 122, 0.5), inset 0 0 10px rgba(255, 95, 122, 0.4);
+  animation: stampIn 0.45s 0.1s backwards cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes stampIn {
+  from {
+    transform: rotate(-8deg) scale(3);
+    opacity: 0;
+  }
+}
+
+.reward-pop.purchase .reward-title {
+  font-size: 22px;
+}
+
+.reward-pop.purchase .reward-cell {
+  animation-duration: 0.5s;
+  box-shadow: 0 0 16px rgba(255, 215, 94, 0.25);
+}
+
+/* 受け取ったものが残高やもちものへ飛ぶ演出 */
+.fly-ghost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  will-change: transform;
+}
+
+.fly-bump {
+  animation: flyBump 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes flyBump {
+  30% {
+    transform: scale(1.25);
+    filter: brightness(1.8);
+  }
+}
+
+.tab.fly-bump {
+  animation: flyBumpTab 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+@keyframes flyBumpTab {
+  30% {
+    transform: translateY(-6px) scale(1.2);
+    color: #fff;
+  }
 }
 
 .levelup .lv-burst {
@@ -1017,6 +1118,18 @@ h3 {
 .vip-lv {
   font-weight: 900;
   color: var(--gold);
+}
+
+.emblem-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.emblem-info p {
+  margin: 4px 0;
 }
 
 .capsule {
@@ -1965,6 +2078,7 @@ h3 {
   position: sticky;
   bottom: 10px;
   margin-top: 10px;
+  z-index: 5;
 }
 
 .cont-hype {
@@ -2013,6 +2127,8 @@ h3 {
   align-items: center;
   gap: 14px;
   padding: 20px 0 30px;
+  /* ノードの行を横にずらしているので、はみ出した分を切る。はみ出すとスマホが画面を広げて描き、モーダルも画面からはみ出す */
+  overflow-x: clip;
 }
 
 .pz-node-row {
@@ -2082,7 +2198,7 @@ h3 {
   text-shadow: 0 0 4px #ffb300;
 }
 
-.pn-yen {
+.pn-bonus {
   position: absolute;
   top: -10px;
   right: -18px;
@@ -2281,29 +2397,56 @@ h3 {
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 40px;
   font-weight: 900;
-  color: #fff;
-  text-shadow: 0 0 12px #ff5fa2, 0 3px 0 #7a1050;
   pointer-events: none;
   animation: comboIn 0.9s forwards;
   display: flex;
   flex-direction: column;
   align-items: center;
+  line-height: 1;
+  --c: hsl(var(--hue) 100% 62%);
+}
+
+.combo-pop b {
+  font-size: var(--size);
+  font-style: italic;
+  color: #fff;
+  -webkit-text-stroke: 3px var(--c);
+  paint-order: stroke fill;
+  text-shadow: 0 0 18px var(--c), 0 0 40px var(--c), 0 5px 0 hsl(var(--hue) 80% 25%);
 }
 
 .combo-pop small {
-  font-size: 16px;
+  font-size: calc(var(--size) * 0.28 + 6px);
+  color: var(--c);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.1em;
+}
+
+.combo-pop.c-max b {
+  animation: comboRainbow 0.6s linear infinite;
+}
+
+@keyframes comboRainbow {
+  to {
+    filter: hue-rotate(360deg);
+  }
 }
 
 @keyframes comboIn {
   0% {
-    transform: translate(-50%, -50%) scale(2.5);
+    transform: translate(-50%, -50%) scale(2.5) rotate(-8deg);
     opacity: 0;
   }
-  20% {
-    transform: translate(-50%, -50%) scale(1);
+  18% {
+    transform: translate(-50%, -50%) scale(0.92) rotate(0);
     opacity: 1;
+  }
+  28% {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  36% {
+    transform: translate(-50%, -50%) scale(1);
   }
   80% {
     opacity: 1;
@@ -2311,6 +2454,25 @@ h3 {
   100% {
     transform: translate(-50%, -80%) scale(1);
     opacity: 0;
+  }
+}
+
+.pz-board-wrap.shake {
+  animation: boardShake 0.3s;
+}
+
+@keyframes boardShake {
+  20% {
+    transform: translate(-4px, 2px);
+  }
+  40% {
+    transform: translate(4px, -2px);
+  }
+  60% {
+    transform: translate(-3px, 1px);
+  }
+  80% {
+    transform: translate(2px, -1px);
   }
 }
 
@@ -2770,15 +2932,26 @@ h3 {
 }
 
 .lu-card {
+  --frame: 76, 211, 255;
   display: flex;
   align-items: center;
   gap: 12px;
   text-align: left;
   padding: 12px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(76, 211, 255, 0.18), rgba(176, 92, 255, 0.18));
-  border: 1px solid rgba(76, 211, 255, 0.5);
+  background: linear-gradient(135deg, rgba(var(--frame), 0.2), rgba(10, 6, 26, 0.6));
+  border: 2px solid rgba(var(--frame), 0.75);
+  box-shadow: inset 0 0 14px rgba(var(--frame), 0.18);
   animation: rise 0.25s backwards;
+}
+
+/* 武器は橙、パッシブは緑の枠で見分ける */
+.lu-card.weapon {
+  --frame: 255, 150, 60;
+}
+
+.lu-card.passive {
+  --frame: 80, 230, 150;
 }
 
 .lu-card:nth-child(3) {
@@ -2790,25 +2963,62 @@ h3 {
 }
 
 .lu-card.evo {
+  --frame: 255, 215, 94;
   background: linear-gradient(135deg, rgba(255, 215, 94, 0.35), rgba(255, 95, 162, 0.35));
-  border-color: var(--gold);
   box-shadow: 0 0 20px rgba(255, 207, 74, 0.5);
 }
 
 .lu-card div {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+}
+
+.lu-card b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lu-lv {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(var(--frame), 0.9);
+  color: #10081f;
+}
+
+.lu-dtype {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-weight: 700;
 }
 
 .lu-card small {
-  color: var(--muted);
+  color: #d6d0ee;
   font-size: 12px;
+  line-height: 1.45;
+}
+
+.lu-change {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgb(var(--frame));
 }
 
 .lu-reroll {
   color: var(--muted);
   padding: 8px;
   font-weight: 800;
+}
+
+.lu-reroll:disabled {
+  opacity: 0.4;
 }
 
 .sv-res-grid {
@@ -3232,18 +3442,91 @@ h3 {
   margin-left: 2px;
 }
 
+.hero-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  background: radial-gradient(120% 50% at 50% 18%, hsla(var(--hue), 70%, 35%, 0.45), transparent 70%);
+  margin: 0 -12px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
 .hd-top {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 12px;
-  border-radius: 16px;
-  background: radial-gradient(circle at 50% 30%, hsla(var(--hue), 80%, 45%, 0.5), transparent 70%);
+  padding: 8px 12px 4px;
+}
+
+.hd-halo {
+  position: absolute;
+  top: 6px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, hsla(var(--hue), 90%, 60%, 0), hsla(var(--hue), 90%, 60%, 0.55), hsla(var(--hue), 90%, 60%, 0), hsla(var(--hue), 90%, 70%, 0.4), hsla(var(--hue), 90%, 60%, 0));
+  filter: blur(14px);
+  animation: haloSpin 9s linear infinite;
+  pointer-events: none;
+}
+
+.hero-page.r5 .hd-halo {
+  background: conic-gradient(from 0deg, #ff5fa2aa, #ffd75eaa, #4cd3ffaa, #7c5cffaa, #ff5fa2aa);
+}
+
+@keyframes haloSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hd-art {
+  position: relative;
+  animation: heroIn 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes heroIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+.hd-nav {
+  position: absolute;
+  top: 100px;
+  width: 40px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.hd-nav.prev {
+  left: 0;
+}
+
+.hd-nav.next {
+  right: 0;
+}
+
+.hd-nav:disabled {
+  opacity: 0.2;
+}
+
+.hd-title {
+  font-size: 12px;
+  color: hsl(var(--hue), 80%, 75%);
+  letter-spacing: 0.1em;
 }
 
 .hd-name {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 900;
 }
 
@@ -3926,4 +4209,9 @@ h3 {
 
 .ex-body small {
   color: var(--muted);
+}
+
+.ex-buy {
+  min-width: 76px;
+  font-variant-numeric: tabular-nums;
 }

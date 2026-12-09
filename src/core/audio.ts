@@ -63,6 +63,7 @@ const SOUNDS: Record<string, () => void> = {
     [84, 88, 91, 96, 100].forEach((n, i) => tone(NOTE(n), i * 0.06, 0.3, "square", 0.12));
     noise(0.3, 0.4, 0.15, 6000);
   },
+  bag: () => [88, 91, 93, 96].forEach((n, i) => tone(NOTE(n), i * 0.05, 0.12, "square", 0.12)),
   buy: () => {
     tone(NOTE(76), 0, 0.1, "triangle", 0.3);
     tone(NOTE(83), 0.08, 0.1, "triangle", 0.3);
@@ -102,6 +103,23 @@ const SOUNDS: Record<string, () => void> = {
 export function play(name: string) {
   try {
     SOUNDS[name]?.();
+  } catch {
+    // 音が鳴らなくてもゲームは続ける
+  }
+}
+
+const SCALE = [0, 2, 4, 7, 9];
+
+/** 連鎖が続くほど音を高く、音数を多くする */
+export function playCombo(n: number) {
+  try {
+    const base = 72 + Math.min(n - 2, 10) * 2;
+    const notes = Math.min(2 + Math.floor(n / 2), 6);
+    for (let i = 0; i < notes; i++) {
+      const step = SCALE[i % SCALE.length] + 12 * Math.floor(i / SCALE.length);
+      tone(NOTE(base + step), i * 0.045, 0.16 + i * 0.02, n >= 5 ? "square" : "sine", n >= 5 ? 0.14 : 0.3);
+    }
+    if (n >= 5) noise(0.05, 0.25, 0.1, 5000);
   } catch {
     // 音が鳴らなくてもゲームは続ける
   }

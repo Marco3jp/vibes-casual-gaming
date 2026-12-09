@@ -2,17 +2,16 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "../../art/Art";
 import { play, vibrate } from "../../core/audio";
 import { count, grant, pay, toast } from "../../core/economy";
-import { GEM, YEN, type Reward } from "../../core/items";
+import { GEM, type Reward } from "../../core/items";
 import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
-import { product } from "../../core/shop";
 import { S, commit, useSave } from "../../core/store";
 import { fmtMinSec } from "../../core/time";
-import { confetti, moneyRain } from "../../ui/fx";
+import { confetti } from "../../ui/fx";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
-import { confirmBuy } from "../../ui/popups";
 import { Btn, RewardRow } from "../../ui/widgets";
 import { vipLevel, vipPerks } from "../../content/common";
-import { CHARS, DTYPE_NAME, ENEMIES, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
+import { CHARS, DTYPE_NAME, ENEMIES, FREE_REROLLS, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
+import { describeChoice } from "./describe";
 import { advantage } from "./gen";
 import { SV } from "./items";
 import { glowSprite, render } from "./render";
@@ -177,9 +176,6 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
         <label>
           <input type="checkbox" checked={dash} disabled={count(SV.dash) === 0} onChange={(e) => setDash((e.target as HTMLInputElement).checked)} /> ⚡スタートダッシュ（×{count(SV.dash)}）
         </label>
-        <Btn small kind="pink" onClick={() => confirmBuy(product("survivor.coins")!)}>
-          🪙 コインパック
-        </Btn>
       </div>
       <div class="pz-cta">
         <Btn kind="green" onClick={() => onStart(stage, hard, dash && pay([{ item: SV.dash, n: 1 }]))}>
@@ -190,6 +186,10 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
   );
 }
 
+/** 3・6・8面の初回クリアで足すジェム。ふつうと高難度で別に1回ずつ */
+const MILESTONE_GEMS: Record<number, number> = { 3: 60, 6: 120, 8: 300 };
+const MILESTONE_GEMS_HARD: Record<number, number> = { 3: 180, 6: 300, 8: 600 };
+
 interface RunEnd {
   clear: boolean;
   stage: SurvivorStage;
@@ -198,7 +198,6 @@ interface RunEnd {
   kills: number;
   level: number;
   coins: number;
-  yen: number;
 }
 
 function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean; dash: boolean; onEnd: (r: RunEnd) => void }) {
@@ -206,6 +205,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
   const worldRef = useRef<World | null>(null);
   const [, setTick] = useState(0);
   const [choices, setChoices] = useState<Choice[] | null>(null);
+  const [freeRerolls, setFreeRerolls] = useState(() => FREE_REROLLS + (sv().meta.reroll ?? 0));
   const [dead, setDead] = useState(false);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -283,7 +283,6 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
           play(name);
           lastSfx[name] = now / 1000;
           if (name === "hit") vibrate(20);
-          if (name === "yen") moneyRain("💴", 10);
         }
       }
       w.sfxQueue.length = 0;
@@ -339,7 +338,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
 
   const finish = (clear: boolean) => {
     const w = worldRef.current!;
-    onEnd({ clear, stage, hard, time: w.t, kills: w.kills, level: w.level, coins: w.coins, yen: w.yen });
+    onEnd({ clear, stage, hard, time: w.t, kills: w.kills, level: w.level, coins: w.coins });
   };
 
   const pickChoice = (c: Choice) => {
@@ -353,7 +352,10 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
 
   const reroll = () => {
     const w = worldRef.current!;
-    if (count(SV.reroll) > 0 ? pay([{ item: SV.reroll, n: 1 }]) : pay([{ item: GEM, n: 10 }])) setChoices(w.choices(3));
+    if (freeRerolls > 0) setFreeRerolls(freeRerolls - 1);
+    else if (!pay([{ item: SV.reroll, n: 1 }])) return;
+    play("swap");
+    setChoices(w.choices(3));
   };
 
   const revive = (useItem: boolean) => {
@@ -380,7 +382,6 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
             <span class="sv-time">{w.bossSpawned ? "⚠ BOSS" : fmtMinSec(timeLeft * 1000)}</span>
             <span>💀{w.kills}</span>
             <span>🪙{w.coins}</span>
-            {w.yen > 0 && <span class="yen">¥{w.yen}</span>}
             <button class="sv-pause" onClick={() => ((pausedRef.current = !paused), setPaused(!paused))}>
               {paused ? "▶" : "❚❚"}
             </button>
@@ -415,19 +416,25 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
       {choices && (
         <div class="sv-levelup">
           <div class="lu-title">{w && w.pendingChests > 0 ? "📦 宝箱！" : "LEVEL UP!"}</div>
-          {choices.map((c) => (
-            <button class={`lu-card ${c.kind}`} onClick={() => pickChoice(c)}>
-              <ChoiceIcon c={c} />
-              <div>
-                <b>
-                  {c.name} {c.kind === "evo" ? "" : c.lv > 1 ? `Lv${c.lv}` : c.kind === "heal" || c.kind === "coin" ? "" : "NEW"}
-                </b>
-                <small>{c.desc}</small>
-              </div>
-            </button>
-          ))}
-          <button class="lu-reroll" onClick={reroll}>
-            🎲 引き直す（{count(SV.reroll) > 0 ? `リロール×${count(SV.reroll)}` : "💎10"}）
+          {choices.map((c) => {
+            const d = describeChoice(w!, c);
+            return (
+              <button class={`lu-card ${c.kind}`} onClick={() => pickChoice(c)}>
+                <ChoiceIcon c={c} />
+                <div>
+                  <b>
+                    {c.name}
+                    {c.kind === "weapon" || c.kind === "passive" ? <span class="lu-lv">{c.lv > 1 ? `Lv${c.lv}` : "NEW"}</span> : null}
+                    {d.dtype && <span class="lu-dtype">{d.dtype}</span>}
+                  </b>
+                  <small>{d.main}</small>
+                  {d.change && <em class="lu-change">{d.change}</em>}
+                </div>
+              </button>
+            );
+          })}
+          <button class="lu-reroll" disabled={freeRerolls === 0 && count(SV.reroll) === 0} onClick={reroll}>
+            🎲 引き直す（{freeRerolls > 0 ? `無料 あと${freeRerolls}回` : `リロール ×${count(SV.reroll)}`}）
           </button>
         </div>
       )}
@@ -471,17 +478,13 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
   const greed = 1 + (st.meta.greed ?? 0) * 0.12 + vipPerks(vipLevel(S().spent)).coinBonus;
   const mult = (r.hard ? 3 : 1) * (r.clear ? 1.5 : 1);
   const base = Math.round((r.coins + r.kills * 0.6 + r.time * 0.8) * greed * mult * (1 + r.stage.id * 0.15));
-  const [rewards] = useState<Reward[]>(() => {
+  const [{ rewards, milestone }] = useState(() => {
     const out: Reward[] = [{ item: SV.coin, n: base }];
     const prev = st.cleared[r.stage.id] ?? 0;
     const tier = r.hard ? 2 : 1;
-    if (r.clear && prev < tier) {
-      out.push({ item: GEM, n: r.hard ? 100 : 50 });
-      const yen = r.hard ? { 3: 300, 6: 500, 8: 1000 }[r.stage.id] : { 3: 100, 6: 200, 8: 500 }[r.stage.id];
-      if (yen) out.push({ item: YEN, n: yen });
-    }
-    if (r.yen) out.push({ item: YEN, n: r.yen });
-    return out;
+    const bonus = r.clear && prev < tier ? (r.hard ? MILESTONE_GEMS_HARD : MILESTONE_GEMS)[r.stage.id] : undefined;
+    if (r.clear && prev < tier) out.push({ item: GEM, n: (r.hard ? 100 : 50) + (bonus ?? 0) });
+    return { rewards: out, milestone: !!bonus };
   });
   useEffect(() => {
     const prev = st.cleared[r.stage.id] ?? 0;
@@ -498,8 +501,7 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
     } else startOffer("offer.survivor", 30 * 60_000);
     trackMax("survivor.level", r.level);
     reportPlay("survivor", { win: r.clear, xp: 20 + Math.floor(r.time / 15) });
-    const yen = rewards.some((x) => x.item === YEN);
-    grant(rewards, { silent: !yen, title: r.clear ? "ステージクリア報酬" : "獲得報酬" });
+    grant(rewards, { silent: !milestone, title: r.clear ? "ステージクリア報酬" : "獲得報酬" });
   }, []);
   const double = () => {
     if (!pay([{ item: GEM, n: 30 }])) return;
