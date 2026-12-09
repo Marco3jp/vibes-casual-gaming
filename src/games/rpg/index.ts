@@ -1,11 +1,11 @@
 import { achievements, missions } from "./missions";
-import { pay, toast } from "../../core/economy";
+import { pay } from "../../core/economy";
+import { DRINK_FARM_H } from "../../core/items";
 import { registerGame, registerUse } from "../../core/registry";
-import { commit } from "../../core/store";
 import { msToNextWeek } from "../../core/time";
 import { go } from "../../ui/router";
 import { ELEMENT_INFO, RPG_ITEMS } from "./items";
-import { CHAPTERS, idlePreview, maxCleared, maxStamina, pickupHero, rpg, syncStamina } from "./logic";
+import { farmNow, farmStage, idlePreview, nextStage, pickupHero, rpg } from "./logic";
 import { RpgCatalog } from "./RpgCatalog";
 import { RpgScreen } from "./Rpg";
 
@@ -23,10 +23,10 @@ registerGame({
   Catalog: RpgCatalog,
   badge: () => (idlePreview().hours >= 4 ? 1 : 0) + (rpg().fresh.length > 0 ? 1 : 0),
   status: () => {
-    syncStamina();
-    const m = maxCleared();
-    const ch = Math.min(CHAPTERS.length, Math.floor(m / 8) + 1);
-    return `第${ch}章　⚡${rpg().stamina}/${maxStamina()}`;
+    const next = nextStage();
+    const farm = farmStage();
+    if (!next) return `全ステージ制覇　${farm.chapter}-${farm.index} をファーム中`;
+    return rpg().wall?.stage === next.id ? `${next.chapter}-${next.index} で足止め　${farm.chapter}-${farm.index} をファーム中` : `${next.chapter}-${next.index} に挑戦中`;
   },
   banner: () => {
     const h = pickupHero();
@@ -42,11 +42,9 @@ registerGame({
 });
 
 registerUse("acct:drink", {
-  label: "アルカナのスタミナ+60",
+  label: `アルカナのファーム${DRINK_FARM_H}時間ぶんを受け取る`,
   run: () => {
     if (!pay([{ item: "acct:drink", n: 1 }])) return;
-    rpg().stamina += 60;
-    commit();
-    toast("スタミナ+60", "⚡");
+    farmNow(DRINK_FARM_H, "万能ドリンク");
   },
 });

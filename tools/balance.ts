@@ -9,8 +9,9 @@ import type { MissionDef } from "../src/core/registry";
 import { missions as puzzleMissions } from "../src/games/puzzle/missions";
 import { missions as rpgMissions } from "../src/games/rpg/missions";
 import { missions as survivorMissions } from "../src/games/survivor/missions";
-import { heroStats, type HeroDef, type StageDef as RpgStage } from "../src/games/rpg/data";
-import { winRate } from "../src/games/rpg/gen";
+import { FARM_PER_HOUR, expNeed, heroStats, type HeroDef, type StageDef as RpgStage } from "../src/games/rpg/data";
+import { EXP_VALUE } from "../src/games/rpg/items";
+import { refLevel, winRate } from "../src/games/rpg/gen";
 import passData from "../src/data/pass.json";
 import shopData from "../src/data/shop.json";
 import type { Product } from "../src/core/shop";
@@ -208,6 +209,21 @@ function rpgReport(): string {
   }
   lines.push(cells.join("・"));
   lines.push("", "光と闇はお互いに弱点なので、光の章に闇のキャラで挑むと与えるダメージも受けるダメージも増える。");
+  // ファーム（放置報酬）。ステージ i まで倒して次で止まったとき、初回クリア報酬で足りない6割の経験値を何時間で稼げるか
+  lines.push("", `ファーム（放置報酬）の稼ぎ。倒せた中でいちばん先のステージの報酬を1時間に${FARM_PER_HOUR}戦ぶん受け取る。「次の想定Lvまで」は、そのステージまで倒して次で止まったとき、想定チーム5人を次の想定レベルへ上げるのに足りない経験値（初回クリア報酬で足りない6割）をファームだけで稼ぐ時間`, "");
+  lines.push("| ファームするステージ | ゴールド/時 | 経験値/時 | 次の想定Lvまで |", "|---|---|---|---|");
+  let total = 0;
+  for (const st of data.stages) {
+    const i = st.id - 1;
+    const per = (id: string) => (st.rewards.find((r) => r.item === id)?.n ?? 0) * FARM_PER_HOUR;
+    const exp = Object.keys(EXP_VALUE).reduce((a, id) => a + per(id) * EXP_VALUE[id], 0);
+    let need = 0;
+    for (let l = refLevel(i); l < Math.max(refLevel(i + 1), refLevel(i) + 1); l++) need += expNeed(l) * 5;
+    const h = (need * 0.6) / exp;
+    total += h;
+    if (st.index === 1 || st.boss) lines.push(`| ${st.id} ${st.name}${st.boss ? "（ボス）" : ""} | ${per("rpg:gold").toLocaleString("ja-JP")} | ${exp.toLocaleString("ja-JP")} | ${h.toFixed(1)}時間 |`);
+  }
+  lines.push("", `全${data.stages.length}ステージを、ダンジョンを使わずファームだけで育てて進むと合計 ${Math.round(total)} 時間（放置報酬を12時間ごとに受け取ると ${(total / 24).toFixed(1)} 日）。`);
   return lines.join("\n");
 }
 

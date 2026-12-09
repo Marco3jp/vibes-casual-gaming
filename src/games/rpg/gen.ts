@@ -3,10 +3,10 @@
 import { Rng } from "../../core/rng";
 import { simulate, type CombatantInit } from "./battle";
 import {
-  CHAPTER_CLEAR_GEMS, ROLE_BASE, elemMul, expNeed, goldNeed, heroStats, monsterStats, powerOf,
+  CHAPTER_CLEAR_GEMS, FARM_PER_HOUR, ROLE_BASE, elemMul, expNeed, farmHoursPerStage, goldNeed, heroStats, monsterStats, powerOf,
   type HeroDef, type MonsterDef, type PassiveId, type Role, type SkillDef, type StageDef,
 } from "./data";
-import { ELEMENTS, ELEMENT_INFO, RP, type Element } from "./items";
+import { ELEMENTS, ELEMENT_INFO, EXP_VALUE, RP, type Element } from "./items";
 
 const ROLES: Role[] = ["attacker", "mage", "tank", "healer", "support"];
 
@@ -209,8 +209,8 @@ export function winRate(allies: CombatantInit[], stage: Pick<StageDef, "enemies"
   return w / runs;
 }
 
-function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element) {
-  // 想定レベルを1段上げるのに要る経験値とゴールドの4割を初回クリアで渡す。残りは周回・放置・ダンジョンから
+/** 想定チーム5人を、ステージ i（0始まり）の想定レベルから次の想定レベルへ上げるのに要る経験値とゴールド */
+function levelStepNeed(i: number): { exp: number; gold: number } {
   const L0 = refLevel(i);
   const L1 = refLevel(i + 1);
   let exp = 0;
@@ -219,21 +219,39 @@ function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element
     exp += expNeed(l) * 5;
     gold += goldNeed(l) * 5;
   }
-  exp *= 0.4;
-  gold *= 0.6;
+  return { exp, gold };
+}
+
+/**
+ * ファームの1戦ぶんの経験値（経験の雫の100単位）。このステージで止まったら、初回クリア報酬で足りない6割を farmHoursPerStage(i) 時間で稼げるようにする。
+ * 想定レベルの四捨五入で隣のステージと同じレベルを目指すことがあり、そのままだと先へ進んだのに減るので、1つ前のステージを下回らないようにする
+ */
+function farmExpPerBattle(i: number): number {
+  const raw = (levelStepNeed(i).exp * 0.6) / farmHoursPerStage(i) / FARM_PER_HOUR;
+  const exp = Math.max(EXP_VALUE[RP.exp1], Math.round(raw / EXP_VALUE[RP.exp1]) * EXP_VALUE[RP.exp1]);
+  return i > 0 ? Math.max(exp, farmExpPerBattle(i - 1)) : exp;
+}
+
+function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element) {
+  // 想定レベルを1段上げるのに要る経験値とゴールドの4割を初回クリアで渡す。残りはファーム（放置）とダンジョンから
+  const { exp, gold } = levelStepNeed(i);
   const first: { item: string; n: number }[] = [];
-  const exp3 = Math.floor(exp / 2000);
-  const exp2 = Math.round((exp - exp3 * 2000) / 500);
+  const firstExp = exp * 0.4;
+  const exp3 = Math.floor(firstExp / 2000);
+  const exp2 = Math.round((firstExp - exp3 * 2000) / 500);
   if (exp3) first.push({ item: RP.exp3, n: exp3 });
   if (exp2) first.push({ item: RP.exp2, n: exp2 });
-  first.push({ item: RP.gold, n: Math.round(gold / 100) * 100 + 500 });
+  first.push({ item: RP.gold, n: Math.round((gold * 0.6) / 100) * 100 + 500 });
   first.push({ item: "acct:gem", n: (boss ? 100 : 30) + (chapterEnd ? CHAPTER_CLEAR_GEMS : 0) });
   first.push({ item: RP.crystal(el), n: boss ? 8 : 2 });
   if (chapterEnd) first.push({ item: RP.ticket, n: 1 });
-  const repeat = [
-    { item: RP.gold, n: Math.round((300 + i * 60) / 10) * 10 },
-    { item: RP.exp1, n: 2 + Math.floor(i / 8) },
-  ];
+  const repeat: { item: string; n: number }[] = [{ item: RP.gold, n: Math.round((1260 + 224 * i) / FARM_PER_HOUR / 10) * 10 }];
+  let left = farmExpPerBattle(i);
+  for (const id of [RP.exp3, RP.exp2, RP.exp1]) {
+    const n = Math.floor(left / EXP_VALUE[id]);
+    if (n) repeat.push({ item: id, n });
+    left -= n * EXP_VALUE[id];
+  }
   return { first, repeat };
 }
 
@@ -262,7 +280,7 @@ export function genStage(i: number, runs: number, seed = "arcana-v1"): StageDef 
   });
   const stage: StageDef = {
     id: i + 1, chapter: chapter + 1, index: index + 1, name: `${ch.name} ${index + 1}`, element: ch.element, enemies, power: 0,
-    stamina: 6 + Math.floor(chapter / 2), boss, firstRewards: [], rewards: [], refLevel: level,
+    boss, firstRewards: [], rewards: [], refLevel: level,
   };
   // 普通の相性の想定チームで、勝率が狙いに合う強さを二分探索で探す
   // 最初の3ステージは手持ちの★3でほぼ勝てるようにする
@@ -307,7 +325,7 @@ export function genDungeonStage(kind: number, lvIdx: number, runs: number): Stag
   const rng = new Rng(`dungeon:${kind}:${lvIdx}`);
   const stage: StageDef = {
     id: 1000 + kind * 10 + lvIdx, chapter: 0, index: lvIdx + 1, name: `${d.name} Lv${lvIdx + 1}`, element: d.element,
-    enemies: Array.from({ length: 4 }, () => ({ monster: rng.pick(pool).id, level, mul: 1 })), power: 0, stamina: 10, boss: false,
+    enemies: Array.from({ length: 4 }, () => ({ monster: rng.pick(pool).id, level, mul: 1 })), power: 0, boss: false,
     firstRewards: [], rewards: d.reward(lvIdx + 1), refLevel: level,
   };
   const neutral = refTeam(level, d.element, "neutral");

@@ -1,10 +1,12 @@
+import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Emblem } from "../../art/Art";
 import { play, vibrate } from "../../core/audio";
 import type { BattleEvent, BattleResult, Combatant } from "./battle";
 import { heroSpec } from "./HeroCard";
 import { hero } from "./logic";
-import { ELEMENT_INFO } from "./items";
+import { ArenaBg } from "./ArenaBg";
+import { ELEMENT_INFO, type Element } from "./items";
 
 interface Float {
   id: number;
@@ -15,7 +17,20 @@ interface Float {
 
 let fid = 0;
 
-export function BattleView({ result, speed, setSpeed, onDone }: { result: BattleResult; speed: number; setSpeed: (n: number) => void; onDone: () => void }) {
+interface Props {
+  result: BattleResult;
+  speed: number;
+  setSpeed: (n: number) => void;
+  onDone: () => void;
+  /** 背景の景色の属性 */
+  el: Element;
+  /** 冒険のホームに埋め込む小さめの闘技場 */
+  compact?: boolean;
+  /** 闘技場の上に重ねる表示 */
+  children?: ComponentChildren;
+}
+
+export function BattleView({ result, speed, setSpeed, onDone, el, compact, children }: Props) {
   const units = [...result.init.allies, ...result.init.enemies];
   const [hp, setHp] = useState<Record<string, number>>(() => Object.fromEntries(units.map((u) => [u.key, u.hp])));
   const [en, setEn] = useState<Record<string, number>>(() => Object.fromEntries(units.map((u) => [u.key, u.energy])));
@@ -28,14 +43,15 @@ export function BattleView({ result, speed, setSpeed, onDone }: { result: Battle
   const speedRef = useRef(speed);
   speedRef.current = speed;
   const done = useRef(false);
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   useEffect(() => {
     if (i >= result.events.length) {
-      if (!done.current) {
-        done.current = true;
-        setTimeout(onDone, 500);
-      }
-      return;
+      if (done.current) return;
+      done.current = true;
+      const t = setTimeout(() => onDoneRef.current(), 500);
+      return () => clearTimeout(t);
     }
     const ev = result.events[i];
     const sp = speedRef.current;
@@ -138,7 +154,9 @@ export function BattleView({ result, speed, setSpeed, onDone }: { result: Battle
   };
 
   return (
-    <div class="battle">
+    <div class={`battle ${compact ? "compact" : ""}`}>
+      <ArenaBg el={el} />
+      {children}
       <div class="bt-row enemies">{result.init.enemies.map(unit)}</div>
       {banner && (
         <div class={`bt-banner ${banner.side}`} key={banner.k}>

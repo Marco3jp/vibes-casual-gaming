@@ -135,12 +135,29 @@ try {
   await shot("24-rpg-hero-page", 600);
   await page.locator(".hero-page .back").click();
   await page.locator(".rpg-tabs button").nth(0).click();
-  await page.locator(".stage-row").first().click();
-  await shot("25-rpg-prebattle", 500);
+  await shot("25-rpg-adventure", 2500);
+  await page.locator(".bt-controls button", { hasText: "スキップ" }).click();
+  await shot("26-rpg-adventure-flash", 700);
+  // 第2章まで進んで第3章で足止めされた状態。闘技場は第2章（炎）の景色でファームする
+  await page.evaluate(() => {
+    const pa = (window as unknown as { __pa: { S: () => { games: { rpg: { cleared: Record<number, number>; wall?: unknown } } }; commit: () => void } }).__pa;
+    const st = pa.S().games.rpg;
+    for (let i = 1; i <= 16; i++) st.cleared[i] = 3;
+    st.wall = { stage: 17, power: 1e9 };
+    pa.commit();
+  });
+  await dismiss();
+  await page.locator(".rpg-tabs button").nth(1).click();
+  await page.locator(".rpg-tabs button").nth(0).click();
+  await shot("27-rpg-wall", 2500);
+  await dismiss();
+  await page.locator(".rpg-tabs button").nth(3).click();
+  await page.locator(".dg-lv").first().click();
+  await shot("28-rpg-dungeon-prebattle", 500);
   await click("戦う");
-  await shot("26-rpg-battle", 2500);
+  await shot("29-rpg-dungeon-battle", 2500);
   await click("スキップ");
-  await shot("27-rpg-result", 1500);
+  await shot("30-rpg-dungeon-result", 1500);
   await page.locator(".reward-pop").first().click().catch(() => {});
   await click("もどる").catch(() => {});
   await page.locator(".back").first().click().catch(() => {});
@@ -150,15 +167,15 @@ try {
     await page.locator(".acct-menu button", { hasText: label }).click();
   };
   await page.locator(".tb-profile").click();
-  await shot("28-menu", 300);
+  await shot("31-menu", 300);
   await page.locator(".acct-menu button", { hasText: "プロフィール" }).click();
-  await shot("29-profile", 600);
+  await shot("32-profile", 600);
   await menu("設定");
-  await shot("30-settings", 400);
+  await shot("33-settings", 400);
   await menu("セーブデータ");
-  await shot("31-savedata", 400);
+  await shot("34-savedata", 400);
   await menu("図鑑");
-  await shot("32-catalog", 1200);
+  await shot("35-catalog", 1200);
 } catch (e) {
   console.log(`止まった: ${(e as Error).message.split("\n")[0]}`);
 } finally {

@@ -3116,22 +3116,6 @@ h3 {
   background: radial-gradient(100% 60% at 50% 0%, #3d1f8a66, transparent);
 }
 
-.stamina {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: 99px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid #ffd75e88;
-  font-weight: 900;
-  color: #ffe27a;
-}
-
-.stamina small {
-  font-size: 10px;
-  color: var(--muted);
-}
 
 .rpg-wallet {
   display: flex;
@@ -3268,80 +3252,16 @@ h3 {
   font-size: 11px;
 }
 
-.stage-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.stage-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  text-align: left;
-}
-
-.stage-row.boss {
-  background: linear-gradient(90deg, rgba(255, 77, 106, 0.25), var(--card));
-  border-color: rgba(255, 77, 106, 0.6);
-}
-
-.stage-row.locked {
-  opacity: 0.4;
-}
-
-.sr-no {
-  width: 40px;
-  font-weight: 900;
-  color: var(--muted);
-  text-align: center;
-}
-
-.sr-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.sr-body small.ok,
 .pb-power.ok {
   color: #6bffb0;
 }
 
-.sr-body small.close,
 .pb-power.close {
   color: #ffd75e;
 }
 
-.sr-body small.low,
 .pb-power.low {
   color: #ff8a9c;
-}
-
-.sr-stars i {
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.sr-stars i.on {
-  color: #ffe45e;
-}
-
-.sr-new {
-  position: absolute;
-  top: -6px;
-  right: 8px;
-  font-size: 10px;
-  font-weight: 900;
-  background: var(--pink);
-  padding: 1px 6px;
-  border-radius: 6px;
 }
 
 .pb-enemies {
@@ -3654,14 +3574,339 @@ h3 {
 }
 
 .battle {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px 0 10px;
-  min-height: 90vh;
   position: relative;
-  background: radial-gradient(80% 50% at 50% 30%, rgba(255, 77, 106, 0.12), transparent), radial-gradient(80% 50% at 50% 80%, rgba(76, 211, 255, 0.12), transparent);
+  height: 430px;
+  margin-top: 24px;
+  padding: 72px 0 30px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.battle > .arena-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.arena-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.battle > .bt-row,
+.battle > .bt-controls,
+.battle > .bt-banner {
+  position: relative;
+  z-index: 1;
+}
+
+.ab-parts i {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: abRise 7s linear infinite;
+  opacity: 0;
+}
+
+.ab-parts.ember i {
+  background: #ffb04a;
+  box-shadow: 0 0 6px #ff7a2d;
+}
+
+.ab-parts.bubble i {
+  border: 1px solid #bfe6ff99;
+  width: 8px;
+  height: 8px;
+}
+
+.ab-parts.mote i {
+  background: #fff6c8;
+  box-shadow: 0 0 6px #fff3c0;
+  width: 4px;
+  height: 4px;
+}
+
+.ab-parts.dust i {
+  background: #ffcf7a88;
+  width: 3px;
+  height: 3px;
+}
+
+.ab-parts.twinkle i {
+  background: #e7dcff;
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 5px #c9b6ff;
+}
+
+.ab-parts.leaf i {
+  top: -10px;
+  bottom: auto;
+  width: 8px;
+  height: 4px;
+  border-radius: 50% 0;
+  background: #7fe08a99;
+  animation-name: abFall;
+}
+
+@keyframes abRise {
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(18px, -320px);
+    opacity: 0;
+  }
+}
+
+@keyframes abFall {
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-40px, 330px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.game-shell > .battle {
+  margin-block: auto;
+}
+
+.battle.compact {
+  height: 372px;
+  margin-top: 0;
+  padding: 44px 0 26px;
+}
+
+.battle .bt-row.enemies {
+  margin-top: 0;
+  transform: scale(0.88);
+}
+
+.battle .bt-banner {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 20px;
+  z-index: 3;
+}
+
+.battle .bt-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin: 0;
+  gap: 4px;
+  z-index: 4;
+}
+
+.battle .bt-controls button {
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+.ar-head {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 58%;
+  font-size: 12px;
+  text-shadow: 0 1px 3px #000;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ar-mode {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 900;
+  text-shadow: none;
+}
+
+.ar-mode.push {
+  background: linear-gradient(180deg, #ff7a5c, #e0324f);
+}
+
+.ar-mode.farm {
+  background: linear-gradient(180deg, #5fd6a0, #23966a);
+}
+
+.ar-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.7), transparent);
+  animation: bannerIn 2.2s forwards;
+}
+
+.ar-flash b {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.ar-flash.clear b {
+  color: var(--gold);
+  text-shadow: 0 0 14px #ffb800;
+  font-size: 30px;
+}
+
+.ar-flash.wall b {
+  color: #ff8a9a;
+}
+
+.ar-flash.farm b {
+  color: #8affc4;
+  font-size: 18px;
+}
+
+.ar-flash.retreat b {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.ar-empty {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.wall-card,
+.next-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.wall-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-color: #ff4d6a77;
+  background: linear-gradient(135deg, #5a142877, #1a1030);
+}
+
+.wall-card.close {
+  border-color: #ffd75e;
+  animation: glow 1.2s infinite alternate;
+}
+
+.wc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+}
+
+.wc-close {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #ffe27a, #f2a516);
+  color: #4a2a00;
+  font-size: 12px;
+  animation: blink 0.8s infinite;
+}
+
+.wc-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.next-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adventure .idle-card {
+  margin-top: 10px;
+}
+
+.farm-rate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 4px;
+}
+
+.farm-rate .reward-row {
+  justify-content: flex-start;
+  flex: 1;
+}
+
+.ch-pips {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ch-pip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0 4px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.ch-pip small {
+  font-size: 8px;
+  height: 11px;
+  color: var(--gold);
+}
+
+.ch-pip.done {
+  color: var(--text);
+  background: rgba(255, 207, 74, 0.12);
+}
+
+.ch-pip.now {
+  color: #fff;
+  border-color: #ff7a5c;
+  background: rgba(255, 122, 92, 0.2);
+}
+
+.ch-pip.stuck {
+  color: #fff;
+  border-color: #ff4d6a;
+  background: rgba(255, 77, 106, 0.25);
 }
 
 .bt-row {
