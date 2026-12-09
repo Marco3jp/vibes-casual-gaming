@@ -98,7 +98,7 @@ export function genEmblem(seed: string, rarity: number, hue?: number, glyph?: st
 
 function col(hue: number, rar: number, t: number, l = 62, a = 1): string {
   // ★5 は時間で色相がまわる
-  const hh = rar >= 5 ? hue + t * 40 : hue;
+  const hh = rar >= 5 ? hue + t * HUE_SPIN : hue;
   const s = rar <= 1 ? 25 : rar === 2 ? 55 : 80;
   return `hsla(${((hh % 360) + 360) % 360}, ${s}%, ${l}%, ${a})`;
 }
@@ -217,33 +217,37 @@ function drawLayer(ctx: CanvasRenderingContext2D, L: Layer, rar: number, R: numb
   ctx.restore();
 }
 
-/** size の正方形に描く。t は秒。★4 以上は t で動く */
-export function drawEmblem(ctx: CanvasRenderingContext2D, spec: EmblemSpec, size: number, t = 0) {
+/** 図形を部品に分けたもの。動く図形は部品ごとに描いて、回転は表示側（CSS）で付ける */
+export type EmblemPart = "base" | "rays" | number | "rim" | "glyph";
+
+/** 部品を size の正方形に描く。数の部品は spec.layers の番号 */
+export function drawEmblemPart(ctx: CanvasRenderingContext2D, spec: EmblemSpec, size: number, part: EmblemPart, t = 0) {
   const R = size / 2;
   const rar = spec.rarity;
   ctx.save();
-  ctx.clearRect(0, 0, size, size);
   ctx.translate(R, R);
-  // 台座
-  const bg = ctx.createRadialGradient(0, 0, R * 0.1, 0, 0, R);
-  if (rar <= 1) {
-    bg.addColorStop(0, "#3a3f4b");
-    bg.addColorStop(1, "#262a33");
-  } else if (rar <= 3) {
-    bg.addColorStop(0, col(spec.hue, 2, 0, 22));
-    bg.addColorStop(1, col(spec.hue, 2, 0, 10));
-  } else {
-    bg.addColorStop(0, col(spec.hue, rar, t, 18));
-    bg.addColorStop(1, "#07060c");
-  }
-  ctx.fillStyle = bg;
-  ctx.beginPath();
-  ctx.arc(0, 0, R * 0.98, 0, Math.PI * 2);
-  ctx.fill();
-  if (rar >= 5) {
-    // 背後の光の筋
-    ctx.save();
-    ctx.rotate(t * 0.2);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (part === "base") {
+    // 台座
+    const bg = ctx.createRadialGradient(0, 0, R * 0.1, 0, 0, R);
+    if (rar <= 1) {
+      bg.addColorStop(0, "#3a3f4b");
+      bg.addColorStop(1, "#262a33");
+    } else if (rar <= 3) {
+      bg.addColorStop(0, col(spec.hue, 2, 0, 22));
+      bg.addColorStop(1, col(spec.hue, 2, 0, 10));
+    } else {
+      bg.addColorStop(0, col(spec.hue, rar, t, 18));
+      bg.addColorStop(1, "#07060c");
+    }
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.98, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (part === "rays") {
+    // ★5 の背後の光の筋
+    ctx.rotate(t * RAYS_SPIN);
     for (let i = 0; i < 12; i++) {
       ctx.rotate(Math.PI / 6);
       ctx.fillStyle = col(spec.hue + i * 30, rar, t, 60, 0.07);
@@ -253,32 +257,29 @@ export function drawEmblem(ctx: CanvasRenderingContext2D, spec: EmblemSpec, size
       ctx.lineTo(-R * 0.2, -R);
       ctx.fill();
     }
-    ctx.restore();
-  }
-  if (rar >= 3) {
-    ctx.shadowColor = col(spec.hue, rar, t, 60, 0.9);
-    ctx.shadowBlur = R * (rar >= 5 ? 0.12 : rar === 4 ? 0.08 : 0.04);
-  }
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  for (const L of spec.layers) drawLayer(ctx, L, rar, R, t);
-  ctx.shadowBlur = 0;
-  // 縁取り
-  ctx.beginPath();
-  ctx.arc(0, 0, R * 0.96, 0, Math.PI * 2);
-  ctx.lineWidth = R * (rar >= 4 ? 0.06 : 0.035);
-  if (rar >= 5) {
-    const g = ctx.createConicGradient ? ctx.createConicGradient(t, 0, 0) : null;
-    if (g) {
-      for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsl(${i * 60}, 90%, 65%)`);
-      ctx.strokeStyle = g;
-    } else ctx.strokeStyle = "#ffd75e";
-  } else if (rar === 4) ctx.strokeStyle = "#f2c94c";
-  else if (rar === 3) ctx.strokeStyle = "#c9d6ff";
-  else if (rar === 2) ctx.strokeStyle = "#9aa7b8";
-  else ctx.strokeStyle = "#6b5a4a";
-  ctx.stroke();
-  if (spec.glyph) {
+  } else if (typeof part === "number") {
+    if (rar >= 3) {
+      ctx.shadowColor = col(spec.hue, rar, t, 60, 0.9);
+      ctx.shadowBlur = R * (rar >= 5 ? 0.12 : rar === 4 ? 0.08 : 0.04);
+    }
+    drawLayer(ctx, spec.layers[part], rar, R, t);
+  } else if (part === "rim") {
+    // 縁取り
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.96, 0, Math.PI * 2);
+    ctx.lineWidth = R * (rar >= 4 ? 0.06 : 0.035);
+    if (rar >= 5) {
+      const g = ctx.createConicGradient ? ctx.createConicGradient(t * RIM_SPIN, 0, 0) : null;
+      if (g) {
+        for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsl(${i * 60}, 90%, 65%)`);
+        ctx.strokeStyle = g;
+      } else ctx.strokeStyle = "#ffd75e";
+    } else if (rar === 4) ctx.strokeStyle = "#f2c94c";
+    else if (rar === 3) ctx.strokeStyle = "#c9d6ff";
+    else if (rar === 2) ctx.strokeStyle = "#9aa7b8";
+    else ctx.strokeStyle = "#6b5a4a";
+    ctx.stroke();
+  } else if (part === "glyph" && spec.glyph) {
     ctx.font = `${R * 0.62}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -288,6 +289,23 @@ export function drawEmblem(ctx: CanvasRenderingContext2D, spec: EmblemSpec, size
     ctx.fillText(spec.glyph, 0, R * 0.04);
   }
   ctx.restore();
+}
+
+/** ★5 の光の筋と縁取りが1秒に回る角度（ラジアン） */
+export const RAYS_SPIN = 0.2;
+export const RIM_SPIN = 1;
+/** ★5 の色相が1秒にまわる角度（度） */
+export const HUE_SPIN = 40;
+
+/** 描く順に並べた部品 */
+export function emblemParts(spec: EmblemSpec): EmblemPart[] {
+  return ["base", ...(spec.rarity >= 5 ? (["rays"] as const) : []), ...spec.layers.map((_, i) => i), "rim", ...(spec.glyph ? (["glyph"] as const) : [])];
+}
+
+/** size の正方形に、止まった絵として描く */
+export function drawEmblem(ctx: CanvasRenderingContext2D, spec: EmblemSpec, size: number, t = 0) {
+  ctx.clearRect(0, 0, size, size);
+  for (const part of emblemParts(spec)) drawEmblemPart(ctx, spec, size, part, t);
 }
 
 /** レア度の見た目の格。カタログの並びやガチャの演出の色に使う */

@@ -3540,7 +3540,9 @@ h3 {
   height: 250px;
   border-radius: 50%;
   background: conic-gradient(from 0deg, hsla(var(--hue), 90%, 60%, 0), hsla(var(--hue), 90%, 60%, 0.55), hsla(var(--hue), 90%, 60%, 0), hsla(var(--hue), 90%, 70%, 0.4), hsla(var(--hue), 90%, 60%, 0));
-  filter: blur(14px);
+  /* 縁のぼかしは filter ではなくマスクで作る。filter: blur を付けたまま回すと GPU の負荷が大きかった */
+  -webkit-mask-image: radial-gradient(closest-side, transparent 40%, #000 62%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 40%, #000 62%, #000 72%, transparent 100%);
   animation: haloSpin 9s linear infinite;
   pointer-events: none;
 }
@@ -4285,4 +4287,39 @@ h3 {
 .ex-buy {
   min-width: 76px;
   font-variant-numeric: tabular-nums;
+}
+
+/* 動く図形。部品の canvas を重ね、回転と色相だけを CSS で動かす（src/art/Art.tsx の LiveEmblem） */
+.emblem-live {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.emb-group,
+.emb-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.emb-part {
+  animation: none linear infinite;
+}
+
+.emb-hue {
+  animation: embHue linear infinite;
+}
+
+@keyframes embSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes embHue {
+  to {
+    filter: hue-rotate(360deg);
+  }
 }

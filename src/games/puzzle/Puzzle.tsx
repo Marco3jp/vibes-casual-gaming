@@ -310,6 +310,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
       commit();
     }
     v.hammer = !v.hammer;
+    v.dirty = true;
     setN((x) => x + 1);
   };
   const useMoves = () => {

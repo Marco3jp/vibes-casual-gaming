@@ -56,6 +56,10 @@ export class PuzzleView {
   lastInput = performance.now();
   raf = 0;
   last = performance.now();
+  /** 次のフレームで必ず描く。盤面の外から状態を変えたとき（大きさの変更・シャッフル・タップ）に立てる */
+  dirty = true;
+  private lastDraw = 0;
+  private wasMoving = true;
   ev: ViewEvents;
   dead = false;
   movesLeft = 0;
@@ -99,6 +103,7 @@ export class PuzzleView {
     this.canvas.height = h * this.dpr;
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
+    this.dirty = true;
   };
 
   /** shown の盤面に合わせて表示位置の目標を決める。新しいタイルは盤面の上から降らせる */
@@ -132,6 +137,7 @@ export class PuzzleView {
 
   down = (ev: PointerEvent) => {
     ev.preventDefault();
+    this.dirty = true;
     this.lastInput = performance.now();
     this.hint = null;
     if (this.busy) return;
@@ -172,6 +178,7 @@ export class PuzzleView {
 
   up = () => {
     if (!this.drag) return;
+    this.dirty = true;
     const { x, y } = this.drag;
     this.drag = null;
     if (this.sel && Math.abs(this.sel[0] - x) + Math.abs(this.sel[1] - y) === 1) {
@@ -244,6 +251,7 @@ export class PuzzleView {
         d.y = t[1] - 0.3;
       }
     }
+    this.dirty = true;
     play("swap");
   }
 
@@ -300,7 +308,16 @@ export class PuzzleView {
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     this.step(dt, now);
-    this.draw(now);
+    // 盤面が動いているときだけ毎フレーム描く。止まった盤面で光るもの・回るものしか無いときは 30fps、何も無ければ描かない
+    const moving = this.busy || !!this.swapAnim || !!this.drag || this.particles.length > 0 || this.blasts.length > 0 || this.floaters.length > 0 || !this.settled();
+    const ambient = !!this.sel || !!this.hint || this.hammer || this.shown.tiles.some((t) => t?.special === "prism");
+    if (moving || this.wasMoving || this.dirty || (ambient && now - this.lastDraw >= 33)) {
+      this.draw(now);
+      this.lastDraw = now;
+      this.dirty = false;
+    }
+    // 止まった直後の1フレームも描いて、最後の位置に合わせる
+    this.wasMoving = moving;
     this.raf = requestAnimationFrame(this.frame);
   };
 
