@@ -50,7 +50,6 @@ export const ACCT_ITEMS: ItemDef[] = [
   { id: "acct:drink", name: "万能ドリンク", icon: "🥤", owner: "acct", kind: "consumable", desc: "パズルのライフを全回復、またはアルカナのスタミナを60回復", yen: 80 },
   { id: "acct:lucky", name: "ラッキーコイン", icon: "🍀", owner: "acct", kind: "ticket", desc: "ラッキールーレットを1回まわせる", yen: 40 },
   { id: "acct:xpboost", name: "経験値ブースト", icon: "🚀", owner: "acct", kind: "consumable", desc: "30分間、アカウント経験値とパス経験値が2倍", yen: 120 },
-  { id: "acct:emblem_box", name: "紋章カプセル", icon: "🔮", owner: "acct", kind: "ticket", desc: "プロフィール用の紋章をランダムで1つ手に入れる。レアな紋章ほど複雑で美しい", yen: 100 },
 ];
 registerItems(ACCT_ITEMS);
 

@@ -57,9 +57,9 @@ export function genPass(): PassData {
   for (let lv = 1; lv <= levels; lv++) {
     const f = freeCycle[(lv - 1) % freeCycle.length].map((x) => ({ ...x }));
     const p = premCycle[(lv - 1) % premCycle.length].map((x) => ({ ...x }));
-    if (lv % 10 === 0) f.push({ item: YEN, n: 100 }, { item: "acct:emblem_box", n: 1 });
+    if (lv % 10 === 0) f.push({ item: YEN, n: 100 });
     if (lv % 5 === 0) p.push({ item: YEN, n: Math.round(PASS_SPEC.premiumYenBack / (levels / 5)) });
-    if (lv % 10 === 0) p.push({ item: "acct:emblem_box", n: 2 }, { item: RP.ticket, n: 5 });
+    if (lv % 10 === 0) p.push({ item: RP.ticket, n: 5 });
     if (lv === levels) p.push({ item: RP.ssr, n: 1 });
     free.push(f);
     premium.push(p);

@@ -10,7 +10,7 @@ export const LOGIN_BONUS: Reward[][] = [
   [r(GEM, 80), r("acct:lucky", 1)],
   [r("acct:lucky", 3)],
   [r(GEM, 100)],
-  [r("acct:emblem_box", 1), r("acct:xpboost", 1)],
+  [r(GEM, 60), r("acct:xpboost", 1)],
   [r(YEN, 300), r(GEM, 150)],
 ];
 
@@ -67,14 +67,13 @@ export function acctXpNeed(level: number): number {
 }
 
 export function acctLevelRewards(level: number): Reward[] {
-  const out = [r(GEM, 30 + Math.min(level, 30) * 2)];
+  const out = [r(GEM, 30 + Math.min(level, 30) * 2 + (level % 3 === 0 ? 60 : 0))];
   if (level % 5 === 0) out.push(r(YEN, 100 + level * 10));
-  if (level % 3 === 0) out.push(r("acct:emblem_box", 1));
   return out;
 }
 
 export const DAILY_ALL_BONUS: Reward[] = [r(YEN, 80), r(GEM, 50)];
-export const WEEKLY_ALL_BONUS: Reward[] = [r(YEN, 300), r(GEM, 200), r("acct:emblem_box", 1)];
+export const WEEKLY_ALL_BONUS: Reward[] = [r(YEN, 300), r(GEM, 260)];
 export const DAILY_PICKS = { common: 2, perGame: 1 };
 export const WEEKLY_PICKS = { common: 2, perGame: 1 };
 
@@ -93,8 +92,7 @@ export const COMMON_MISSIONS: MissionDef[] = [
 export const COMMON_ACHIEVEMENTS: AchievementDef[] = [
   { id: "a.play", key: "play", label: "ゲームを累計{n}回遊ぶ", tiers: [10, 50, 150, 400, 1000].map((t, i) => ({ target: t, rewards: [r(GEM, 50 * (i + 1)), r(YEN, [100, 200, 300, 500, 1000][i])] })) },
   { id: "a.login", key: "login", label: "累計{n}日ログイン", tiers: [3, 7, 14, 30, 60, 100].map((t, i) => ({ target: t, rewards: [r(GEM, 100 + 50 * i), r(YEN, [100, 300, 500, 800, 1000, 2000][i])] })) },
-  { id: "a.level", key: "acct.level", label: "アカウントレベル{n}到達", tiers: [5, 10, 20, 30, 50].map((t, i) => ({ target: t, rewards: [r(YEN, [200, 400, 800, 1200, 2000][i]), r("acct:emblem_box", i + 1)] })) },
+  { id: "a.level", key: "acct.level", label: "アカウントレベル{n}到達", tiers: [5, 10, 20, 30, 50].map((t, i) => ({ target: t, rewards: [r(YEN, [200, 400, 800, 1200, 2000][i]), r(GEM, 60 * (i + 1))] })) },
   { id: "a.buy", key: "buy", label: "ショップで{n}回購入", tiers: [1, 5, 15, 40].map((t, i) => ({ target: t, rewards: [r(GEM, [100, 200, 400, 800][i]), r(YEN, [50, 100, 300, 600][i])] })) },
-  { id: "a.vip", key: "vip", label: "VIP{n}到達", tiers: [1, 3, 5, 8, 10].map((t, i) => ({ target: t, rewards: [r(GEM, [100, 300, 600, 1200, 3000][i]), r("acct:emblem_box", i + 1)] })) },
-  { id: "a.emblem", key: "emblems", label: "紋章を{n}種類集める", tiers: [3, 10, 25, 50].map((t, i) => ({ target: t, rewards: [r(GEM, [100, 200, 400, 800][i]), r(YEN, [0, 100, 300, 800][i])].filter((x) => x.n > 0) })) },
+  { id: "a.vip", key: "vip", label: "VIP{n}到達", tiers: [1, 3, 5, 8, 10].map((t, i) => ({ target: t, rewards: [r(GEM, [100, 300, 600, 1200, 3000][i] + 60 * (i + 1))] })) },
 ];

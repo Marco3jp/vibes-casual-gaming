@@ -5,6 +5,18 @@ import { item, fmtNum, YEN, type Reward } from "../core/items";
 import { fmtCountdown } from "../core/time";
 import { useTick } from "../core/store";
 
+/** アカウントのアイコン。名前の1文字目を丸に入れる */
+export function Avatar({ name, size = 34 }: { name: string; size?: number }) {
+  const ch = [...(name.trim() || "？")][0];
+  let h = 0;
+  for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return (
+    <span class="avatar" style={{ width: `${size}px`, height: `${size}px`, fontSize: `${size * 0.48}px`, "--hue": h }}>
+      {ch}
+    </span>
+  );
+}
+
 export function Badge({ n }: { n: number }) {
   if (n <= 0) return null;
   return <span class="badge">{n > 9 ? "9+" : n}</span>;

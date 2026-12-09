@@ -1,5 +1,4 @@
-import { useEffect } from "preact/hooks";
-import { Emblem, profileEmblem } from "../art/Art";
+import { useEffect, useState } from "preact/hooks";
 import { play } from "../core/audio";
 import { ui } from "../core/economy";
 import { GEM, YEN, type Reward } from "../core/items";
@@ -20,17 +19,42 @@ import { Profile } from "./Profile";
 import { current, go, useRoute, type Route } from "./router";
 import { Shop } from "./Shop";
 import { Toasts } from "./Toasts";
-import { Badge, RollingNumber } from "./widgets";
+import { DevPage, SaveDataPage, Settings } from "./Settings";
+import { Avatar, Badge, RollingNumber } from "./widgets";
 
-function TopBar() {
+const MENU: { route: Route; label: string; icon: string }[] = [
+  { route: { name: "profile" }, label: "プロフィール", icon: "👤" },
+  { route: { name: "settings" }, label: "設定", icon: "⚙️" },
+  { route: { name: "catalog" }, label: "図鑑", icon: "📖" },
+  { route: { name: "savedata" }, label: "セーブデータ", icon: "💾" },
+  ...(import.meta.env.DEV ? [{ route: { name: "dev" } as Route, label: "開発用", icon: "🛠️" }] : []),
+];
+
+function AccountMenu({ close }: { close: () => void }) {
+  return (
+    <div class="acct-menu-back" onClick={close}>
+      <nav class="acct-menu" onClick={(e) => e.stopPropagation()}>
+        {MENU.map((m) => (
+          <button onClick={() => (play("tap"), close(), go(m.route))}>
+            <span>{m.icon}</span>
+            {m.label}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+// 上部バーには backdrop-filter があり、中に置いた fixed の要素がバーを基準に配置されてしまうので、メニューはバーの外に置く
+function TopBar({ menu, setMenu }: { menu: boolean; setMenu: (v: boolean) => void }) {
   const s = useSave();
   const need = acctXpNeed(s.acct.level);
   const heldYen = useHeld(YEN);
   const heldGem = useHeld(GEM);
   return (
     <header class="topbar">
-      <button class="tb-profile" onClick={() => go({ name: "profile" })}>
-        <Emblem spec={profileEmblem(s.acct.emblem)} size={34} />
+      <button class={`tb-profile ${menu ? "on" : ""}`} onClick={() => (play("tap"), setMenu(!menu))}>
+        <Avatar name={s.acct.name} />
         <div class="tb-lv">
           <span>Lv{s.acct.level}</span>
           <div class="tb-xp">
@@ -99,6 +123,7 @@ function popupScheduler() {
 
 export function App() {
   const route = useRoute();
+  const [menu, setMenu] = useState(false);
   useSave();
   useEffect(() => {
     rollover();
@@ -143,7 +168,8 @@ export function App() {
   }
   return (
     <div class="app">
-      <TopBar />
+      <TopBar menu={menu} setMenu={setMenu} />
+      {menu && <AccountMenu close={() => setMenu(false)} />}
       <main class="main">
         {route.name === "home" && <Home />}
         {route.name === "missions" && <Missions />}
@@ -152,6 +178,9 @@ export function App() {
         {route.name === "inventory" && <Inventory />}
         {route.name === "profile" && <Profile />}
         {route.name === "catalog" && <Catalog />}
+        {route.name === "settings" && <Settings />}
+        {route.name === "savedata" && <SaveDataPage />}
+        {import.meta.env.DEV && route.name === "dev" && <DevPage />}
       </main>
       <BottomNav route={route} />
       <ModalHost />

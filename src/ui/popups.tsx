@@ -1,17 +1,15 @@
 import { useEffect, useState } from "preact/hooks";
-import { Emblem, Icon, profileEmblem } from "../art/Art";
-import { RARITY_COLORS } from "../art/emblem";
+import { Icon } from "../art/Art";
 import { play, vibrate } from "../core/audio";
 import { DAILY_ALL_BONUS, LOGIN_BONUS, ROULETTE, VIP_THRESHOLDS, WEEKLY_ALL_BONUS, vipLevel, vipPerkLines } from "../content/common";
 
 const yenIn = (rs: Reward[]) => rs.filter((r) => r.item === YEN).reduce((a, r) => a + r.n, 0);
-import { count, grant, pay, rewardLabel, sfx } from "../core/economy";
+import { count, grant, rewardLabel, sfx } from "../core/economy";
 import { GEM, YEN, fmtNum, fmtYen, item, type Reward } from "../core/items";
-import { claimLogin, claimVipGift, freeSpinsLeft, giveRoulette, spinRoulette, track, vip } from "../core/progress";
+import { claimLogin, claimVipGift, freeSpinsLeft, giveRoulette, spinRoulette, vip } from "../core/progress";
 import { PRODUCTS, buy, firstBonusAvailable, offerActive, product, remaining, type Product } from "../core/shop";
-import { S, commit, useSave } from "../core/store";
+import { S, useSave } from "../core/store";
 import { dayKey } from "../core/time";
-import { Rng } from "../core/rng";
 import { fly, hold, release } from "./flight";
 import { confetti, moneyRain } from "./fx";
 import { Sheet, closeModal, openModal } from "./modal";
@@ -400,81 +398,6 @@ export function openVip() {
   openModal(() => <VipSheet />);
 }
 
-function EmblemInfo({ close }: { close: () => void }) {
-  const s = useSave();
-  const boxes = s.inv["acct:emblem_box"] ?? 0;
-  return (
-    <Sheet title="紋章" onClose={close}>
-      <div class="emblem-info">
-        <Emblem spec={profileEmblem(s.acct.emblem)} size={120} />
-        <p>紋章はあなたのアイコンです。画面の左上と、プロフィールに出ます。</p>
-        <p class="muted small">紋章カプセルを開けると、紋章がランダムで1つ手に入ります。レアな紋章ほど形が複雑になり、★4からは光り、★5は動きます。カプセルはアカウントのレベルアップ・ログインボーナス・パスの報酬で手に入ります。</p>
-      </div>
-      <Btn kind="gold" disabled={boxes === 0} onClick={() => (close(), openCapsule())}>
-        🔮 カプセルを開ける（{boxes}）
-      </Btn>
-      <Btn kind="ghost" onClick={() => (close(), go({ name: "profile" }))}>
-        紋章を付け替える（{s.acct.emblems.length}個）
-      </Btn>
-    </Sheet>
-  );
-}
-
-export function openEmblemInfo() {
-  const id = openModal(() => <EmblemInfo close={() => closeModal(id)} />);
-}
-
-const CAPSULE_WEIGHTS = [0, 48, 30, 15, 5.5, 1.5];
-
-export function openCapsule() {
-  if (!pay([{ item: "acct:emblem_box", n: 1 }])) return;
-  const rng = new Rng(Date.now() ^ Math.floor(Math.random() * 1e9));
-  const rar = rng.weighted([1, 2, 3, 4, 5], (r) => CAPSULE_WEIGHTS[r]);
-  const id = `${rar}:${rng.int(0, 1e9).toString(36)}`;
-  const s = S();
-  s.acct.emblems.push(id);
-  track("emblem");
-  commit();
-  openModal(() => <CapsuleReveal id={id} />, { dismissable: false });
-}
-
-function CapsuleReveal({ id }: { id: string }) {
-  const [shown, setShown] = useState(false);
-  const spec = profileEmblem(id);
-  useEffect(() => {
-    play("charge");
-    const t = setTimeout(() => {
-      setShown(true);
-      play(spec.rarity >= 5 ? "reveal5" : spec.rarity >= 4 ? "reveal4" : "reveal3");
-      if (spec.rarity >= 4) confetti(spec.rarity * 30);
-    }, 1300);
-    return () => clearTimeout(t);
-  }, []);
-  return (
-    <div class="capsule" onClick={() => shown && closeModal()}>
-      {!shown ? (
-        <div class="capsule-orb" style={{ "--c": RARITY_COLORS[Math.min(spec.rarity, 3)] }} />
-      ) : (
-        <div class="capsule-result">
-          <div class="stars" style={{ color: RARITY_COLORS[spec.rarity] }}>
-            {"★".repeat(spec.rarity)}
-          </div>
-          <Emblem spec={spec} size={200} />
-          <div class="muted">紋章を手に入れた！</div>
-          <div class="row gap">
-            <Btn kind="gold" onClick={() => ((S().acct.emblem = id), commit(), closeModal())}>
-              プロフィールに付ける
-            </Btn>
-            <Btn kind="ghost" onClick={() => closeModal()}>
-              閉じる
-            </Btn>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /** はじめて起動したときの贈り物。最初からバンドルを買える額にする */
 export function welcome() {
   openModal(
@@ -489,7 +412,7 @@ export function welcome() {
             const s = S();
             s.tutorialDone = true;
             closeModal();
-            grant([{ item: YEN, n: 1000 }, { item: GEM, n: 1600 }, { item: "acct:emblem_box", n: 1 }], { title: "はじめましてギフト", sub: "アルカナの初回10連は★5確定！" });
+            grant([{ item: YEN, n: 1000 }, { item: GEM, n: 1600 }], { title: "はじめましてギフト", sub: "アルカナの初回10連は★5確定！" });
           }}
         >
           受け取る

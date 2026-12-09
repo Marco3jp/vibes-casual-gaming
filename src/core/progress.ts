@@ -180,7 +180,6 @@ export function achievementValue(key: string): number {
   const s = S();
   if (key === "acct.level") return s.acct.level;
   if (key === "vip") return vipLevel(s.spent);
-  if (key === "emblems") return s.acct.emblems.length;
   return s.stats[key] ?? 0;
 }
 

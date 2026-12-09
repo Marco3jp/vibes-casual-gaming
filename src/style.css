@@ -157,6 +157,81 @@ h3 {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 2px 6px 2px 2px;
+  border-radius: 99px;
+}
+
+.tb-profile.on {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 900;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, hsl(var(--hue) 80% 62%), hsl(var(--hue) 70% 32%));
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* 左上のアイコンから開くメニュー */
+.acct-menu-back {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(5, 2, 15, 0.35);
+}
+
+.acct-menu {
+  position: absolute;
+  top: calc(max(8px, env(safe-area-inset-top)) + 46px);
+  left: max(10px, calc(50% - 230px));
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2a1a5e, #170e38);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  animation: menuIn 0.16s cubic-bezier(0.2, 1.4, 0.4, 1);
+  transform-origin: top left;
+}
+
+@keyframes menuIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+.acct-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.acct-menu button:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.page-head h2 {
+  margin: 0;
+  font-size: 20px;
 }
 
 .tb-lv {
@@ -1120,58 +1195,10 @@ h3 {
   color: var(--gold);
 }
 
-.emblem-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-}
-
-.emblem-info p {
-  margin: 4px 0;
-}
-
-.capsule {
-  text-align: center;
-}
-
-.capsule-orb {
-  width: 140px;
-  height: 140px;
-  margin: 40px auto;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, var(--c) 40%, #000 100%);
-  animation: shake 0.12s infinite, grow 1.3s forwards;
-  box-shadow: 0 0 60px var(--c);
-}
-
 @keyframes shake {
   50% {
     transform: translateX(4px) rotate(4deg);
   }
-}
-
-@keyframes grow {
-  to {
-    width: 180px;
-    height: 180px;
-    filter: brightness(2);
-  }
-}
-
-.capsule-result {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  animation: rise 0.4s;
-}
-
-.stars {
-  font-size: 28px;
-  letter-spacing: 4px;
-  text-shadow: 0 0 10px currentColor;
 }
 
 .welcome p {
@@ -1277,7 +1304,7 @@ h3 {
 
 .quick {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   margin: 12px 0;
 }
@@ -1931,6 +1958,56 @@ h3 {
   width: 200px;
 }
 
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prof-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.prof-sec p {
+  margin: 0;
+}
+
+.prof-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.prof-big {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--cyan);
+}
+
+.prof-big.vip {
+  color: var(--gold);
+}
+
+.prof-next,
+.prof-vip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prof-perks {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1950,31 +2027,25 @@ h3 {
   color: var(--muted);
 }
 
-.emblem-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-
-.emb-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px 2px;
-  border-radius: 12px;
-  border: 2px solid;
-  background: rgba(0, 0, 0, 0.3);
-  font-size: 9px;
-}
-
-.emb-cell.on {
-  box-shadow: 0 0 12px #fff;
-}
-
 .settings {
   display: flex;
-  gap: 16px;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 16px;
+  background: var(--card);
+  padding: 6px 14px;
+}
+
+.settings label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-weight: 800;
+}
+
+.settings label + label {
+  border-top: 1px solid var(--line);
 }
 
 .catalog .cat-row {
