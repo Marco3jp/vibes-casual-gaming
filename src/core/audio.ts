@@ -63,6 +63,7 @@ const SOUNDS: Record<string, () => void> = {
     [84, 88, 91, 96, 100].forEach((n, i) => tone(NOTE(n), i * 0.06, 0.3, "square", 0.12));
     noise(0.3, 0.4, 0.15, 6000);
   },
+  bag: () => [88, 91, 93, 96].forEach((n, i) => tone(NOTE(n), i * 0.05, 0.12, "square", 0.12)),
   buy: () => {
     tone(NOTE(76), 0, 0.1, "triangle", 0.3);
     tone(NOTE(83), 0.08, 0.1, "triangle", 0.3);

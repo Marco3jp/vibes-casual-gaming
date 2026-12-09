@@ -519,15 +519,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_wind",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -1090,15 +1086,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_fire",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -1672,15 +1664,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_water",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -2274,15 +2262,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_earth",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -2880,15 +2864,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_light",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -3478,15 +3458,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_dark",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -4080,15 +4056,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_wind",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -4682,15 +4654,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_fire",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -5284,15 +5252,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_water",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",
@@ -5886,15 +5850,11 @@
     },
     {
      "item": "acct:gem",
-     "n": 100
+     "n": 220
     },
     {
      "item": "rpg:crys_dark",
      "n": 8
-    },
-    {
-     "item": "acct:yen",
-     "n": 200
     },
     {
      "item": "rpg:ticket",

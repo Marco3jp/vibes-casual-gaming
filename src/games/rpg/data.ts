@@ -11,6 +11,9 @@ export const ROLE_INFO: Record<Role, { name: string; icon: string; desc: string 
   support: { name: "サポーター", icon: "🎵", desc: "味方の強化と敵の弱体" },
 };
 
+/** 章の最後（ボス）の面を初めて倒したときに足すジェム */
+export const CHAPTER_CLEAR_GEMS = 120;
+
 export interface Stats {
   hp: number;
   atk: number;

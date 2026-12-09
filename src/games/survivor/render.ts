@@ -153,7 +153,7 @@ export function render(ctx: CanvasRenderingContext2D, w: World, vw: number, vh: 
       ctx.font = "20px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(p.kind === "yen" ? "💴" : p.kind === "heal" ? "💖" : "🧲", p.x, p.y + Math.sin(t * 5) * 2);
+      ctx.fillText(p.kind === "bag" ? "💰" : p.kind === "heal" ? "💖" : "🧲", p.x, p.y + Math.sin(t * 5) * 2);
     }
   }
 

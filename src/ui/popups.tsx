@@ -15,7 +15,7 @@ import { Rng } from "../core/rng";
 import { fly, hold, release } from "./flight";
 import { confetti, moneyRain } from "./fx";
 import { Sheet, closeModal, openModal } from "./modal";
-import { go } from "./router";
+import { current, go } from "./router";
 import { Btn, Countdown, Ratio, RewardRow } from "./widgets";
 
 export function showRewards(rewards: Reward[], title: string, sub?: string, purchase = false) {
@@ -197,6 +197,22 @@ function ConfirmBuy({ p, close }: { p: Product; close: () => void }) {
 
 export function showShortage(itemId: string, need: number) {
   sfx("bad");
+  if (current().name === "game") {
+    // ゲームの中では ¥ の値札を出さない。足りない数と手に入る場所だけ伝える
+    const d = item(itemId);
+    openModal(() => (
+      <Sheet title={`${d.name}が足りません`}>
+        <p class="center">
+          <Icon icon={d.icon} size={28} /> あと ×{fmtNum(need)}
+        </p>
+        {itemId === GEM && <p class="center muted">ジェムはミッション・ログインボーナス・ルーレットで手に入ります</p>}
+        <Btn kind="ghost" onClick={() => closeModal()}>
+          とじる
+        </Btn>
+      </Sheet>
+    ));
+    return;
+  }
   if (itemId === GEM) {
     const packs = PRODUCTS.filter((p) => p.kind === "gems").slice(0, 4);
     const id = openModal(() => (

@@ -47,7 +47,7 @@ export interface Proj {
 }
 
 export interface Pickup {
-  kind: "xp" | "heal" | "magnet" | "coin" | "yen" | "chest";
+  kind: "xp" | "heal" | "magnet" | "coin" | "bag" | "chest";
   x: number;
   y: number;
   v: number;
@@ -131,7 +131,6 @@ export class World {
   invuln = 0;
   kills = 0;
   coins = 0;
-  yen = 0;
   revivesLeft: number;
   state: "play" | "dead" | "clear" = "play";
   bossSpawned = false;
@@ -367,11 +366,11 @@ export class World {
     const roll = this.rng.next();
     if (e.elite) {
       this.pickups.push({ kind: "chest", x: e.x + 10, y: e.y, v: 1, pulled: false });
-      if (this.rng.chance(0.12)) this.pickups.push({ kind: "yen", x: e.x - 12, y: e.y, v: 50, pulled: false });
-    } else if (roll < 0.0006) this.pickups.push({ kind: "yen", x: e.x, y: e.y, v: 10, pulled: false });
+      if (this.rng.chance(0.12)) this.pickups.push({ kind: "bag", x: e.x - 12, y: e.y, v: this.coinDrop() * 8, pulled: false });
+    } else if (roll < 0.0006) this.pickups.push({ kind: "bag", x: e.x, y: e.y, v: this.coinDrop() * 3, pulled: false });
     else if (roll < 0.005) this.pickups.push({ kind: "heal", x: e.x, y: e.y, v: 30, pulled: false });
     else if (roll < 0.0065) this.pickups.push({ kind: "magnet", x: e.x, y: e.y, v: 0, pulled: false });
-    else if (roll < 0.04) this.pickups.push({ kind: "coin", x: e.x, y: e.y, v: Math.round(3 + this.cfg.stage.id * 1.5), pulled: false });
+    else if (roll < 0.04) this.pickups.push({ kind: "coin", x: e.x, y: e.y, v: this.coinDrop(), pulled: false });
     if (e.def.trait === "split" && e.r > 9) {
       for (let k = 0; k < 2; k++) {
         const c = this.spawnAt(e.def);
@@ -697,10 +696,10 @@ export class World {
         this.coins += p.v;
         this.sfxQueue.push("coin");
         break;
-      case "yen":
-        this.yen += p.v;
-        this.sfxQueue.push("yen");
-        this.fx.push({ kind: "text", x: this.px, y: this.py - 34, life: 0, max: 1.4, hue: 45, text: `¥${p.v}!!` });
+      case "bag":
+        this.coins += p.v;
+        this.sfxQueue.push("bag");
+        this.fx.push({ kind: "text", x: this.px, y: this.py - 34, life: 0, max: 1.4, hue: 45, text: `🪙+${p.v}` });
         break;
       case "chest":
         this.pendingChests++;
@@ -709,6 +708,11 @@ export class World {
   }
 
   // ---- レベルアップ ----
+  /** 敵が落とすコイン1枚ぶんの量。後半のステージほど多い */
+  coinDrop(): number {
+    return Math.round(3 + this.cfg.stage.id * 1.5);
+  }
+
   choices(n = 3): Choice[] {
     const out: Choice[] = [];
     const evo = this.evoCandidates();

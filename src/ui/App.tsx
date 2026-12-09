@@ -2,7 +2,7 @@ import { useEffect } from "preact/hooks";
 import { Emblem, profileEmblem } from "../art/Art";
 import { play } from "../core/audio";
 import { ui } from "../core/economy";
-import { GEM, YEN } from "../core/items";
+import { GEM, YEN, type Reward } from "../core/items";
 import { badgeCounts, rollover, vip } from "../core/progress";
 import { gameById } from "../core/registry";
 import { claimMonthly, shopBadge } from "../core/shop";
@@ -17,7 +17,7 @@ import { ModalHost, modalCount, openModal, closeModal } from "./modal";
 import { Pass } from "./Pass";
 import { openLogin, openVip, showLevelUp, showOffer, showRewards, showShortage, welcome } from "./popups";
 import { Profile } from "./Profile";
-import { go, useRoute, type Route } from "./router";
+import { current, go, useRoute, type Route } from "./router";
 import { Shop } from "./Shop";
 import { Toasts } from "./Toasts";
 import { Badge, RollingNumber } from "./widgets";
@@ -78,9 +78,19 @@ function BottomNav({ route }: { route: Route }) {
   );
 }
 
+// ゲームの画面にいる間は、¥（ウォレット残高）が見える演出とオファーを出さずに溜めておき、外に出てから出す
+const deferred: (() => void)[] = [];
+const hasYen = (rs: Reward[]) => rs.some((r) => r.item === YEN);
+function outsideGame(show: () => void) {
+  if (current().name === "game") deferred.push(show);
+  else show();
+}
+
 /** 起動時や画面に戻ったときに出すポップアップを1つずつ順に出す */
 function popupScheduler() {
   if (modalCount() > 0) return;
+  const next = deferred.shift();
+  if (next) return next();
   const s = S();
   if (!s.tutorialDone) return welcome();
   if (s.login.pendingDay) return openLogin();
@@ -93,10 +103,16 @@ export function App() {
   useEffect(() => {
     rollover();
     const offs = [
-      ui.on("rewards", (e) => showRewards(e.rewards, e.title, e.sub, e.purchase)),
+      ui.on("rewards", (e) => {
+        const show = () => showRewards(e.rewards, e.title, e.sub, e.purchase);
+        hasYen(e.rewards) ? outsideGame(show) : show();
+      }),
       ui.on("shortage", (e) => showShortage(e.item, e.need)),
-      ui.on("offer", (e) => showOffer(e.id)),
-      ui.on("levelup", (e) => showLevelUp(e.level, e.rewards)),
+      ui.on("offer", (e) => outsideGame(() => showOffer(e.id))),
+      ui.on("levelup", (e) => {
+        const show = () => showLevelUp(e.level, e.rewards);
+        hasYen(e.rewards) ? outsideGame(show) : show();
+      }),
       ui.on("sfx", (e) => play(e.name)),
     ];
     const id = setInterval(() => {
