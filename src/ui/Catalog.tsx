@@ -1,19 +1,18 @@
+import { PageHead } from "./Profile";
 import { useState } from "preact/hooks";
 import { Emblem, Icon } from "../art/Art";
 import { RARITY_COLORS, genEmblem } from "../art/emblem";
 import { allItems } from "../core/items";
 import { allGames } from "../core/registry";
-import { go } from "./router";
 
 /** 生成した素材をまとめて眺めて、見た目のバランスを確かめるページ */
 export function Catalog() {
   const [seed, setSeed] = useState(1);
   return (
     <div class="catalog">
-      <button class="link" onClick={() => go({ name: "profile" })}>
-        ← もどる
-      </button>
-      <h2>紋章（レア度ごと）</h2>
+      <PageHead title="図鑑" />
+      <h2>図形（レア度ごと）</h2>
+      <p class="muted small">アルカナのキャラの絵に使う図形。レア度が上がるほど層と曲線の種類が増える</p>
       <button class="btn btn-ghost btn-sm" onClick={() => setSeed((x) => x + 1)}>
         種を変える
       </button>

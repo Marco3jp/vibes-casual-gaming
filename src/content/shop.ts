@@ -62,7 +62,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   { id: "passplus", name: "プレミアムパス+", kind: "passplus", section: "パス・カード", price: 2440, contents: [r(GEM, 500)], tag: "10レベル即解放", icon: "👑", hue: 330, desc: "プレミアムパスに加えて、パスレベル+10と💎500" },
   {
     id: "lucky.bag", name: "ジェム福袋", kind: "bundle", section: "おすすめ", price: 3060, limit: { n: 2, per: "season" }, tag: "シーズン限定", icon: "🧧", hue: 0,
-    auto: { ratio: 4, must: [r(GEM, 4000)], pool: [{ item: RP.ticket, w: 2 }, { item: "acct:emblem_box", w: 1 }] },
+    auto: { ratio: 4, must: [r(GEM, 4000)], pool: [{ item: RP.ticket, w: 2 }, { item: "acct:xpboost", w: 1 }] },
   },
   {
     id: "offer.levelup", name: "レベルアップ記念パック", kind: "offer", section: "期間限定", price: 980, limit: { n: 1, per: "ever" }, tag: "24時間限定", icon: "🎉", hue: 300,

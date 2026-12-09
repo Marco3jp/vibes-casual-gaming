@@ -14,7 +14,7 @@ export interface SaveData {
   v: number;
   createdAt: number;
   inv: Record<string, number>;
-  acct: { name: string; level: number; xp: number; emblem: string | null; emblems: string[]; title: string };
+  acct: { name: string; level: number; xp: number; title: string };
   /** 累計の数。実績の判定に使う */
   stats: Record<string, number>;
   daily: PeriodProgress;
@@ -46,7 +46,7 @@ export function freshSave(): SaveData {
     v: VERSION,
     createdAt: Date.now(),
     inv: { [YEN]: 0, [GEM]: 0 },
-    acct: { name: "プレイヤー", level: 1, xp: 0, emblem: null, emblems: [], title: "ルーキー" },
+    acct: { name: "プレイヤー", level: 1, xp: 0, title: "ルーキー" },
     stats: {},
     daily: emptyPeriod(""),
     weekly: emptyPeriod(""),
@@ -66,6 +66,8 @@ export function freshSave(): SaveData {
   };
 }
 
+const EMBLEM_BOX = "acct:emblem_box";
+
 function load(): SaveData {
   try {
     const raw = typeof localStorage !== "undefined" ? localStorage.getItem(SAVE_KEY) : null;
@@ -73,7 +75,15 @@ function load(): SaveData {
     const data = JSON.parse(raw) as Partial<SaveData>;
     // 項目が増えたときに古いセーブでも動くよう、足りない項目は初期値で埋める
     const base = freshSave();
-    return { ...base, ...data, acct: { ...base.acct, ...data.acct }, shop: { ...base.shop, ...data.shop }, settings: { ...base.settings, ...data.settings } } as SaveData;
+    const out = { ...base, ...data, acct: { ...base.acct, ...data.acct }, shop: { ...base.shop, ...data.shop }, settings: { ...base.settings, ...data.settings } } as SaveData;
+    // 紋章カプセルと紋章は今は無い。古いセーブに残っているカプセルは、同じ値打ちのジェム（1個につき60個）に替える
+    const boxes = out.inv[EMBLEM_BOX] ?? 0;
+    if (boxes > 0) out.inv[GEM] = (out.inv[GEM] ?? 0) + boxes * 60;
+    delete out.inv[EMBLEM_BOX];
+    const acct = out.acct as Record<string, unknown>;
+    delete acct.emblem;
+    delete acct.emblems;
+    return out;
   } catch {
     return freshSave();
   }

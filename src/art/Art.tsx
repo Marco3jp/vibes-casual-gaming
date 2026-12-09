@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "preact/hooks";
-import { drawEmblem, genEmblem, type EmblemSpec } from "./emblem";
+import { drawEmblem, type EmblemSpec } from "./emblem";
 import { drawGeoIcon } from "./icons";
 
 const DPR = typeof window !== "undefined" ? Math.min(2, window.devicePixelRatio || 1) : 1;
@@ -66,9 +66,3 @@ export function Emblem({ spec, size, animate = true, class: cls }: { spec: Emble
   return <img class={`emblem ${cls ?? ""}`} src={src} width={size} height={size} alt="" draggable={false} />;
 }
 
-/** プロフィール紋章の ID は "レア度:種" */
-export function profileEmblem(id: string | null): EmblemSpec {
-  if (!id) return genEmblem("default", 1, 220);
-  const [r, seed] = id.split(":");
-  return genEmblem(seed, Number(r));
-}

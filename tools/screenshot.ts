@@ -62,7 +62,8 @@ try {
   await page.waitForTimeout(4800);
   await shot("10-roulette-result", 300);
   await page.locator(".reward-pop").first().click().catch(() => {});
-  await closeTop();
+  // ルーレットは外側のタップでは閉じない
+  await page.locator(".sheet .x").last().click();
 
   // パズル
   await dismiss();
@@ -144,10 +145,20 @@ try {
   await click("もどる").catch(() => {});
   await page.locator(".back").first().click().catch(() => {});
   await page.waitForTimeout(500);
+  const menu = async (label: string) => {
+    await page.locator(".tb-profile").click();
+    await page.locator(".acct-menu button", { hasText: label }).click();
+  };
   await page.locator(".tb-profile").click();
-  await shot("28-profile", 600);
-  await click("素材の図鑑");
-  await shot("29-catalog", 1200);
+  await shot("28-menu", 300);
+  await page.locator(".acct-menu button", { hasText: "プロフィール" }).click();
+  await shot("29-profile", 600);
+  await menu("設定");
+  await shot("30-settings", 400);
+  await menu("セーブデータ");
+  await shot("31-savedata", 400);
+  await menu("図鑑");
+  await shot("32-catalog", 1200);
 } catch (e) {
   console.log(`止まった: ${(e as Error).message.split("\n")[0]}`);
 } finally {

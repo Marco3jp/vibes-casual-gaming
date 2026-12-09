@@ -9,6 +9,9 @@ export type Route =
   | { name: "inventory" }
   | { name: "profile" }
   | { name: "catalog" }
+  | { name: "settings" }
+  | { name: "savedata" }
+  | { name: "dev" }
   | { name: "game"; id: GameId };
 
 let route: Route = { name: "home" };

@@ -5,12 +5,11 @@ import { allItems, fmtNum, fmtYen, YEN, type ItemDef, type Owner } from "../core
 import { allGames, usesOf } from "../core/registry";
 import { S, commit, useSave } from "../core/store";
 import { closeModal, openModal, Sheet } from "./modal";
-import { openCapsule, openRoulette } from "./popups";
+import { openRoulette } from "./popups";
 import { Btn } from "./widgets";
 
 function builtinUses(d: ItemDef): { label: string; run: () => void }[] {
   if (d.id === "acct:lucky") return [{ label: "ルーレットをまわす", run: openRoulette }];
-  if (d.id === "acct:emblem_box") return [{ label: "カプセルを開ける", run: openCapsule }];
   if (d.id === "acct:xpboost")
     return [
       {

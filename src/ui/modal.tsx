@@ -14,6 +14,11 @@ let seq = 0;
 const ls = new Set<() => void>();
 const notify = () => ls.forEach((l) => l());
 
+/**
+ * dismissable（外側のタップで閉じる）は、見るだけ・選ばずに閉じても何も失わないものだけ true にする。
+ * 演出の途中のもの（ルーレット）、受け取るか選ぶまで閉じてはいけないもの（ログボ・コンティニュー）は false にし、
+ * 閉じる手段は ✕ かボタンにする
+ */
 export function openModal(render: () => VNode, opt: { dismissable?: boolean; onClose?: () => void } = {}): number {
   const id = ++seq;
   stack = [...stack, { id, render, dismissable: opt.dismissable ?? true, onClose: opt.onClose }];
@@ -60,15 +65,17 @@ export function ModalHost() {
   );
 }
 
-export function Sheet({ title, children, onClose, class: cls }: { title?: ComponentChildren; children: ComponentChildren; onClose?: () => void; class?: string }) {
+export function Sheet({ title, children, onClose, class: cls, closable = true }: { title?: ComponentChildren; children: ComponentChildren; onClose?: () => void; class?: string; closable?: boolean }) {
   return (
     <div class={`sheet ${cls ?? ""}`}>
       {title && (
         <div class="sheet-head">
           <div class="sheet-title">{title}</div>
-          <button class="x" onClick={() => (onClose ? onClose() : closeModal())}>
-            ✕
-          </button>
+          {closable && (
+            <button class="x" onClick={() => (onClose ? onClose() : closeModal())}>
+              ✕
+            </button>
+          )}
         </div>
       )}
       <div class="sheet-body">{children}</div>
