@@ -47,7 +47,7 @@ try {
   await shot("04-home", 1500);
   await click("ショップ", { exact: true });
   await shot("05-shop");
-  await page.locator(".product").first().click();
+  await page.locator("[data-product]").first().click();
   await shot("06-confirm");
   await closeTop();
   await click("パス", { exact: true });
@@ -67,7 +67,7 @@ try {
 
   // パズル
   await dismiss();
-  await page.locator(".game-card").nth(0).click();
+  await page.locator("[data-game]").nth(0).click();
   await shot("11-puzzle-map", 800);
   await click("をプレイ");
   await shot("12-puzzle-pre");
@@ -94,7 +94,7 @@ try {
 
   // サバイバー
   await dismiss();
-  await page.locator(".game-card").nth(1).click();
+  await page.locator("[data-game]").nth(1).click();
   await shot("15-survivor-lobby", 800);
   await click("出撃！");
   await page.waitForTimeout(800);
@@ -116,11 +116,11 @@ try {
 
   // アルカナ
   await dismiss();
-  await page.locator(".game-card").nth(2).click();
+  await page.locator("[data-game]").nth(2).click();
   await shot("19-rpg-home", 800);
   await page.waitForTimeout(1600);
   await dismiss();
-  await page.locator(".rpg-tabs button").nth(2).click();
+  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(2).click();
   await shot("20-rpg-summon", 800);
   await page.evaluate(() => (window as unknown as { __pa: { grant: (r: unknown[], o: unknown) => void } }).__pa.grant([{ item: "acct:gem", n: 5000 }, { item: "rpg:exp3", n: 40 }, { item: "rpg:gold", n: 300000 }], { silent: true }));
   await page.getByRole("button", { name: /^10連/ }).click();
@@ -129,12 +129,12 @@ try {
   await page.waitForTimeout(4000);
   await shot("22-rpg-reveal-done", 200);
   await click("閉じる");
-  await page.locator(".rpg-tabs button").nth(1).click();
+  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(1).click();
   await shot("23-rpg-heroes", 600);
   await page.locator(".hero-card").first().click();
   await shot("24-rpg-hero-page", 600);
   await page.locator(".hero-page .back").click();
-  await page.locator(".rpg-tabs button").nth(0).click();
+  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(0).click();
   await shot("25-rpg-adventure", 2500);
   await page.locator(".bt-controls button", { hasText: "スキップ" }).click();
   await shot("26-rpg-adventure-flash", 700);
@@ -147,11 +147,11 @@ try {
     pa.commit();
   });
   await dismiss();
-  await page.locator(".rpg-tabs button").nth(1).click();
-  await page.locator(".rpg-tabs button").nth(0).click();
+  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(1).click();
+  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(0).click();
   await shot("27-rpg-wall", 2500);
   await dismiss();
-  await page.locator(".rpg-tabs button").nth(3).click();
+  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(3).click();
   await page.locator(".dg-lv").first().click();
   await shot("28-rpg-dungeon-prebattle", 500);
   await click("戦う");
@@ -163,10 +163,10 @@ try {
   await page.locator(".back").first().click().catch(() => {});
   await page.waitForTimeout(500);
   const menu = async (label: string) => {
-    await page.locator(".tb-profile").click();
+    await page.locator('[aria-label="メニュー"]').click();
     await page.locator(".acct-menu button", { hasText: label }).click();
   };
-  await page.locator(".tb-profile").click();
+  await page.locator('[aria-label="メニュー"]').click();
   await shot("31-menu", 300);
   await page.locator(".acct-menu button", { hasText: "プロフィール" }).click();
   await shot("32-profile", 600);

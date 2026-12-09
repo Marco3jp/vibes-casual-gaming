@@ -5,12 +5,12 @@ import { STAGES } from "./state";
 export function SurvivorCatalog() {
   return (
     <div>
-      <div class="cat-row wrap">
+      <div class="cat-row flex-wrap">
         {ENEMIES.map((e) => (
           <div class="cat-item">
             <img src={glowSprite(e.shape, e.hue, 14, 60, e.trait === "ghost").toDataURL()} width={48} height={48} />
             <small>{e.name}</small>
-            <small class="muted">
+            <small class="text-muted">
               {Object.entries(e.resist)
                 .map(([k, v]) => `${DTYPE_NAME[k as keyof typeof DTYPE_NAME]}×${v}`)
                 .join(" ")}
@@ -18,7 +18,7 @@ export function SurvivorCatalog() {
           </div>
         ))}
       </div>
-      <div class="cat-row wrap">
+      <div class="cat-row flex-wrap">
         {CHARS.map((c) => (
           <div class="cat-item">
             <img src={glowSprite(c.shape, c.hue, 14, 65).toDataURL()} width={48} height={48} />
@@ -52,7 +52,7 @@ export function SurvivorCatalog() {
           ))}
         </tbody>
       </table>
-      <p class="muted small">ステージ {STAGES.length}。HP倍率 {STAGES.map((s) => s.hpMul).join(" / ")}</p>
+      <p class="text-muted text-xs">ステージ {STAGES.length}。HP倍率 {STAGES.map((s) => s.hpMul).join(" / ")}</p>
     </div>
   );
 }

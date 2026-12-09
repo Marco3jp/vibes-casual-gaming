@@ -33,6 +33,9 @@ export const ROULETTE: RouletteSlot[] = [
   { rewards: [r(YEN, 1000)], weight: 0.5, label: "¥1000", hue: 0, jackpot: true },
 ];
 
+/** はじめて起動したときの贈り物。最初からバンドルを買える額と、アルカナの初回10連ぶんのジェム */
+export const WELCOME_GIFT: Reward[] = [r(YEN, 1000), r(GEM, 1600)];
+
 /** 累計の購入額で上がる VIP。特典は vipPerks で決まる */
 export const VIP_THRESHOLDS = [0, 160, 980, 3000, 6000, 10000, 18000, 30000, 50000, 80000, 120000];
 

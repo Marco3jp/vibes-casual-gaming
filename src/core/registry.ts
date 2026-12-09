@@ -40,6 +40,8 @@ export interface GameModule {
   genre: "ライト" | "ミドル" | "ヘビー";
   icon: string;
   hue: number;
+  /** ゲームの画面で使うテーマ。src/theme.css の daisyui/theme の name */
+  theme: string;
   items: ItemDef[];
   missions: MissionDef[];
   achievements: AchievementDef[];

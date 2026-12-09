@@ -8,7 +8,8 @@ import { S, commit, useSave } from "../../core/store";
 import { fmtMinSec } from "../../core/time";
 import { confetti } from "../../ui/fx";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
-import { Btn, RewardRow } from "../../ui/widgets";
+import { Btn, Section, Stats } from "../../ui/kit";
+import { RewardRow } from "../../ui/widgets";
 import { vipLevel, vipPerks } from "../../content/common";
 import { CHARS, DTYPE_NAME, ENEMIES, FREE_REROLLS, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
 import { describeChoice } from "./describe";
@@ -33,6 +34,38 @@ function ChoiceIcon({ c }: { c: Choice }) {
   return <span style={{ fontSize: "34px" }}>{c.icon}</span>;
 }
 
+function buyMeta(id: string) {
+  const st = sv();
+  const m = META.find((x) => x.id === id)!;
+  const lv = st.meta[id] ?? 0;
+  if (lv >= m.max) return;
+  if (!pay([{ item: SV.coin, n: metaCost(m, lv) }])) return;
+  st.meta[id] = lv + 1;
+  play("levelup");
+  commit();
+}
+
+/** パワーアップの解説と強化。続けて強化できるように、強化しても閉じない */
+function MetaSheet({ id }: { id: string }) {
+  useSave();
+  const m = META.find((x) => x.id === id)!;
+  const lv = sv().meta[id] ?? 0;
+  const max = lv >= m.max;
+  return (
+    <Sheet title={`${m.icon} ${m.name}`}>
+      <Stats
+        items={[
+          { label: `いま（段階 ${lv}/${m.max}）`, value: m.text(lv) },
+          { label: "次の段階", value: max ? "MAX" : m.text(lv + 1) },
+        ]}
+      />
+      <Btn tone="main" disabled={max} onClick={() => buyMeta(id)}>
+        {max ? "MAX" : `🪙${metaCost(m, lv).toLocaleString("ja-JP")} で強化`}
+      </Btn>
+    </Sheet>
+  );
+}
+
 function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolean, dash: boolean) => void; exit: () => void }) {
   const s = useSave();
   const st = sv();
@@ -43,24 +76,15 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
   const unlocked = (id: number) => id === 1 || !!st.cleared[id - 1];
   const adv = advantage(stage);
   const coins = s.inv[SV.coin] ?? 0;
-  const buyMeta = (id: string) => {
-    const m = META.find((x) => x.id === id)!;
-    const lv = st.meta[id] ?? 0;
-    if (lv >= m.max) return;
-    if (!pay([{ item: SV.coin, n: metaCost(m, lv) }])) return;
-    st.meta[id] = lv + 1;
-    play("levelup");
-    commit();
-  };
   const unlockChar = (c: CharDef) => {
     if (count(SV.charTicket) > 0) {
       openModal(() => (
         <Sheet title={`${c.name} を解放`}>
-          <div class="col gap">
-            <Btn kind="gold" onClick={() => pay([{ item: SV.charTicket, n: 1 }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
+          <div class="flex flex-col gap-2">
+            <Btn tone="main" onClick={() => pay([{ item: SV.charTicket, n: 1 }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
               🎟️ キャラ解放チケットを使う
             </Btn>
-            <Btn kind="primary" onClick={() => pay([{ item: SV.coin, n: c.cost }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
+            <Btn onClick={() => pay([{ item: SV.coin, n: c.cost }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
               🪙 {c.cost.toLocaleString("ja-JP")} で解放
             </Btn>
           </div>
@@ -87,98 +111,101 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
           <Icon icon="geo:coin:180" size={16} /> {coins.toLocaleString("ja-JP")}
         </span>
       </div>
-      <div class="sv-stages">
+      <div class="grid grid-cols-4 gap-1.5">
         {STAGES.map((x) => (
-          <button class={`sv-stage ${x.id === stageId ? "on" : ""} ${unlocked(x.id) ? "" : "locked"}`} style={{ "--hue": x.hue }} disabled={!unlocked(x.id)} onClick={() => setStageId(x.id)}>
-            <b>{x.id}</b>
-            <small>{x.name}</small>
-            {st.cleared[x.id] ? <span class="sv-clear">{st.cleared[x.id] >= 2 ? "👑" : "✔"}</span> : null}
+          <button
+            class={`relative flex flex-col items-center rounded-field bg-surface py-2 ${x.id === stageId ? "inset-ring-2 inset-ring-selected" : ""} ${unlocked(x.id) ? "" : "opacity-35"}`}
+            disabled={!unlocked(x.id)}
+            onClick={() => setStageId(x.id)}
+          >
+            <b class="text-lg leading-tight">{x.id}</b>
+            <small class="text-[10px] text-muted">{x.name}</small>
+            {st.cleared[x.id] ? <span class="absolute top-0.5 right-1 text-xs">{st.cleared[x.id] >= 2 ? "👑" : "✔"}</span> : null}
           </button>
         ))}
       </div>
-      <div class="sv-stage-info" style={{ "--hue": stage.hue }}>
-        <div class="si-name">
-          ステージ{stage.id} {stage.name}
-        </div>
-        <div class="si-enemies">
+
+      <Section class="mt-5" title={`ステージ${stage.id} ${stage.name}`} aside={st.best[stage.id] ? `最高 ${fmtMinSec(st.best[stage.id] * 1000)}` : undefined}>
+        <div class="flex flex-col gap-1.5">
           {stage.featured.map((id) => {
             const e = ENEMIES.find((x) => x.id === id)!;
             return (
-              <div class="si-enemy">
-                <ShapeIcon shape={e.shape} hue={e.hue} size={34} />
-                <div>
-                  <b>{e.name}</b>
-                  <small>{e.hint}</small>
-                </div>
+              <div class="flex items-center gap-2 text-sm">
+                <ShapeIcon shape={e.shape} hue={e.hue} size={30} />
+                <b>{e.name}</b>
+                <span class="text-xs text-muted">{e.hint}</span>
               </div>
             );
           })}
         </div>
-        <div class="si-adv">
-          {adv.good.length > 0 && <span class="good">有利: {adv.good.map((d) => DTYPE_NAME[d]).join("・")}</span>}
-          {adv.bad.length > 0 && <span class="bad">不利: {adv.bad.map((d) => DTYPE_NAME[d]).join("・")}</span>}
+        <div class="mt-2 flex gap-3 text-xs font-bold">
+          {adv.good.length > 0 && <span class="text-good">有利: {adv.good.map((d) => DTYPE_NAME[d]).join("・")}</span>}
+          {adv.bad.length > 0 && <span class="text-bad">不利: {adv.bad.map((d) => DTYPE_NAME[d]).join("・")}</span>}
         </div>
-        <div class="si-boss">
-          ボス: {stage.boss.name}（{fmtMinSec(stage.bossAt * 1000)} に出現）　{st.best[stage.id] ? `最高 ${fmtMinSec(st.best[stage.id] * 1000)}` : ""}
+        <div class="mt-1 text-xs text-muted">
+          ボス: {stage.boss.name}（{fmtMinSec(stage.bossAt * 1000)} に出現）
         </div>
         {st.cleared[stage.id] ? (
-          <label class="si-hard">
-            <input type="checkbox" checked={hard} onChange={(e) => setHard((e.target as HTMLInputElement).checked)} /> ハードモード（敵が強い・報酬3倍）
+          <label class="mt-2 flex cursor-pointer items-center justify-between text-sm">
+            ハードモード（敵が強い・報酬3倍）
+            <input type="checkbox" class="toggle toggle-sm" checked={hard} onChange={(e) => setHard((e.target as HTMLInputElement).checked)} />
           </label>
         ) : null}
-      </div>
+      </Section>
 
-      <h3 class="sv-h">キャラ</h3>
-      <div class="sv-chars">
-        {CHARS.map((c) => {
-          const own = st.chars.includes(c.id);
-          const w = WEAPONS.find((x) => x.id === c.weapon)!;
-          return (
-            <button class={`sv-char ${st.char === c.id ? "on" : ""} ${own ? "" : "locked"}`} onClick={() => (own ? ((st.char = c.id), commit()) : unlockChar(c))}>
-              <ShapeIcon shape={c.shape} hue={c.hue} size={44} />
-              <b>{c.name}</b>
-              <small>{w.name}</small>
-              <small class="muted">{c.bonusText}</small>
-              {!own && <span class="sv-cost">🪙{c.cost.toLocaleString("ja-JP")}</span>}
-            </button>
-          );
-        })}
-      </div>
+      <Section title="キャラ">
+        <div class="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3">
+          {CHARS.map((c) => {
+            const own = st.chars.includes(c.id);
+            const w = WEAPONS.find((x) => x.id === c.weapon)!;
+            return (
+              <button
+                class={`flex w-26 flex-none flex-col items-center gap-0.5 rounded-box bg-surface px-1 py-2 text-[11px] ${st.char === c.id ? "inset-ring-2 inset-ring-selected" : ""} ${own ? "" : "opacity-60"}`}
+                onClick={() => (own ? ((st.char = c.id), commit()) : unlockChar(c))}
+              >
+                <ShapeIcon shape={c.shape} hue={c.hue} size={44} />
+                <b class="text-sm">{c.name}</b>
+                <span>{w.name}</span>
+                <span class="text-muted">{c.bonusText}</span>
+                {!own && <span class="font-black">🪙{c.cost.toLocaleString("ja-JP")}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </Section>
 
-      <h3 class="sv-h">
-        パワーアップ <span class="muted small">合計Lv{metaTotal}</span>
-      </h3>
-      <div class="sv-meta">
-        {META.map((m) => {
-          const lv = st.meta[m.id] ?? 0;
-          const max = lv >= m.max;
-          const cost = metaCost(m, lv);
-          return (
-            <button class={`sv-m ${max ? "max" : ""} ${!max && coins >= cost ? "can" : ""}`} onClick={() => buyMeta(m.id)}>
-              <span class="m-ic">{m.icon}</span>
-              <b>{m.name}</b>
-              <small>{m.text(lv)}</small>
-              <div class="m-pips">
-                {Array.from({ length: m.max }, (_, i) => (
-                  <i class={i < lv ? "on" : ""} />
-                ))}
-              </div>
-              <span class="m-cost">{max ? "MAX" : `🪙${cost.toLocaleString("ja-JP")}`}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div class="sv-items">
+      <Section title="パワーアップ" aside={`合計Lv${metaTotal}`}>
+        <div class="grid grid-cols-3 gap-x-2 gap-y-3">
+          {META.map((m) => {
+            const lv = st.meta[m.id] ?? 0;
+            const max = lv >= m.max;
+            const cost = metaCost(m, lv);
+            return (
+              <button class={`flex flex-col items-center text-xs ${max ? "opacity-50" : ""}`} onClick={() => openModal(() => <MetaSheet id={m.id} />)}>
+                <span class="text-2xl leading-tight">{m.icon}</span>
+                <b class="text-sm">{m.name}</b>
+                <span class="text-muted tabular-nums">
+                  Lv{lv}/{m.max}
+                </span>
+                <span class={`font-bold tabular-nums ${!max && coins >= cost ? "text-good" : "text-muted"}`}>{max ? "MAX" : `🪙${cost.toLocaleString("ja-JP")}`}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Section>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <span>
           <Icon icon="geo:core:170" size={20} /> 復活コア ×{count(SV.revive)}
         </span>
         <span>🎲 リロール ×{count(SV.reroll)}</span>
-        <label>
-          <input type="checkbox" checked={dash} disabled={count(SV.dash) === 0} onChange={(e) => setDash((e.target as HTMLInputElement).checked)} /> ⚡スタートダッシュ（×{count(SV.dash)}）
+        <label class="flex cursor-pointer items-center gap-2">
+          <input type="checkbox" class="toggle toggle-sm" checked={dash} disabled={count(SV.dash) === 0} onChange={(e) => setDash((e.target as HTMLInputElement).checked)} />
+          ⚡スタートダッシュ（×{count(SV.dash)}）
         </label>
       </div>
       <div class="pz-cta">
-        <Btn kind="green" onClick={() => onStart(stage, hard, dash && pay([{ item: SV.dash, n: 1 }]))}>
+        <Btn tone="main" onClick={() => onStart(stage, hard, dash && pay([{ item: SV.dash, n: 1 }]))}>
           出撃！
         </Btn>
       </div>
@@ -441,10 +468,10 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
       {paused && !choices && (
         <div class="sv-levelup">
           <div class="lu-title">一時停止</div>
-          <Btn kind="green" onClick={() => ((pausedRef.current = false), setPaused(false))}>
+          <Btn tone="main" onClick={() => ((pausedRef.current = false), setPaused(false))}>
             再開
           </Btn>
-          <Btn kind="danger" onClick={() => ((ended.current = true), finish(false))}>
+          <Btn act="cancel" tone="ghost" onClick={() => ((ended.current = true), finish(false))}>
             あきらめる
           </Btn>
         </div>
@@ -453,18 +480,18 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
         <div class="sv-levelup dead">
           <div class="lu-title">💥 やられた！</div>
           {w?.boss && !w.boss.dead && <div class="cont-hype">ボスのHPはあと {Math.round((w.boss.hp / w.boss.maxHp) * 100)}%！</div>}
-          <div class="col gap">
+          <div class="flex flex-col gap-2">
             {count(SV.revive) > 0 && (
-              <Btn kind="green" onClick={() => revive(true)}>
+              <Btn tone="main" onClick={() => revive(true)}>
                 💠 復活コアで復活（{count(SV.revive)}）
               </Btn>
             )}
-            <Btn kind="gold" onClick={() => revive(false)}>
+            <Btn act="buyGem" tone={count(SV.revive) > 0 ? "soft" : "main"} onClick={() => revive(false)}>
               💎{REVIVE_GEMS * (revives.current + 1)} で復活
             </Btn>
-            <button class="link" onClick={() => ((ended.current = true), finish(false))}>
+            <Btn act="cancel" tone="ghost" onClick={() => ((ended.current = true), finish(false))}>
               結果を見る
-            </button>
+            </Btn>
           </div>
         </div>
       )}
@@ -533,13 +560,13 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
         </div>
         <RewardRow rewards={rewards} size={30} />
         {!doubled ? (
-          <Btn kind="gold" onClick={double}>
+          <Btn act="buyGem" tone="main" onClick={double}>
             💎30 でコインを2倍にする
           </Btn>
         ) : (
-          <div class="muted">2倍で受け取りました</div>
+          <div class="text-muted">2倍で受け取りました</div>
         )}
-        <Btn kind="ghost" onClick={onBack}>
+        <Btn act="cancel" onClick={onBack}>
           ロビーへ
         </Btn>
       </div>

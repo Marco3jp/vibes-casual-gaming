@@ -3,12 +3,12 @@ import { Emblem } from "../../art/Art";
 import { RARITY_COLORS } from "../../art/emblem";
 import { play, vibrate } from "../../core/audio";
 import { count } from "../../core/economy";
-import { GEM } from "../../core/items";
 import { startOffer, track } from "../../core/progress";
 import { useSave } from "../../core/store";
 import { msToNextWeek } from "../../core/time";
 import { confetti } from "../../ui/fx";
-import { Countdown, Btn } from "../../ui/widgets";
+import { Btn, Tabs } from "../../ui/kit";
+import { Countdown } from "../../ui/widgets";
 import { ROLE_INFO } from "./data";
 import { ElemBadge, HeroCard, Stars, heroSpec } from "./HeroCard";
 import { HARD_PITY, PULL_GEMS, SOFT_PITY, pickupFours, pickupHero, pull, rpg, type PullResult } from "./logic";
@@ -94,10 +94,10 @@ function Reveal({ results, onDone, again }: { results: PullResult[]; onDone: () 
       )}
       {phase === "cards" && shown >= results.length && (
         <div class="reveal-actions" onClick={(e) => e.stopPropagation()}>
-          <Btn kind="gold" onClick={again}>
+          <Btn act="buyGem" tone="main" onClick={again}>
             もう一度{results.length === 10 ? "10連" : "1回"}
           </Btn>
-          <Btn kind="ghost" onClick={onDone}>
+          <Btn act="cancel" tone="ghost" onClick={onDone}>
             閉じる
           </Btn>
         </div>
@@ -107,7 +107,7 @@ function Reveal({ results, onDone, again }: { results: PullResult[]; onDone: () 
 }
 
 export function Summon() {
-  const s = useSave();
+  useSave();
   const st = rpg();
   const [banner, setBanner] = useState<"pickup" | "standard">("pickup");
   const [reveal, setReveal] = useState<PullResult[] | null>(null);
@@ -130,14 +130,15 @@ export function Summon() {
   const costLabel = (n: number) => (tickets >= n ? `${banner === "pickup" ? "🎟️" : "🎫"}×${n}` : `💎${(PULL_GEMS * n).toLocaleString("ja-JP")}`);
   return (
     <div class="summon">
-      <div class="seg">
-        <button class={banner === "pickup" ? "on" : ""} onClick={() => setBanner("pickup")}>
-          ピックアップ
-        </button>
-        <button class={banner === "standard" ? "on" : ""} onClick={() => setBanner("standard")}>
-          常設
-        </button>
-      </div>
+      <Tabs
+        class="mb-3"
+        value={banner}
+        onChange={setBanner}
+        items={[
+          { id: "pickup", label: "ピックアップ" },
+          { id: "standard", label: "常設" },
+        ]}
+      />
       {banner === "pickup" ? (
         <div class="banner-card" style={{ "--hue": ELEMENT_INFO[feat.element].hue }}>
           <div class="bc-tag">★5 確率UP！</div>
@@ -158,7 +159,7 @@ export function Summon() {
         <div class="banner-card std">
           <div class="bc-tag">常設召喚</div>
           <div class="bc-name">すべてのアルカナが登場</div>
-          <div class="muted small">★5 {Math.round(0.03 * 100)}%・★4 15%・★3 82%</div>
+          <div class="text-muted text-xs">★5 {Math.round(0.03 * 100)}%・★4 15%・★3 82%</div>
         </div>
       )}
       <div class="pity">
@@ -173,15 +174,12 @@ export function Summon() {
         {st.pulls === 0 && <div class="pity-g">初めての10連は★5が1人確定！</div>}
       </div>
       <div class="summon-btns">
-        <Btn kind="primary" onClick={() => doPull(1)}>
+        <Btn act="buyGem" onClick={() => doPull(1)}>
           1回 {costLabel(1)}
         </Btn>
-        <Btn kind="gold" onClick={() => doPull(10)}>
+        <Btn act="buyGem" tone="main" onClick={() => doPull(10)}>
           10連 {costLabel(10)}
         </Btn>
-      </div>
-      <div class="muted small center">
-        💎{(s.inv[GEM] ?? 0).toLocaleString("ja-JP")}　🎟️{count(RP.pticket)}　🎫{count(RP.ticket)}
       </div>
       <details class="rates">
         <summary>提供割合</summary>

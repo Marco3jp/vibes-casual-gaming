@@ -1,16 +1,18 @@
+import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { Icon } from "../art/Art";
 import { play } from "../core/audio";
 import { fmtYen } from "../core/items";
-import { DAILY_ALL_BONUS } from "../content/common";
-import { PASS, freeSpinsLeft, missionDef, missionProgress, passLevel, vip } from "../core/progress";
+import { freeSpinsLeft } from "../core/progress";
 import { allGames, type HomeBanner } from "../core/registry";
 import { PRODUCTS, isVisible, monthlyDaysLeft, offerActive, product, remaining } from "../core/shop";
 import { S, useSave, useTick } from "../core/store";
-import { dayKey, seasonEnd } from "../core/time";
-import { confirmBuy, openLogin, openRoulette, openVip } from "./popups";
+import { seasonEnd } from "../core/time";
+import { Badge, Dot } from "./kit";
+import { passYenBack } from "./Pass";
+import { confirmBuy, openLogin, openRoulette } from "./popups";
 import { go } from "./router";
-import { Badge, Bar, Countdown, Dot } from "./widgets";
+import { Countdown } from "./widgets";
 
 function banners(): HomeBanner[] {
   const out: HomeBanner[] = [];
@@ -26,7 +28,7 @@ function banners(): HomeBanner[] {
     if (b) out.push(b);
   }
   if (!S().pass.premium) {
-    out.push({ title: "プレミアムパス", sub: "¥1,000 が戻ってくる！実質無料", icon: "🎫", hue: 45, until: seasonEnd(), onClick: () => go({ name: "pass" }) });
+    out.push({ title: "プレミアムパス", sub: `${fmtYen(passYenBack())} が戻ってくる！実質無料`, icon: "🎫", hue: 45, until: seasonEnd(), onClick: () => go({ name: "pass" }) });
   }
   return out;
 }
@@ -42,78 +44,61 @@ function Carousel() {
   if (list.length === 0) return null;
   const b = list[i % list.length];
   return (
-    <div class="carousel" style={{ "--hue": b.hue }} onClick={b.onClick}>
-      <div class="car-shine" />
-      <Icon icon={b.icon} size={64} />
-      <div class="car-text">
-        <div class="car-title">{b.title}</div>
-        <div class="car-sub">{b.sub}</div>
+    <button class="relative flex w-full items-center gap-4 rounded-box bg-surface p-4 text-left" onClick={b.onClick}>
+      <Icon icon={b.icon} size={56} />
+      <div class="min-w-0 flex-1">
+        <div class="text-lg leading-tight font-black">{b.title}</div>
+        <div class="mt-0.5 text-sm text-muted">{b.sub}</div>
         {b.until && <Countdown until={b.until} />}
       </div>
-      <div class="car-dots">
-        {list.map((_, j) => (
-          <span class={j === i % list.length ? "on" : ""} />
-        ))}
-      </div>
-    </div>
+      {list.length > 1 && (
+        <div class="absolute right-3 bottom-2 flex gap-1">
+          {list.map((_, j) => (
+            <span class={`size-1.5 rounded-full ${j === i % list.length ? "bg-base-content" : "bg-base-content/25"}`} />
+          ))}
+        </div>
+      )}
+    </button>
+  );
+}
+
+function Quick({ icon, label, onClick, children }: { icon: string; label: string; onClick: () => void; children?: ComponentChildren }) {
+  return (
+    <button class="relative flex flex-1 flex-col items-center gap-1 py-2 text-xs font-bold" onClick={onClick}>
+      <span class="text-2xl leading-none">{icon}</span>
+      {label}
+      {children}
+    </button>
   );
 }
 
 export function Home() {
   const s = useSave();
-  const daily = s.daily.missionIds.map(missionDef).filter((m) => !!m);
-  const dailyDone = daily.filter((m) => missionProgress(m!) >= m!.target).length;
   return (
-    <div class="home">
+    <div class="flex flex-col gap-4">
       <Carousel />
-      <div class="quick">
-        <button class="q" onClick={openLogin}>
-          <span>📅</span>ログボ
-          <Dot on={!!s.login.pendingDay} />
-        </button>
-        <button class="q" onClick={openRoulette}>
-          <span>🎰</span>ルーレット
-          <Badge n={freeSpinsLeft()} />
-        </button>
-        <button class="q" onClick={openVip}>
-          <span>👑</span>VIP{vip()}
-          <Dot on={vip() > 0 && s.vipGiftDay !== dayKey()} />
-        </button>
-        <button class="q" onClick={() => go({ name: "shop", section: "パス・カード" })}>
-          <span>📆</span>
-          {monthlyDaysLeft() > 0 ? `残${monthlyDaysLeft()}日` : "月パス"}
-        </button>
+      <div class="flex">
+        <Quick icon="📅" label="ログボ" onClick={openLogin}>
+          <Dot on={!!s.login.pendingDay} class="right-1/4" />
+        </Quick>
+        <Quick icon="🎰" label="ルーレット" onClick={openRoulette}>
+          <Badge n={freeSpinsLeft()} class="right-1/4" />
+        </Quick>
+        <Quick icon="📆" label={monthlyDaysLeft() > 0 ? `月パス 残${monthlyDaysLeft()}日` : "月パス"} onClick={() => go({ name: "shop", section: "パス・カード" })} />
       </div>
 
-      <div class="games">
+      <div class="flex flex-col gap-2">
         {allGames().map((g) => (
-          <button class="game-card" style={{ "--hue": g.hue }} onClick={() => (play("tap"), go({ name: "game", id: g.id }))}>
-            <div class="gc-icon">{g.icon}</div>
-            <div class="gc-body">
-              <div class="gc-top">
-                <span class={`genre genre-${g.genre}`}>{g.genre}</span>
-                <span class="gc-name">{g.name}</span>
-              </div>
-              <div class="gc-tag">{g.tagline}</div>
-              {g.status && <div class="gc-status">{g.status()}</div>}
-            </div>
-            <div class="gc-play">PLAY</div>
+          <button data-game={g.id} class="relative flex items-center gap-4 rounded-box bg-surface p-3 pr-4 text-left active:brightness-110" onClick={() => (play("tap"), go({ name: "game", id: g.id }))}>
+            <span class="grid size-14 flex-none place-items-center rounded-field bg-base-100 text-4xl">{g.icon}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-lg font-black">{g.name}</span>
+              {g.status && <span class="block text-sm text-muted">{g.status()}</span>}
+            </span>
+            <span class="btn btn-confirm btn-soft btn-sm pointer-events-none">PLAY</span>
             <Badge n={g.badge?.() ?? 0} />
           </button>
         ))}
-      </div>
-
-      <div class="home-panels">
-        <button class="panel" onClick={() => go({ name: "missions" })}>
-          <div class="panel-title">📋 デイリー {dailyDone}/{daily.length}</div>
-          <Bar value={dailyDone} max={daily.length} color="linear-gradient(90deg,#4cd3ff,#7c5cff)" />
-          <div class="panel-sub">全達成で {DAILY_ALL_BONUS.map((r) => (r.item === "acct:yen" ? fmtYen(r.n) : `💎${r.n}`)).join(" ＋")}</div>
-        </button>
-        <button class="panel" onClick={() => go({ name: "pass" })}>
-          <div class="panel-title">🎫 パス Lv{passLevel()}/{PASS.levels}</div>
-          <Bar value={s.pass.xp % PASS.xpPerLevel} max={PASS.xpPerLevel} color="linear-gradient(90deg,#ffd75e,#ff8a3d)" />
-          <div class="panel-sub">{s.pass.premium ? "プレミアム有効" : "プレミアムで ¥1,000 戻ってくる"}</div>
-        </button>
       </div>
     </div>
   );

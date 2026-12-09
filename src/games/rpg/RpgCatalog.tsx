@@ -21,7 +21,7 @@ export function RpgCatalog() {
           </div>
         </>
       ))}
-      <p class="muted small">ステージごとの勝率（生成時に想定の育成段階のチームで測った値）。有利／普通／不利の属性、不利でレベル+8</p>
+      <p class="text-muted text-xs">ステージごとの勝率（生成時に想定の育成段階のチームで測った値）。有利／普通／不利の属性、不利でレベル+8</p>
       <table class="cat-table">
         <thead>
           <tr>

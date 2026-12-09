@@ -6,7 +6,7 @@ import { item } from "../../core/items";
 import { track } from "../../core/progress";
 import { commit, useSave } from "../../core/store";
 import { confetti } from "../../ui/fx";
-import { Btn } from "../../ui/widgets";
+import { Btn, Join, Stats, Tabs } from "../../ui/kit";
 import { MAX_RANK, PASSIVE_INFO, ROLE_INFO, levelCap, rankCost } from "./data";
 import { ElemBadge, HeroCard, Stars, heroSpec } from "./HeroCard";
 import { applyLevel, canRankUp, hero, planLevel, powerOfOwned, rankUp, rpg, statsOf, type OwnedHero } from "./logic";
@@ -46,7 +46,7 @@ export function HeroPage({ id, ids, onMove, onBack }: { id: string; ids: string[
           ←
         </button>
         <span class="gs-title">キャラ</span>
-        {ids.length > 1 && <span class="muted small">{at + 1}/{ids.length}</span>}
+        {ids.length > 1 && <span class="text-muted text-xs">{at + 1}/{ids.length}</span>}
       </div>
       <div class={`hd-top r${h.rarity}`}>
         <div class="hd-halo" />
@@ -70,36 +70,17 @@ export function HeroPage({ id, ids, onMove, onBack }: { id: string; ids: string[
           {"◇".repeat(5 - o.dupes)}
         </div>
       </div>
-      <div class="hd-stats">
-        <div>
-          <small>Lv</small>
-          <b>
-            {o.lv}/{cap}
-          </b>
-        </div>
-        <div>
-          <small>HP</small>
-          <b>{st.hp.toLocaleString("ja-JP")}</b>
-        </div>
-        <div>
-          <small>攻撃</small>
-          <b>{st.atk}</b>
-        </div>
-        <div>
-          <small>防御</small>
-          <b>{st.def}</b>
-        </div>
-        <div>
-          <small>素早さ</small>
-          <b>{st.spd}</b>
-        </div>
-        <div>
-          <small>ランク</small>
-          <b>
-            {o.rank}/{MAX_RANK}
-          </b>
-        </div>
-      </div>
+      <Stats
+        class="my-4"
+        items={[
+          { label: "Lv", value: `${o.lv}/${cap}` },
+          { label: "HP", value: st.hp.toLocaleString("ja-JP") },
+          { label: "攻撃", value: st.atk },
+          { label: "防御", value: st.def },
+          { label: "素早さ", value: st.spd },
+          { label: "ランク", value: `${o.rank}/${MAX_RANK}` },
+        ]}
+      />
       <div class="hd-skill">
         <b>必殺：{h.skill.name}</b>
         <p>{h.skill.desc}</p>
@@ -111,40 +92,41 @@ export function HeroPage({ id, ids, onMove, onBack }: { id: string; ids: string[
       </div>
       {o.lv < cap ? (
         <div class="hd-lvup">
-          <div class="muted small">
+          <div class="text-xs text-muted">
             経験値アイテム：{[RP.exp1, RP.exp2, RP.exp3].map((x) => `${item(x).name}×${count(x)}`).join("　")}
           </div>
-          <div class="row gap">
-            <Btn kind="primary" disabled={plan1.lv === o.lv} onClick={() => lvUp(o.lv + 1)}>
+          <Join>
+            <Btn class="join-item" disabled={plan1.lv === o.lv} onClick={() => lvUp(o.lv + 1)}>
               Lv+1
             </Btn>
-            <Btn kind="primary" disabled={planLevel(o, o.lv + 5).lv === o.lv} onClick={() => lvUp(o.lv + 5)}>
+            <Btn class="join-item" disabled={planLevel(o, o.lv + 5).lv === o.lv} onClick={() => lvUp(o.lv + 5)}>
               Lv+5
             </Btn>
-            <Btn kind="gold" disabled={planMax.lv === o.lv} onClick={() => lvUp(cap)}>
+            <Btn class="join-item" disabled={planMax.lv === o.lv} onClick={() => lvUp(cap)}>
               Lv{planMax.lv}まで
             </Btn>
-          </div>
-          {plan1.lv === o.lv && <div class="neg small center">経験値アイテムかゴールドが足りない。ステージの周回・放置報酬・ダンジョンで集めよう</div>}
+          </Join>
+          {plan1.lv === o.lv && <div class="text-center text-xs text-bad">経験値アイテムかゴールドが足りない。ステージの周回・放置報酬・ダンジョンで集めよう</div>}
         </div>
       ) : canRankUp(o) ? (
         <div class="hd-lvup">
-          <div class="row gap center">
+          <div class="flex justify-center gap-4 text-sm tabular-nums">
             {rankCost(o.rank, h.element).map((c) => (
-              <span class={count(c.item) < c.n ? "neg" : ""}>
+              <span class={count(c.item) < c.n ? "text-bad" : ""}>
                 <Icon icon={item(c.item).icon} size={20} /> {count(c.item).toLocaleString("ja-JP")}/{c.n.toLocaleString("ja-JP")}
               </span>
             ))}
           </div>
-          <Btn kind="gold" onClick={rank}>
+          <Btn onClick={rank}>
             限界突破（上限 Lv{levelCap(o.rank + 1)}）
           </Btn>
         </div>
       ) : (
-        <div class="muted center">最大まで育っている</div>
+        <div class="text-center text-muted">最大まで育っている</div>
       )}
       <Btn
-        kind={inTeam ? "ghost" : "green"}
+        act={inTeam ? "cancel" : "confirm"}
+        tone={inTeam ? "soft" : "main"}
         onClick={() => {
           const team = rpg().team;
           if (inTeam) rpg().team = team.filter((x) => x !== id);
@@ -177,16 +159,13 @@ export function Heroes({ onOpen }: { onOpen: (id: string, ids: string[]) => void
     .sort((a, b) => hero(b.id).rarity - hero(a.id).rarity || powerOfOwned(b) - powerOfOwned(a));
   return (
     <div class="heroes">
-      <div class="chips-scroll">
-        <button class={`chip-tab ${el === "all" ? "on" : ""}`} onClick={() => setEl("all")}>
-          すべて（{Object.keys(st.heroes).length}）
-        </button>
-        {ELEMENTS.map((e) => (
-          <button class={`chip-tab ${el === e ? "on" : ""}`} onClick={() => setEl(e)}>
-            {ELEMENT_INFO[e].icon}
-          </button>
-        ))}
-      </div>
+      <Tabs<Element | "all">
+        kind="line"
+        class="mb-3"
+        value={el}
+        onChange={setEl}
+        items={[{ id: "all", label: `すべて（${Object.keys(st.heroes).length}）` }, ...ELEMENTS.map((e) => ({ id: e, label: ELEMENT_INFO[e].icon }))]}
+      />
       <div class="hero-grid">
         {list.map((o: OwnedHero) => (
           <HeroCard h={hero(o.id)} lv={o.lv} dupes={o.dupes} size={62} onClick={() => onOpen(o.id, list.map((x) => x.id))} sel={st.team.includes(o.id)} fresh={st.fresh.includes(o.id)} animate={false} />

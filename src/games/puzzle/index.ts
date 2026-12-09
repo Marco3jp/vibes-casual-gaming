@@ -14,6 +14,7 @@ registerGame({
   genre: "ライト",
   icon: "💠",
   hue: 320,
+  theme: "prism",
   items: PUZZLE_ITEMS,
   missions,
   achievements,

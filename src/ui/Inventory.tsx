@@ -6,7 +6,7 @@ import { allGames, usesOf } from "../core/registry";
 import { S, commit, useSave } from "../core/store";
 import { closeModal, openModal, Sheet } from "./modal";
 import { openRoulette } from "./popups";
-import { Btn } from "./widgets";
+import { Btn, Tabs } from "./kit";
 
 function builtinUses(d: ItemDef): { label: string; run: () => void }[] {
   if (d.id === "acct:lucky") return [{ label: "ルーレットをまわす", run: openRoulette }];
@@ -36,17 +36,20 @@ function ItemSheet({ d }: { d: ItemDef }) {
   const uses = [...builtinUses(d), ...usesOf(d.id)];
   return (
     <Sheet title={d.name}>
-      <div class="item-detail">
+      <div class="flex flex-col items-center gap-2 pb-2 text-center">
         <Icon icon={d.icon} size={72} />
-        <div class="id-count">{d.id === YEN ? fmtYen(n) : `所持 ${fmtNum(n)}`}</div>
-        <p>{d.desc}</p>
+        <div class={`text-lg font-black tabular-nums ${d.id === YEN ? "text-yen" : ""}`}>{d.id === YEN ? fmtYen(n) : `所持 ${fmtNum(n)}`}</div>
+        <p class="m-0 text-sm text-muted">{d.desc}</p>
       </div>
-      {n > 0 &&
-        uses.map((u) => (
-          <Btn kind="primary" onClick={() => (closeModal(), u.run())}>
-            {u.label}
-          </Btn>
-        ))}
+      {n > 0 && (
+        <div class="flex flex-col gap-2">
+          {uses.map((u, i) => (
+            <Btn tone={i === 0 ? "main" : "soft"} onClick={() => (closeModal(), u.run())}>
+              {u.label}
+            </Btn>
+          ))}
+        </div>
+      )}
     </Sheet>
   );
 }
@@ -57,23 +60,16 @@ export function Inventory() {
   const tabs: { id: Owner; label: string }[] = [{ id: "acct", label: "共通" }, ...allGames().map((g) => ({ id: g.id as Owner, label: `${g.icon} ${g.name}` }))];
   const items = allItems().filter((d) => d.owner === tab && !d.hidden);
   return (
-    <div class="inventory">
-      <div class="chips-scroll">
-        {tabs.map((t) => (
-          <button class={`chip-tab ${t.id === tab ? "on" : ""}`} onClick={() => setTab(t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-      {tab === "acct" && <p class="muted small">ウォレット残高とジェムはすべてのゲームで共通。ゲームごとのアイテムは上のタブから</p>}
-      <div class="inv-grid">
+    <div>
+      <Tabs kind="line" class="mb-4" value={tab} onChange={setTab} items={tabs.map((t) => ({ id: t.id, label: t.label }))} />
+      <div class="grid grid-cols-4 gap-2">
         {items.map((d) => {
           const n = s.inv[d.id] ?? 0;
           return (
-            <button class={`inv-cell ${n === 0 ? "zero" : ""} ${d.id === YEN ? "yen" : ""}`} onClick={() => openItem(d)}>
+            <button class={`flex flex-col items-center gap-1 rounded-box bg-surface px-1 py-2.5 ${n === 0 ? "opacity-40" : ""}`} onClick={() => openItem(d)}>
               <Icon icon={d.icon} size={40} />
-              <div class="inv-n">{d.id === YEN ? fmtYen(n) : fmtNum(n)}</div>
-              <div class="inv-name">{d.name}</div>
+              <div class={`text-sm font-black tabular-nums ${d.id === YEN ? "text-yen" : ""}`}>{d.id === YEN ? fmtYen(n) : fmtNum(n)}</div>
+              <div class="line-clamp-2 text-[11px] leading-tight text-muted">{d.name}</div>
             </button>
           );
         })}

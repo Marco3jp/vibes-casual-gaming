@@ -279,15 +279,17 @@ export function startOffer(id: string, ms: number) {
 
 export function badgeCounts() {
   const s = S();
-  const missions = [s.daily, s.weekly].reduce((sum, p) => {
-    const period: Period = p === s.daily ? "daily" : "weekly";
+  const ready = (period: Period) => {
+    const p = period === "daily" ? s.daily : s.weekly;
     let c = p.missionIds.filter((id) => {
       const m = missionDef(id);
       return m && !p.claimed.includes(id) && missionProgress(m) >= m.target;
     }).length;
     if (!p.bonusClaimed && periodAllDone(period)) c += 1;
-    return sum + c;
-  }, 0);
+    return c;
+  };
+  const daily = ready("daily");
+  const weekly = ready("weekly");
   const ach = allAchievements().filter((a) => {
     const t = a.tiers[s.achievements[a.id] ?? 0];
     return t && achievementValue(a.key) >= t.target;
@@ -297,5 +299,5 @@ export function badgeCounts() {
     if (!s.pass.free.includes(lv)) pass++;
     if (s.pass.premium && !s.pass.prem.includes(lv)) pass++;
   }
-  return { missions: missions + ach, pass, home: (s.login.pendingDay ? 1 : 0) + (freeSpinsLeft() > 0 ? 1 : 0) };
+  return { missions: daily + weekly + ach, daily, weekly, ach, pass, home: (s.login.pendingDay ? 1 : 0) + (freeSpinsLeft() > 0 ? 1 : 0) };
 }
