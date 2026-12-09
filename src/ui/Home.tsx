@@ -9,7 +9,7 @@ import { allGames, type HomeBanner } from "../core/registry";
 import { PRODUCTS, isVisible, monthlyDaysLeft, offerActive, product, remaining } from "../core/shop";
 import { S, useSave, useTick } from "../core/store";
 import { dayKey, seasonEnd } from "../core/time";
-import { confirmBuy, openCapsule, openLogin, openRoulette, openVip } from "./popups";
+import { confirmBuy, openEmblemInfo, openLogin, openRoulette, openVip } from "./popups";
 import { go } from "./router";
 import { Badge, Bar, Countdown, Dot } from "./widgets";
 
@@ -80,8 +80,8 @@ export function Home() {
           <span>👑</span>VIP{vip()}
           <Dot on={vip() > 0 && s.vipGiftDay !== dayKey()} />
         </button>
-        <button class="q" onClick={() => (count("acct:emblem_box") > 0 ? openCapsule() : go({ name: "profile" }))}>
-          <span>🔮</span>カプセル
+        <button class="q" onClick={openEmblemInfo}>
+          <span>🔮</span>紋章
           <Badge n={count("acct:emblem_box")} />
         </button>
         <button class="q" onClick={() => go({ name: "shop", section: "パス・カード" })}>

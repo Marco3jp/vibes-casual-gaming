@@ -400,6 +400,30 @@ export function openVip() {
   openModal(() => <VipSheet />);
 }
 
+function EmblemInfo({ close }: { close: () => void }) {
+  const s = useSave();
+  const boxes = s.inv["acct:emblem_box"] ?? 0;
+  return (
+    <Sheet title="紋章" onClose={close}>
+      <div class="emblem-info">
+        <Emblem spec={profileEmblem(s.acct.emblem)} size={120} />
+        <p>紋章はあなたのアイコンです。画面の左上と、プロフィールに出ます。</p>
+        <p class="muted small">紋章カプセルを開けると、紋章がランダムで1つ手に入ります。レアな紋章ほど形が複雑になり、★4からは光り、★5は動きます。カプセルはアカウントのレベルアップ・ログインボーナス・パスの報酬で手に入ります。</p>
+      </div>
+      <Btn kind="gold" disabled={boxes === 0} onClick={() => (close(), openCapsule())}>
+        🔮 カプセルを開ける（{boxes}）
+      </Btn>
+      <Btn kind="ghost" onClick={() => (close(), go({ name: "profile" }))}>
+        紋章を付け替える（{s.acct.emblems.length}個）
+      </Btn>
+    </Sheet>
+  );
+}
+
+export function openEmblemInfo() {
+  const id = openModal(() => <EmblemInfo close={() => closeModal(id)} />);
+}
+
 const CAPSULE_WEIGHTS = [0, 48, 30, 15, 5.5, 1.5];
 
 export function openCapsule() {

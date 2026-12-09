@@ -1120,6 +1120,18 @@ h3 {
   color: var(--gold);
 }
 
+.emblem-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.emblem-info p {
+  margin: 4px 0;
+}
+
 .capsule {
   text-align: center;
 }
