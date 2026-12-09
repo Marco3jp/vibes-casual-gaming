@@ -170,7 +170,11 @@ export const META: MetaDef[] = [
   { id: "growth", name: "成長", icon: "📈", max: 5, base: 250, growth: 1.7, text: (l) => `経験値+${l * 8}%` },
   { id: "greed", name: "強欲", icon: "🪙", max: 5, base: 250, growth: 1.7, text: (l) => `コイン+${l * 12}%` },
   { id: "revival", name: "復活", icon: "💠", max: 1, base: 6000, growth: 1, text: (l) => (l ? "1回だけ自動で復活" : "自動で1回復活") },
+  { id: "reroll", name: "引き直し", icon: "🎲", max: 4, base: 400, growth: 1.9, text: (l) => `無料の引き直し ${FREE_REROLLS + l}回／1プレイ` },
 ];
+
+/** 永続強化なしで、1回のプレイで無料で引き直せる回数 */
+export const FREE_REROLLS = 1;
 
 export function metaCost(m: MetaDef, lv: number): number {
   return Math.round((m.base * Math.pow(m.growth, lv)) / 10) * 10;

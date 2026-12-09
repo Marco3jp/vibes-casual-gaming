@@ -10,7 +10,8 @@ import { confetti } from "../../ui/fx";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
 import { Btn, RewardRow } from "../../ui/widgets";
 import { vipLevel, vipPerks } from "../../content/common";
-import { CHARS, DTYPE_NAME, ENEMIES, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
+import { CHARS, DTYPE_NAME, ENEMIES, FREE_REROLLS, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
+import { describeChoice } from "./describe";
 import { advantage } from "./gen";
 import { SV } from "./items";
 import { glowSprite, render } from "./render";
@@ -204,6 +205,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
   const worldRef = useRef<World | null>(null);
   const [, setTick] = useState(0);
   const [choices, setChoices] = useState<Choice[] | null>(null);
+  const [freeRerolls, setFreeRerolls] = useState(() => FREE_REROLLS + (sv().meta.reroll ?? 0));
   const [dead, setDead] = useState(false);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -350,7 +352,10 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
 
   const reroll = () => {
     const w = worldRef.current!;
-    if (count(SV.reroll) > 0 ? pay([{ item: SV.reroll, n: 1 }]) : pay([{ item: GEM, n: 10 }])) setChoices(w.choices(3));
+    if (freeRerolls > 0) setFreeRerolls(freeRerolls - 1);
+    else if (!pay([{ item: SV.reroll, n: 1 }])) return;
+    play("swap");
+    setChoices(w.choices(3));
   };
 
   const revive = (useItem: boolean) => {
@@ -411,19 +416,25 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
       {choices && (
         <div class="sv-levelup">
           <div class="lu-title">{w && w.pendingChests > 0 ? "📦 宝箱！" : "LEVEL UP!"}</div>
-          {choices.map((c) => (
-            <button class={`lu-card ${c.kind}`} onClick={() => pickChoice(c)}>
-              <ChoiceIcon c={c} />
-              <div>
-                <b>
-                  {c.name} {c.kind === "evo" ? "" : c.lv > 1 ? `Lv${c.lv}` : c.kind === "heal" || c.kind === "coin" ? "" : "NEW"}
-                </b>
-                <small>{c.desc}</small>
-              </div>
-            </button>
-          ))}
-          <button class="lu-reroll" onClick={reroll}>
-            🎲 引き直す（{count(SV.reroll) > 0 ? `リロール×${count(SV.reroll)}` : "💎10"}）
+          {choices.map((c) => {
+            const d = describeChoice(w!, c);
+            return (
+              <button class={`lu-card ${c.kind}`} onClick={() => pickChoice(c)}>
+                <ChoiceIcon c={c} />
+                <div>
+                  <b>
+                    {c.name}
+                    {c.kind === "weapon" || c.kind === "passive" ? <span class="lu-lv">{c.lv > 1 ? `Lv${c.lv}` : "NEW"}</span> : null}
+                    {d.dtype && <span class="lu-dtype">{d.dtype}</span>}
+                  </b>
+                  <small>{d.main}</small>
+                  {d.change && <em class="lu-change">{d.change}</em>}
+                </div>
+              </button>
+            );
+          })}
+          <button class="lu-reroll" disabled={freeRerolls === 0 && count(SV.reroll) === 0} onClick={reroll}>
+            🎲 引き直す（{freeRerolls > 0 ? `無料 あと${freeRerolls}回` : `リロール ×${count(SV.reroll)}`}）
           </button>
         </div>
       )}

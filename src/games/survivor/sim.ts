@@ -723,7 +723,7 @@ export class World {
       if (w.lv < 7) pool.push({ kind: "weapon", id: w.id, name: def.name, icon: "w", hue: def.hue, lv: w.lv + 1, desc: def.desc });
     }
     if (this.weapons.length < 5) {
-      for (const def of WEAPONS) if (!this.weapons.some((w) => w.id === def.id)) pool.push({ kind: "weapon", id: def.id, name: def.name, icon: "w", hue: def.hue, lv: 1, desc: `新しい武器（${def.desc}）` });
+      for (const def of WEAPONS) if (!this.weapons.some((w) => w.id === def.id)) pool.push({ kind: "weapon", id: def.id, name: def.name, icon: "w", hue: def.hue, lv: 1, desc: def.desc });
     }
     const owned = Object.keys(this.passives);
     for (const p of PASSIVES) {
