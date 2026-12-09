@@ -274,7 +274,7 @@ export function openLogin() {
   const pending = !!s.login.pendingDay;
   openModal(
     () => (
-      <Sheet title="ログインボーナス">
+      <Sheet title="ログインボーナス" closable={!pending}>
         <div class="login-grid">
           {LOGIN_BONUS.map((rw, i) => {
             const d = i + 1;
@@ -402,7 +402,7 @@ export function openVip() {
 export function welcome() {
   openModal(
     () => (
-      <Sheet title="ようこそ！ポケットアーケードへ" class="welcome">
+      <Sheet title="ようこそ！ポケットアーケードへ" class="welcome" closable={false}>
         <p>3つのゲームを遊んでアカウントを育てよう。ミッション・ログインボーナス・ルーレットで、ショップで使える<b class="yen">ウォレット残高</b>が貯まります。</p>
         <p class="center big-yen">はじめましてギフト ¥1,000</p>
         <p class="center">＋ 💎1,600（アルカナの初回10連ぶん）</p>
