@@ -258,7 +258,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     };
     openModal(
       () => (
-        <Sheet title={close ? "😭 あと少し！" : "手数がなくなった"} class="continue-sheet">
+        <Sheet title={close ? "😭 あと少し！" : "手数がなくなった"} class="continue-sheet" closable={false}>
           <div class="cont-left">
             {left.map(({ g, rest }) => (
               <div class="ps-goal">
