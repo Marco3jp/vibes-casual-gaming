@@ -1,5 +1,5 @@
-/** 日付の切り替わりは朝4時。スマホゲームでよくある時刻に合わせる */
-export const RESET_HOUR = 4;
+/** 日付の切り替わりは朝5時 */
+export const RESET_HOUR = 5;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

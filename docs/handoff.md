@@ -22,7 +22,7 @@ Vite + TypeScript + Preact。状態はひとつのセーブデータ（`SaveData
 | `src/core/progress.ts` | 日付の切り替え、ミッション・実績・パス・ログボ・ルーレット・VIP・アカウント経験値・オファー、`reportPlay()` |
 | `src/core/shop.ts` | 商品の購入、回数制限、マンスリーカード、パスの解放 |
 | `src/core/registry.ts` | ゲームの登録（`registerGame`）、もちものの「使う」の登録（`registerUse`） |
-| `src/core/time.ts` | 日付の切り替えは朝4時、週は月曜始まり、シーズンは 2026-01-05 から28日ごと |
+| `src/core/time.ts` | 日付の切り替えは朝5時、週は月曜始まり、シーズンは 2026-01-05 から28日ごと |
 | `src/content/` | 手で書く仕様。共通ミッション・ログボ・ルーレット・VIP（`common.ts`）、商品とパスの仕様（`shop.ts`） |
 | `src/gen/economy.ts` | 商品の中身の自動詰めとパスの報酬を作る |
 | `src/art/` | 紋章の生成と描画、幾何アイコン、表示部品 |
