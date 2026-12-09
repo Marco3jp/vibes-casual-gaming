@@ -209,8 +209,8 @@ export function winRate(allies: CombatantInit[], stage: Pick<StageDef, "enemies"
   return w / runs;
 }
 
-function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element) {
-  // 想定レベルを1段上げるのに要る経験値とゴールドの4割を初回クリアで渡す。残りはファーム（放置）とダンジョンから
+/** 想定チーム5人を、ステージ i（0始まり）の想定レベルから次の想定レベルへ上げるのに要る経験値とゴールド */
+function levelStepNeed(i: number): { exp: number; gold: number } {
   const L0 = refLevel(i);
   const L1 = refLevel(i + 1);
   let exp = 0;
@@ -219,6 +219,22 @@ function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element
     exp += expNeed(l) * 5;
     gold += goldNeed(l) * 5;
   }
+  return { exp, gold };
+}
+
+/**
+ * ファームの1戦ぶんの経験値（経験の雫の100単位）。このステージで止まったら、初回クリア報酬で足りない6割を farmHoursPerStage(i) 時間で稼げるようにする。
+ * 想定レベルの四捨五入で隣のステージと同じレベルを目指すことがあり、そのままだと先へ進んだのに減るので、1つ前のステージを下回らないようにする
+ */
+function farmExpPerBattle(i: number): number {
+  const raw = (levelStepNeed(i).exp * 0.6) / farmHoursPerStage(i) / FARM_PER_HOUR;
+  const exp = Math.max(EXP_VALUE[RP.exp1], Math.round(raw / EXP_VALUE[RP.exp1]) * EXP_VALUE[RP.exp1]);
+  return i > 0 ? Math.max(exp, farmExpPerBattle(i - 1)) : exp;
+}
+
+function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element) {
+  // 想定レベルを1段上げるのに要る経験値とゴールドの4割を初回クリアで渡す。残りはファーム（放置）とダンジョンから
+  const { exp, gold } = levelStepNeed(i);
   const first: { item: string; n: number }[] = [];
   const firstExp = exp * 0.4;
   const exp3 = Math.floor(firstExp / 2000);
@@ -229,17 +245,13 @@ function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element
   first.push({ item: "acct:gem", n: (boss ? 100 : 30) + (chapterEnd ? CHAPTER_CLEAR_GEMS : 0) });
   first.push({ item: RP.crystal(el), n: boss ? 8 : 2 });
   if (chapterEnd) first.push({ item: RP.ticket, n: 1 });
-  // ファームの1戦ぶん。このステージで止まったら、残りの6割を farmHoursPerStage(i) 時間で稼げるようにする
-  const farmExp = (exp * 0.6) / farmHoursPerStage(i) / FARM_PER_HOUR;
   const repeat: { item: string; n: number }[] = [{ item: RP.gold, n: Math.round((1260 + 224 * i) / FARM_PER_HOUR / 10) * 10 }];
-  let left = farmExp;
-  for (const id of [RP.exp3, RP.exp2]) {
+  let left = farmExpPerBattle(i);
+  for (const id of [RP.exp3, RP.exp2, RP.exp1]) {
     const n = Math.floor(left / EXP_VALUE[id]);
     if (n) repeat.push({ item: id, n });
     left -= n * EXP_VALUE[id];
   }
-  const e1 = Math.max(1, Math.round(left / EXP_VALUE[RP.exp1]));
-  repeat.push({ item: RP.exp1, n: e1 });
   return { first, repeat };
 }
 

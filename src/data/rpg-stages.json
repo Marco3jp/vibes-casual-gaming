@@ -398,7 +398,7 @@
     },
     {
      "item": "rpg:exp1",
-     "n": 3
+     "n": 4
     }
    ],
    "refLevel": 5,
@@ -528,8 +528,8 @@
      "n": 470
     },
     {
-     "item": "rpg:exp1",
-     "n": 5
+     "item": "rpg:exp2",
+     "n": 1
     }
    ],
    "refLevel": 7,
@@ -594,10 +594,6 @@
     },
     {
      "item": "rpg:exp2",
-     "n": 1
-    },
-    {
-     "item": "rpg:exp1",
      "n": 1
     }
    ],
@@ -968,7 +964,7 @@
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 3
     }
    ],
    "refLevel": 12,
@@ -1408,11 +1404,7 @@
     },
     {
      "item": "rpg:exp2",
-     "n": 1
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "n": 2
     }
    ],
    "refLevel": 18,
@@ -1488,10 +1480,6 @@
     {
      "item": "rpg:exp2",
      "n": 2
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 1
     }
    ],
    "refLevel": 19,
@@ -1566,11 +1554,7 @@
     },
     {
      "item": "rpg:exp2",
-     "n": 1
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "n": 2
     }
    ],
    "refLevel": 19,
@@ -1646,10 +1630,6 @@
     {
      "item": "rpg:exp2",
      "n": 2
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 1
     }
    ],
    "refLevel": 20,
@@ -2271,7 +2251,7 @@
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 3
     }
    ],
    "refLevel": 27,
@@ -3045,11 +3025,7 @@
     },
     {
      "item": "rpg:exp2",
-     "n": 2
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "n": 3
     }
    ],
    "refLevel": 36,
@@ -3124,11 +3100,7 @@
     },
     {
      "item": "rpg:exp2",
-     "n": 2
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "n": 3
     }
    ],
    "refLevel": 37,
@@ -3204,10 +3176,6 @@
     {
      "item": "rpg:exp2",
      "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 1
     }
    ],
    "refLevel": 38,
@@ -3283,10 +3251,6 @@
     {
      "item": "rpg:exp2",
      "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 1
     }
    ],
    "refLevel": 39,
@@ -4210,7 +4174,7 @@
     },
     {
      "item": "rpg:exp1",
-     "n": 2
+     "n": 3
     }
    ],
    "refLevel": 49,
@@ -5218,12 +5182,8 @@
      "n": 2750
     },
     {
-     "item": "rpg:exp2",
-     "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "item": "rpg:exp3",
+     "n": 1
     }
    ],
    "refLevel": 61,
@@ -5297,12 +5257,8 @@
      "n": 2790
     },
     {
-     "item": "rpg:exp2",
-     "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "item": "rpg:exp3",
+     "n": 1
     }
    ],
    "refLevel": 62,
@@ -5376,12 +5332,8 @@
      "n": 2820
     },
     {
-     "item": "rpg:exp2",
-     "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "item": "rpg:exp3",
+     "n": 1
     }
    ],
    "refLevel": 63,
@@ -5449,12 +5401,8 @@
      "n": 2860
     },
     {
-     "item": "rpg:exp2",
-     "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "item": "rpg:exp3",
+     "n": 1
     }
    ],
    "refLevel": 63,
@@ -5528,12 +5476,8 @@
      "n": 2900
     },
     {
-     "item": "rpg:exp2",
-     "n": 3
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 5
+     "item": "rpg:exp3",
+     "n": 1
     }
    ],
    "refLevel": 64,
@@ -5609,10 +5553,6 @@
     {
      "item": "rpg:exp3",
      "n": 1
-    },
-    {
-     "item": "rpg:exp1",
-     "n": 1
     }
    ],
    "refLevel": 65,
@@ -5683,10 +5623,6 @@
     },
     {
      "item": "rpg:exp3",
-     "n": 1
-    },
-    {
-     "item": "rpg:exp1",
      "n": 1
     }
    ],
