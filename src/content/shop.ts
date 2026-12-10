@@ -3,6 +3,7 @@ import type { LimitPer, ProductKind } from "../core/shop";
 import { PZ } from "../games/puzzle/items";
 import { RP } from "../games/rpg/items";
 import { SV } from "../games/survivor/items";
+import { SL } from "../games/slots/items";
 
 const r = (item: string, n: number): Reward => ({ item, n });
 
@@ -30,7 +31,7 @@ export interface ProductSpec {
   auto?: { ratio: number; must?: Reward[]; pool: PoolEntry[] };
 }
 
-export const SECTIONS = ["おすすめ", "期間限定", "毎日・毎週", "パス・カード", "パズル", "サバイバー", "アルカナ", "ジェム"];
+export const SECTIONS = ["おすすめ", "期間限定", "毎日・毎週", "パス・カード", "パズル", "サバイバー", "アルカナ", "スロット", "ジェム"];
 
 const GEM_PACKS: [number, number, number][] = [
   // 値段, ジェム, 初回ボーナス
@@ -115,6 +116,20 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     id: "offer.rpg_lose", name: "戦力アップ応援パック", kind: "offer", section: "期間限定", game: "rpg", price: 480, limit: { n: 1, per: "day" }, tag: "30分限定", icon: "💪", hue: 25,
     desc: "あと少しの戦力をすぐに",
     auto: { ratio: 9, pool: [{ item: RP.sweep, w: 3 }, { item: RP.book, w: 1 }, { item: RP.ore, w: 1 }] },
+  },
+  {
+    id: "slots.medals", name: "メダルの小箱", kind: "bundle", section: "スロット", game: "slots", price: 160, limit: { n: 3, per: "week" }, icon: "🪙", hue: 35,
+    auto: { ratio: 4, pool: [{ item: SL.medal, w: 1 }] },
+  },
+  {
+    id: "slots.chest", name: "メダルの大箱", kind: "bundle", section: "スロット", game: "slots", price: 980, limit: { n: 1, per: "week" }, tag: "週1回", icon: "🧰", hue: 30,
+    desc: "深海トレジャーを BET×5 で回せるくらいのメダル",
+    auto: { ratio: 6, must: [r(GEM, 200)], pool: [{ item: SL.medal, w: 1 }] },
+  },
+  {
+    id: "offer.slots", name: "メダル応援パック", kind: "offer", section: "期間限定", game: "slots", price: 160, limit: { n: 1, per: "day" }, tag: "30分限定", icon: "🎰", hue: 25,
+    desc: "メダルが尽きたあなたに。すぐに続きを回せる",
+    auto: { ratio: 8, pool: [{ item: SL.medal, w: 1 }] },
   },
   ...GEM_PACKS.map(([price, gems, bonus]): ProductSpec => ({
     id: `gems.${price}`, name: `💎${gems.toLocaleString("ja-JP")}`, kind: "gems", section: "ジェム", price, contents: [r(GEM, gems)], firstBonus: [r(GEM, bonus)], tag: price === 2440 ? "人気" : undefined, icon: "💎", hue: 200,

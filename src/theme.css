@@ -164,6 +164,43 @@
   --noise: 0;
 }
 
+/* スロットパレード。ワインレッドの地に朱色。台ごとの色は src/style.css の --m-hue で足す */
+@plugin "daisyui/theme" {
+  name: "parade";
+  themecontroller: false;
+  color-scheme: dark;
+  --color-base-100: oklch(18% 0.045 15);
+  --color-base-200: oklch(23% 0.055 15);
+  --color-base-300: oklch(31% 0.065 15);
+  --color-base-content: oklch(96% 0.012 60);
+  --color-primary: oklch(74% 0.18 45);
+  --color-primary-content: oklch(22% 0.06 30);
+  --color-secondary: oklch(84% 0.13 85);
+  --color-secondary-content: oklch(24% 0.05 70);
+  --color-accent: oklch(74% 0.18 45);
+  --color-accent-content: oklch(22% 0.06 30);
+  --color-neutral: oklch(31% 0.06 15);
+  --color-neutral-content: oklch(94% 0.01 60);
+  --color-info: oklch(80% 0.1 230);
+  --color-info-content: oklch(22% 0.04 230);
+  --color-success: oklch(82% 0.17 145);
+  --color-success-content: oklch(22% 0.05 145);
+  --color-warning: oklch(86% 0.15 88);
+  --color-warning-content: oklch(25% 0.05 80);
+  --color-error: oklch(66% 0.22 25);
+  --color-error-content: oklch(98% 0.01 25);
+  --color-gold: oklch(86% 0.15 88);
+  --color-gold-content: oklch(25% 0.05 80);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.85rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 /* 役割。テーマを切り替えた要素ごとに計算し直すので、:root と [data-theme] の両方に置く */
 :where(:root, [data-theme]) {
   /* ボタン：押したときに起きること */
