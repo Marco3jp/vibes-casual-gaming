@@ -90,3 +90,16 @@ export function Ratio({ ratio }: { ratio: number }) {
     </div>
   );
 }
+
+/** アイテムのマス。くぼみにアイコンを入れ、数を右下に重ね、名前をマスの下に出す */
+export function Slot({ icon, count, label, yen, size = 40 }: { icon: string; count: ComponentChildren; label?: ComponentChildren; yen?: boolean; size?: number }) {
+  return (
+    <span class="flex min-w-0 flex-col items-center gap-1">
+      <span class="well relative grid aspect-square w-full place-items-center">
+        <Icon icon={icon} size={size} />
+        <span class={`txt-edge absolute right-1.5 bottom-0.5 text-xs font-black tabular-nums ${yen ? "text-yen" : ""}`}>{count}</span>
+      </span>
+      {label !== undefined && <span class="line-clamp-2 text-center text-[11px] leading-tight text-muted">{label}</span>}
+    </span>
+  );
+}

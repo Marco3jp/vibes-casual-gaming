@@ -18,10 +18,11 @@ export const passYenBack = () =>
 
 type CellState = "locked" | "ready" | "got" | "future";
 
+/** 受け取れるマスだけ浮かせ、ほかはくぼみにする */
 function Cell({ rewards, state, onClick }: { rewards: Reward[]; state: CellState; onClick: () => void }) {
   return (
     <button
-      class={`relative flex min-h-14 items-center justify-center gap-3 rounded-field ${state === "ready" ? "bg-base-content/10" : ""} ${state === "future" || state === "got" ? "opacity-40" : ""}`}
+      class={`pass-cell w-full ${state === "ready" ? "pass-cell-ready" : "well"} ${state === "future" || state === "got" ? "opacity-45" : ""}`}
       onClick={onClick}
       disabled={state === "got" || state === "future"}
     >
@@ -47,11 +48,11 @@ export function Pass() {
     <div class="flex flex-col gap-5">
       <div>
         <div class="flex items-baseline justify-between">
-          <h2 class="m-0 text-xl font-black">シーズンパス</h2>
+          <h2 class="txt-edge m-0 text-xl font-black">シーズンパス</h2>
           <Countdown until={seasonEnd()} prefix="終了まで " />
         </div>
         <div class="mt-2 flex items-center gap-3">
-          <span class="text-2xl font-black tabular-nums">Lv{lv}</span>
+          <span class="txt-edge text-2xl font-black tabular-nums">Lv{lv}</span>
           <Bar class="flex-1" value={xp} max={PASS.xpPerLevel} label={`${xp}/${PASS.xpPerLevel}`} />
         </div>
       </div>
@@ -85,21 +86,23 @@ export function Pass() {
         まとめて受け取る
       </Btn>
 
-      <div>
-        <div class="grid grid-cols-[2.5rem_1fr_1fr] gap-2 pb-1 text-center text-xs font-bold text-muted">
-          <span>Lv</span>
-          <span>無料</span>
-          <span class={s.pass.premium ? "text-yen" : ""}>{s.pass.premium ? "プレミアム" : "🔒 プレミアム"}</span>
+      <div class="panel px-2 pt-2 pb-3">
+        <div class="grid grid-cols-[2.5rem_1fr_1fr] gap-2 pb-2 text-center">
+          <span />
+          <span class="sec-title justify-self-center">無料</span>
+          <span class={`sec-title justify-self-center ${s.pass.premium ? "text-yen" : ""}`}>{s.pass.premium ? "プレミアム" : "🔒 プレミアム"}</span>
         </div>
-        <div class="divide-y divide-line">
+        <div>
           {PASS.free.map((f, i) => {
             const L = i + 1;
             const reached = L <= lv;
             const fs: CellState = s.pass.free.includes(L) ? "got" : reached ? "ready" : "future";
             const ps: CellState = !s.pass.premium ? "locked" : s.pass.prem.includes(L) ? "got" : reached ? "ready" : "future";
             return (
-              <div class="grid grid-cols-[2.5rem_1fr_1fr] items-center gap-2 py-1">
-                <span class={`text-center tabular-nums ${L % 10 === 0 ? "text-lg font-black" : "text-sm"} ${reached ? "" : "text-muted"}`}>{L}</span>
+              <div class="grid grid-cols-[2.5rem_1fr_1fr] items-center gap-2 py-1.5">
+                <span class={`pass-lv ${reached ? "pass-lv-reached" : ""} ${L < PASS.free.length && L + 1 <= lv ? "pass-rail-reached" : ""}`}>
+                  <span class={`pass-node tabular-nums ${L % 10 === 0 ? "pass-node-big" : ""}`}>{L}</span>
+                </span>
                 <Cell rewards={f} state={fs} onClick={() => claimPass("free", L)} />
                 <div class={s.pass.premium ? "" : "opacity-50"}>
                   <Cell rewards={PASS.premium[i]} state={ps} onClick={() => (s.pass.premium ? claimPass("prem", L) : confirmBuy(pass))} />

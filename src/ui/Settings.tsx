@@ -172,7 +172,7 @@ export function SaveDataPage() {
   return (
     <div>
       <PageHead title="セーブデータ" />
-      <p class="mt-0 text-sm text-muted">セーブはこのブラウザの中だけにあります。別のブラウザや端末に移すときは、書き出したファイルを読み込んでください。</p>
+      <p class="mt-0 mb-4 text-sm text-muted">セーブはこのブラウザの中だけにあります。別のブラウザや端末に移すときは、書き出したファイルを読み込んでください。</p>
       <div class="flex flex-col gap-2">
         <Btn tone="main" onClick={exportSave}>
           ファイルに書き出す

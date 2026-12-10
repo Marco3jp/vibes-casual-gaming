@@ -65,7 +65,8 @@ export function ModalHost() {
   );
 }
 
-export function Sheet({ title, children, onClose, class: cls, closable = true }: { title?: ComponentChildren; children: ComponentChildren; onClose?: () => void; class?: string; closable?: boolean }) {
+/** foot はシートの下に貼り付けて、中身が長くてもいつも見えるようにする（購入のボタンなど） */
+export function Sheet({ title, children, foot, onClose, class: cls, closable = true }: { title?: ComponentChildren; children: ComponentChildren; foot?: ComponentChildren; onClose?: () => void; class?: string; closable?: boolean }) {
   return (
     <div class={`sheet ${cls ?? ""}`}>
       {title && (
@@ -79,6 +80,7 @@ export function Sheet({ title, children, onClose, class: cls, closable = true }:
         </div>
       )}
       <div class="sheet-body">{children}</div>
+      {foot && <div class="sheet-foot">{foot}</div>}
     </div>
   );
 }

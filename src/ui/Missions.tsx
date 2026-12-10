@@ -18,10 +18,10 @@ function PeriodList({ period }: { period: Period }) {
   const all = periodAllDone(period);
   return (
     <>
-      <div class="flex items-center gap-4 py-3">
+      <div class="panel mb-3 flex items-center gap-4 p-3">
         <div class="min-w-0 flex-1">
           <div class="flex items-baseline justify-between">
-            <span class="font-bold">全達成ボーナス</span>
+            <span class="txt-edge font-black">全達成ボーナス</span>
             <Countdown until={Date.now() + (period === "daily" ? msToNextDay() : msToNextWeek())} prefix="更新まで " />
           </div>
           <RewardRow rewards={period === "daily" ? DAILY_ALL_BONUS : WEEKLY_ALL_BONUS} size={24} />
@@ -31,7 +31,7 @@ function PeriodList({ period }: { period: Period }) {
           {p.bonusClaimed ? "受取済" : "受け取る"}
         </Btn>
       </div>
-      <List class="border-t border-line">
+      <List>
         {ms.map((m) => {
           const prog = missionProgress(m!);
           const claimed = p.claimed.includes(m!.id);

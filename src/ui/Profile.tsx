@@ -30,11 +30,11 @@ export function Profile() {
         </label>
       </div>
 
-      <Section>
+      <Section class="panel p-3">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span class="font-bold">アカウントレベル</span>
+          <span class="txt-edge font-black">アカウントレベル</span>
           <Help>どのゲームを遊んでも、ミッションを達成しても経験値が入ります。レベルが上がるたびに報酬がもらえます。</Help>
-          <span class="ml-auto text-2xl font-black">Lv{s.acct.level}</span>
+          <span class="txt-edge ml-auto text-2xl font-black">Lv{s.acct.level}</span>
         </div>
         <Bar class="mt-2" value={s.acct.xp} max={need} label={`${fmtNum(s.acct.xp)} / ${fmtNum(need)}`} />
         <div class="mt-2 flex items-center justify-between text-sm">
@@ -43,11 +43,11 @@ export function Profile() {
         </div>
       </Section>
 
-      <Section>
+      <Section class="panel p-3">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span class="font-bold">VIP</span>
+          <span class="txt-edge font-black">VIP</span>
           <Help>ショップで使った額の合計でランクが上がり、毎日のジェムなどの特典が増えます。</Help>
-          <span class="ml-auto text-2xl font-black text-yen">VIP{vip}</span>
+          <span class="txt-edge ml-auto text-2xl font-black text-yen">VIP{vip}</span>
         </div>
         <div class="mt-2 flex items-baseline justify-between text-sm">
           <span>

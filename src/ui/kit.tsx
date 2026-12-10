@@ -92,7 +92,7 @@ export function Section({ title, aside, children, class: cls }: { title?: Compon
     <section class={`mt-6 first:mt-0 ${cls ?? ""}`}>
       {(title || aside) && (
         <div class="mb-2 flex items-baseline justify-between gap-2">
-          <h3 class="m-0 text-sm font-bold text-muted">{title}</h3>
+          <h3 class="sec-title m-0 text-sm font-bold text-muted">{title}</h3>
           {aside && <div class="text-sm text-muted">{aside}</div>}
         </div>
       )}
@@ -103,9 +103,9 @@ export function Section({ title, aside, children, class: cls }: { title?: Compon
 
 /** ひとまとまりで扱うものの枠。押せるなら onClick を渡す */
 export function Card({ children, onClick, class: cls, style }: { children: ComponentChildren; onClick?: () => void; class?: string; style?: Record<string, string | number> }) {
-  const base = `rounded-box bg-surface ${cls ?? ""}`;
+  const base = `panel ${cls ?? ""}`;
   return onClick ? (
-    <button class={`block w-full text-left active:brightness-110 ${base}`} style={style} onClick={onClick}>
+    <button class={`block w-full text-left ${base}`} style={style} onClick={onClick}>
       {children}
     </button>
   ) : (
@@ -117,14 +117,14 @@ export function Card({ children, onClick, class: cls, style }: { children: Compo
 
 /** 区切り線で並べる一覧 */
 export function List({ children, class: cls }: { children: ComponentChildren; class?: string }) {
-  return <div class={`divide-y divide-line ${cls ?? ""}`}>{children}</div>;
+  return <div class={`list divide-y divide-line ${cls ?? ""}`}>{children}</div>;
 }
 
 /** 一覧の1行。左にアイコン、真ん中に中身、右に操作 */
 export function Row({ icon, children, action, dim, class: cls, onClick }: { icon?: ComponentChildren; children: ComponentChildren; action?: ComponentChildren; dim?: boolean; class?: string; onClick?: () => void }) {
   return (
     <div class={`flex items-center gap-3 py-3 ${dim ? "opacity-45" : ""} ${onClick ? "cursor-pointer" : ""} ${cls ?? ""}`} onClick={onClick}>
-      {icon !== undefined && <div class="grid w-9 flex-none place-items-center text-2xl">{icon}</div>}
+      {icon !== undefined && <div class="row-icon grid w-9 flex-none place-items-center text-2xl">{icon}</div>}
       <div class="min-w-0 flex-1">{children}</div>
       {action !== undefined && <div class="flex-none">{action}</div>}
     </div>
@@ -134,7 +134,7 @@ export function Row({ icon, children, action, dim, class: cls, onClick }: { icon
 /** 名前と値を並べる。枠は付けない */
 export function Stats({ items, cols = 2, class: cls }: { items: { label: ComponentChildren; value: ComponentChildren }[]; cols?: 2 | 3; class?: string }) {
   return (
-    <dl class={`m-0 grid gap-x-6 gap-y-3 ${cols === 3 ? "grid-cols-3" : "grid-cols-2"} ${cls ?? ""}`}>
+    <dl class={`stats m-0 grid gap-x-6 gap-y-3 ${cols === 3 ? "grid-cols-3" : "grid-cols-2"} ${cls ?? ""}`}>
       {items.map((it) => (
         <div class="min-w-0">
           <dt class="text-xs text-muted">{it.label}</dt>
