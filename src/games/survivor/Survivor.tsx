@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "../../art/Art";
 import { play, vibrate } from "../../core/audio";
 import { count, grant, pay, toast } from "../../core/economy";
-import { GEM, type Reward } from "../../core/items";
+import { GEM, item, type Reward } from "../../core/items";
 import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
 import { S, commit, useSave } from "../../core/store";
 import { fmtMinSec } from "../../core/time";
@@ -26,11 +26,21 @@ function ShapeIcon({ shape, hue, size = 40 }: { shape: string; hue: number; size
   return <img src={glowSpriteUrl(shape, hue, size * 0.28, 62)} width={size} height={size} />;
 }
 
+function Coin({ n, size = 14 }: { n: number; size?: number }) {
+  return (
+    <span class="inline-flex items-center gap-0.5">
+      <Icon icon={item(SV.coin).icon} size={size} />
+      {n.toLocaleString("ja-JP")}
+    </span>
+  );
+}
+
 function ChoiceIcon({ c }: { c: Choice }) {
   if (c.kind === "weapon" || c.kind === "evo") {
     const shape = { bolt: "tri", orbit: "diamond", aura: "circle", laser: "diamond", chain: "star", missile: "tri", nova: "hex", boomerang: "star" }[c.id] ?? "circle";
     return <ShapeIcon shape={shape} hue={c.hue} size={48} />;
   }
+  if (c.kind === "coin") return <Icon icon={item(SV.coin).icon} size={40} />;
   return <span style={{ fontSize: "34px" }}>{c.icon}</span>;
 }
 
@@ -60,7 +70,13 @@ function MetaSheet({ id }: { id: string }) {
         ]}
       />
       <Btn tone="main" disabled={max} onClick={() => buyMeta(id)}>
-        {max ? "MAX" : `🪙${metaCost(m, lv).toLocaleString("ja-JP")} で強化`}
+        {max ? (
+          "MAX"
+        ) : (
+          <>
+            <Coin n={metaCost(m, lv)} /> で強化
+          </>
+        )}
       </Btn>
     </Sheet>
   );
@@ -85,7 +101,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
               🎟️ キャラ解放チケットを使う
             </Btn>
             <Btn onClick={() => pay([{ item: SV.coin, n: c.cost }]) && (st.chars.push(c.id), (st.char = c.id), commit(), closeModal())}>
-              🪙 {c.cost.toLocaleString("ja-JP")} で解放
+              <Coin n={c.cost} /> で解放
             </Btn>
           </div>
         </Sheet>
@@ -108,7 +124,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
         </button>
         <span class="gs-title">🔺 ネオンサバイバー</span>
         <span class="gs-sub">
-          <Icon icon="geo:coin:180" size={16} /> {coins.toLocaleString("ja-JP")}
+          <Coin n={coins} size={16} />
         </span>
       </div>
       <div class="grid grid-cols-4 gap-1.5">
@@ -167,7 +183,11 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
                 <b class="text-sm">{c.name}</b>
                 <span>{w.name}</span>
                 <span class="text-muted">{c.bonusText}</span>
-                {!own && <span class="font-black">🪙{c.cost.toLocaleString("ja-JP")}</span>}
+                {!own && (
+                  <span class="font-black">
+                    <Coin n={c.cost} />
+                  </span>
+                )}
               </button>
             );
           })}
@@ -187,7 +207,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
                 <span class="text-muted tabular-nums">
                   Lv{lv}/{m.max}
                 </span>
-                <span class={`font-bold tabular-nums ${!max && coins >= cost ? "text-good" : "text-muted"}`}>{max ? "MAX" : `🪙${cost.toLocaleString("ja-JP")}`}</span>
+                <span class={`font-bold tabular-nums ${!max && coins >= cost ? "text-good" : "text-muted"}`}>{max ? "MAX" : <Coin n={cost} />}</span>
               </button>
             );
           })}
@@ -404,7 +424,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
           <div class="sv-row">
             <span class="sv-time">{w.bossSpawned ? "⚠ BOSS" : fmtMinSec(timeLeft * 1000)}</span>
             <span>💀{w.kills}</span>
-            <span>🪙{w.coins}</span>
+            <Coin n={w.coins} />
             <button class="sv-pause" onClick={() => ((pausedRef.current = !paused), setPaused(!paused))}>
               {paused ? "▶" : "❚❚"}
             </button>

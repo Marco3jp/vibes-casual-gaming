@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "../../art/Art";
 import { play } from "../../core/audio";
 import { addRaw, count, grant, pay, toast } from "../../core/economy";
-import { GEM, type Reward } from "../../core/items";
+import { GEM, item, type Reward } from "../../core/items";
 import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
 import { commit, useSave, useTick } from "../../core/store";
 import { fmtMinSec } from "../../core/time";
@@ -47,7 +47,7 @@ function LivesBar() {
         </>
       )}
       <span class="pz-coin">
-        <Icon icon="geo:coin:48" size={18} /> {(s.inv[PZ.coin] ?? 0).toLocaleString("ja-JP")}
+        <Icon icon={item(PZ.coin).icon} size={18} /> {(s.inv[PZ.coin] ?? 0).toLocaleString("ja-JP")}
       </span>
     </div>
   );
@@ -118,7 +118,16 @@ function PreStage({ def, onStart }: { def: StageDef; onStart: (boosts: string[])
           return (
             <button class={`ps-boost tile ${on ? "tile-selected" : ""}`} onClick={() => toggle(b.item, b.coins)}>
               <Icon icon={b.item === PZ.startLine ? "geo:line:200" : b.item === PZ.startBomb ? "💣" : "geo:prism:300"} size={36} />
-              <small>{n > 0 ? `×${n}` : `🪙${b.coins}`}</small>
+              <small>
+                {n > 0 ? (
+                  `×${n}`
+                ) : (
+                  <span class="inline-flex items-center gap-0.5">
+                    <Icon icon={item(PZ.coin).icon} size={12} />
+                    {b.coins}
+                  </span>
+                )}
+              </small>
             </button>
           );
         })}
