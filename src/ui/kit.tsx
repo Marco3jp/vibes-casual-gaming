@@ -161,8 +161,8 @@ export function Bar({ value, max, label, class: cls }: { value: number; max: num
   const pct = Math.max(0, Math.min(100, (value / Math.max(1, max)) * 100));
   return (
     <div class={`flex items-center gap-2 ${cls ?? ""}`}>
-      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-(--ui-bar-track)">
-        <div class="h-full rounded-full bg-(--ui-bar) transition-[width] duration-300" style={{ width: `${pct}%` }} />
+      <div class="gauge-track h-1.5 flex-1 overflow-hidden rounded-full bg-(--ui-bar-track)">
+        <div class="gauge-fill h-full rounded-full bg-(--ui-bar) transition-[width] duration-300" style={{ width: `${pct}%` }} />
       </div>
       {label !== undefined && <span class="flex-none text-xs text-muted tabular-nums">{label}</span>}
     </div>

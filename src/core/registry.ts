@@ -46,9 +46,9 @@ export interface GameModule {
   missions: MissionDef[];
   achievements: AchievementDef[];
   Screen: ComponentType<{ exit: () => void }>;
-  /** ホームのカードに出す赤丸の数 */
+  /** ホームの筐体に出す赤丸の数 */
   badge?: () => number;
-  /** カードに出す一行の状態（ライフ・スタミナなど） */
+  /** ホームの筐体の画面に出す状態（ライフ・スタミナなど）。全角スペース（「　」）で区切ると、そこで行を分ける */
   status?: () => string;
   /** ホームのバナーに出す告知（ピックアップ召喚など） */
   banner?: () => HomeBanner | null;

@@ -5,8 +5,8 @@
 1. `src/games/<id>/` を作る。`<id>` を `src/core/items.ts` の `GameId` に足す
 2. `items.ts` にそのゲームのアイテムを書く。`yen` は円に換算した値打ちで、バンドルのお得度の計算に使う。ジェム1個が ¥1.6
 3. `missions.ts` にデイリー・ウィークリーのミッションと実績を書く。`key` は `track()` で数える項目の名前
-4. `src/theme.css` に `@plugin "daisyui/theme"` でそのゲームのテーマを足す。値は既存の `prism`・`neon`・`arcana` にならい、`--depth: 0; --noise: 0;` にする
-5. 画面のコンポーネントを書き、`index.ts` で `registerGame()` する。`theme` に 4 の `name` を渡すと、ゲームの画面にいる間はアプリ全体（モーダル・トーストも）がそのテーマになる
+4. `src/theme.css` に `@plugin "daisyui/theme"` でそのゲームのテーマを足す。値は既存の `prism`・`neon`・`arcana` にならい、`--depth: 0; --noise: 0;` にする（厚みは `src/theme.css` の質感の部品で付ける）。`--color-primary` はホームの筐体の看板の色にもなる
+5. 画面のコンポーネントを書き、`index.ts` で `registerGame()` する。`theme` に 4 の `name` を渡すと、ゲームの画面にいる間はアプリ全体（モーダル・トーストも）がそのテーマになる。`status()` の文字はホームの筐体の画面に出て、全角スペース（「　」）のところで行が分かれる
 6. `src/main.tsx` で `import "./games/<id>";` を足す
 
 ゲームの中から使う共通の処理：

@@ -17,12 +17,14 @@ function ProductCard({ p }: { p: Product }) {
   const first = firstBonusAvailable(p);
   const shown = p.contents.slice(0, 5);
   return (
-    <button data-product={p.id} class={`relative flex flex-col items-center gap-2 rounded-box bg-surface px-3 pt-8 pb-3 text-center ${sold ? "opacity-45" : ""}`} onClick={() => !sold && confirmBuy(p)}>
+    <button data-product={p.id} class={`goods panel relative flex flex-col items-center gap-2 px-3 pt-8 pb-3 text-center ${sold ? "opacity-45" : ""}`} onClick={() => !sold && confirmBuy(p)}>
       {p.tag && <div class="ribbon">{p.tag}</div>}
       {first && <div class={`ribbon ${p.tag ? "ribbon-second" : ""}`}>初回2倍</div>}
       <Ratio ratio={p.ratio} />
-      <Icon icon={p.icon} size={p.kind === "gems" ? 44 : 40} />
-      <div class="font-black">{p.name}</div>
+      <span class="plate size-16">
+        <Icon icon={p.icon} size={p.kind === "gems" ? 40 : 38} />
+      </span>
+      <div class="txt-edge text-base leading-tight font-black">{p.name}</div>
       {p.kind !== "gems" && (
         <div class="flex flex-wrap justify-center gap-x-2.5 gap-y-1 text-xs font-bold tabular-nums">
           {shown.map((r) => (
