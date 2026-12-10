@@ -164,6 +164,43 @@
   --noise: 0;
 }
 
+/* ほしくず菓子店。ココアの地にピーチ。角の丸いボタン */
+@plugin "daisyui/theme" {
+  name: "patisserie";
+  themecontroller: false;
+  color-scheme: dark;
+  --color-base-100: oklch(20% 0.03 45);
+  --color-base-200: oklch(25.5% 0.036 45);
+  --color-base-300: oklch(33% 0.042 45);
+  --color-base-content: oklch(96% 0.015 70);
+  --color-primary: oklch(80% 0.13 55);
+  --color-primary-content: oklch(25% 0.05 45);
+  --color-secondary: oklch(82% 0.1 350);
+  --color-secondary-content: oklch(25% 0.05 350);
+  --color-accent: oklch(80% 0.13 55);
+  --color-accent-content: oklch(25% 0.05 45);
+  --color-neutral: oklch(33% 0.042 45);
+  --color-neutral-content: oklch(94% 0.015 70);
+  --color-info: oklch(80% 0.1 220);
+  --color-info-content: oklch(22% 0.04 220);
+  --color-success: oklch(80% 0.15 150);
+  --color-success-content: oklch(22% 0.05 150);
+  --color-warning: oklch(86% 0.14 88);
+  --color-warning-content: oklch(25% 0.05 85);
+  --color-error: oklch(65% 0.2 22);
+  --color-error-content: oklch(98% 0.01 22);
+  --color-gold: oklch(85% 0.15 88);
+  --color-gold-content: oklch(24% 0.05 80);
+  --radius-selector: 0.75rem;
+  --radius-field: 1rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 /* 役割。テーマを切り替えた要素ごとに計算し直すので、:root と [data-theme] の両方に置く */
 :where(:root, [data-theme]) {
   /* ボタン：押したときに起きること */

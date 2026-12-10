@@ -3423,3 +3423,417 @@ div:last-child > .pass-lv::before {
   background: var(--ui-bar);
   color: var(--color-base-100);
 }
+
+/* ---- ほしくず菓子店 ---- */
+
+/* 上の帯の通貨。表示するだけなのでくぼみに入れる */
+.mg-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mg-stamina {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mg-st-well {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 10px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.mg-st-well b {
+  font-size: 16px;
+  font-weight: 900;
+}
+.mg-st-well small {
+  font-size: 11px;
+  color: var(--ui-muted);
+}
+.mg-st-well.empty b {
+  color: var(--ui-bad);
+}
+/* スタミナの「+」は押せるので浮かせる */
+.mg-plus {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ui-confirm);
+  color: var(--ui-confirm-fg);
+  border: 2px solid color-mix(in oklab, var(--ui-confirm) 58%, #000);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--ui-confirm) 58%, #000);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+.mg-plus:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ui-confirm) 58%, #000);
+}
+.mg-level {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* イベントのポイントは押すと節目の報酬が開くので、浮いた板にする */
+.mg-ev-btn {
+  padding: 3px 10px;
+  background: var(--color-base-200);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+  box-shadow: 0 3px 0 var(--ui-edge);
+  margin-bottom: 3px;
+}
+.mg-ev-btn:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+.mg-gift {
+  font-size: 20px;
+  line-height: 1;
+}
+.mg-work {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* 注文。届けられる注文は押せる板（下に厚み）、まだのものは平らな板 */
+.mg-orders {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mg-order {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 104px;
+  padding: 16px 4px 6px;
+}
+.mg-order.ready {
+  border-color: var(--ui-good);
+  box-shadow: 0 var(--mat-ledge) 0 color-mix(in oklab, var(--ui-good) 45%, #000);
+}
+.mg-order.near {
+  border-color: var(--ui-deal);
+  box-shadow: 0 var(--mat-ledge) 0 color-mix(in oklab, var(--ui-deal) 45%, #000);
+}
+.mg-who {
+  position: absolute;
+  top: -10px;
+  left: -4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  border-radius: 999px;
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+}
+.mg-reqs {
+  display: flex;
+  gap: 4px;
+}
+.mg-req {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+}
+.mg-req.have {
+  border-color: var(--ui-good);
+}
+.mg-check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 999px;
+  background: var(--ui-good);
+  color: var(--color-base-100);
+}
+.mg-reward {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.mg-reward > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.mg-give,
+.mg-near {
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  border-radius: 999px;
+}
+.mg-give {
+  background: var(--ui-good);
+  color: var(--color-base-100);
+}
+/* 「あと1段」は「あと少し」の演出なので点滅させる */
+.mg-near {
+  background: var(--ui-deal);
+  color: var(--ui-deal-fg);
+  animation: blink 0.9s infinite;
+}
+.mg-float {
+  position: absolute;
+  top: 30%;
+  translate: -50% 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-warning);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: mgFloat 1.2s ease-out forwards;
+}
+@keyframes mgFloat {
+  0% {
+    transform: translateY(10px) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* 盤面。盤はくぼみ、マスは少し明るいくぼみ、生成器は押せる板 */
+.mg-board-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.mg-board {
+  position: relative;
+  display: grid;
+  padding: 4px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-box);
+  touch-action: none;
+}
+.mg-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-base-200) 55%, var(--ui-well));
+}
+.mg-cell.sel {
+  box-shadow: inset 0 0 0 2px var(--ui-selected);
+}
+.mg-cell.hover {
+  background: var(--color-base-300);
+}
+.mg-cell.match {
+  box-shadow: inset 0 0 0 2px var(--ui-good);
+}
+.mg-piece {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.mg-piece.src {
+  opacity: 0.25;
+}
+.mg-piece.fx-spawn {
+  animation: mgSpawn 0.35s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+@keyframes mgSpawn {
+  from {
+    transform: translate(calc(var(--dx) * 104%), calc(var(--dy) * 104%)) scale(0.3);
+  }
+}
+.mg-piece.fx-merge,
+.mg-piece.fx-up {
+  animation: mgMerge 0.4s ease-out;
+}
+@keyframes mgMerge {
+  0% {
+    transform: scale(1.45);
+  }
+  60% {
+    transform: scale(0.9);
+  }
+}
+/* 重ねたときの輪。遊びの演出 */
+.mg-piece.fx-merge::after,
+.mg-piece.fx-up::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 3px solid var(--color-warning);
+  animation: mgRing 0.5s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes mgRing {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.mg-gen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% - 2px);
+  height: calc(100% - 4px);
+  margin-bottom: 3px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  border: 2px solid color-mix(in oklab, var(--color-primary) 50%, #000);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--color-primary) 50%, #000);
+  cursor: pointer;
+}
+.mg-gen:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-primary) 50%, #000);
+}
+.mg-gen-glyph {
+  font-size: 28px;
+  line-height: 1;
+}
+.mg-gen-lv {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 999px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+}
+.mg-gen.locked {
+  background: var(--ui-well);
+  border-color: var(--ui-edge);
+  box-shadow: none;
+  opacity: 0.7;
+}
+.mg-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  scale: 1.15;
+}
+
+.mg-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.mg-icon > .emblem {
+  position: absolute;
+  inset: 0;
+}
+.mg-glyph {
+  position: relative;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  filter: drop-shadow(0 0 1px var(--ui-edge));
+}
+/* 上の段は光らせる。図形そのものも段が上がるほど複雑になる（src/art/emblem.ts） */
+.mg-icon.rar-4 > .emblem {
+  filter: drop-shadow(0 0 4px hsl(var(--hue) 90% 62%));
+}
+.mg-icon.rar-5 > .emblem {
+  filter: drop-shadow(0 0 7px hsl(var(--hue) 95% 65%));
+}
+
+/* はじめて作った品。嬉しい瞬間なので大きく出す */
+.mg-new {
+  position: absolute;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 22px;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--color-base-100) 80%, transparent);
+  border: 2px solid var(--color-warning);
+  border-radius: var(--radius-box);
+  animation: rise 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.mg-new-tag {
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--color-warning);
+}
+
+.mg-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  margin-top: 10px;
+  padding: 6px 10px;
+}
+
+.mg-near-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
