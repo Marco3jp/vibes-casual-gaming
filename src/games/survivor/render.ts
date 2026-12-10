@@ -276,7 +276,7 @@ export function render(ctx: CanvasRenderingContext2D, w: World, vw: number, vh: 
       ctx.restore();
     }
   }
-  ctx.font = "bold 13px system-ui";
+  ctx.font = `bold 13px ${getComputedStyle(ctx.canvas).fontFamily}`;
   ctx.textAlign = "center";
   for (const f of w.fx) {
     if (f.kind !== "text") continue;

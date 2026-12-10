@@ -323,7 +323,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     }
   };
   return (
-    <div class="pz-play">
+    <div class="pz-play in-play">
       <div class="pz-hud">
         <div class={`pz-moves ${v && v.movesLeft <= 3 ? "low" : ""}`}>
           <small>のこり</small>

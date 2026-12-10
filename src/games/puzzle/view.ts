@@ -440,7 +440,7 @@ export class PuzzleView {
       ctx.arc(p.x * cell, p.y * cell, p.size * cell, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.font = `bold ${cell * 0.45}px system-ui`;
+    ctx.font = `bold ${cell * 0.45}px ${getComputedStyle(ctx.canvas).fontFamily}`;
     ctx.textAlign = "center";
     for (const f of this.floaters) {
       ctx.fillStyle = `rgba(255,255,255,${1 - f.t / 0.9})`;

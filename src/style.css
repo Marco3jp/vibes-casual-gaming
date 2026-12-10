@@ -3,13 +3,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+:root {
+  --font-base: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-ui: var(--font-base);
+  --font-play: var(--font-base);
+}
+
 html,
 body {
   margin: 0;
   min-height: 100%;
   background: var(--color-base-100);
   color: var(--color-base-content);
-  font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 15px;
   overscroll-behavior: none;
   user-select: none;
@@ -76,8 +82,58 @@ h3 {
   padding-bottom: 0;
 }
 
+/* 画面ごとのフォント。変数は App.tsx が .app に書く（src/ui/fonts.ts） */
+.app {
+  font-family: var(--font-ui);
+  font-synthesis-weight: var(--font-ui-synth, auto);
+}
+.in-play {
+  font-family: var(--font-play);
+  font-synthesis-weight: var(--font-play-synth, auto);
+}
+
 .topbar {
   padding-top: max(8px, env(safe-area-inset-top));
+  background: color-mix(in oklab, var(--color-base-200) 92%, transparent);
+  border-bottom: 2px solid var(--ui-edge);
+}
+
+/* 通貨の入れ物。アイコンを左にはみ出させ、ジェムは右に足すボタンを付ける */
+.capsule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px 0 26px;
+  margin-left: 12px;
+  border-radius: 999px;
+  background: var(--ui-edge);
+  border: 2px solid var(--ui-edge);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.capsule-icon {
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 24px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 0 var(--ui-edge));
+}
+.capsule-plus {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: -8px;
+  border-radius: 999px;
+  background: var(--ui-confirm);
+  color: var(--ui-confirm-fg);
+  border: 2px solid color-mix(in oklab, var(--ui-confirm) 58%, #000);
+  font-size: 15px;
+  line-height: 1;
 }
 
 /* 左上のアイコンから開くメニュー */
@@ -2756,4 +2812,173 @@ h3 {
   to {
     filter: hue-rotate(360deg);
   }
+}
+
+/* ---- ホーム ---- */
+
+/* ホームはゲームセンターの見立て。壁に宣伝、床に筐体が並ぶ。筐体の形と本体の色は全ゲームで共通にし、ゲームごとに変えるのは看板と画面の色だけ */
+.home {
+  min-height: calc(100dvh - 150px);
+}
+
+/* 壁の宣伝。商品ごとの色相の地に、アイコンの後ろから光の筋を出す */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 124px;
+  padding: 14px 16px 18px 12px;
+  overflow: hidden;
+  text-align: left;
+  background: oklch(38% 0.11 var(--hue));
+  border-color: oklch(17% 0.05 var(--hue));
+  --ui-edge: oklch(17% 0.05 var(--hue));
+}
+.banner-rays {
+  position: absolute;
+  left: 50px;
+  top: 50%;
+  width: 360px;
+  height: 360px;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(rgb(255 255 255 / 0.1) 0 9deg, transparent 9deg 22.5deg);
+  mask-image: radial-gradient(circle, #000 15%, transparent 60%);
+  pointer-events: none;
+}
+.banner-icon {
+  position: relative;
+  flex: none;
+}
+.banner-until {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ui-edge);
+}
+
+.quick .plate {
+  transition: translate 0.06s;
+}
+.quick:active .plate {
+  translate: 0 2px;
+}
+
+/* 筐体の列。下の帯が床 */
+.arcade-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(250px, 1fr);
+  gap: 8px;
+  margin: 4px -12px -20px;
+  padding: 0 12px 20px;
+  background: linear-gradient(to bottom, transparent calc(100% - 26px), var(--ui-edge) calc(100% - 26px));
+}
+
+.cabinet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 5px 5px 0;
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-box) var(--radius-box) var(--radius-selector) var(--radius-selector);
+  box-shadow: 0 var(--mat-ledge) 0 var(--ui-edge);
+  margin-bottom: var(--mat-ledge);
+  transition: translate 0.06s, box-shadow 0.06s;
+}
+.cabinet:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+
+/* 看板。ゲームの主の色で塗り、名前は幅に収まる大きさにする */
+.cab-marquee {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: calc(var(--radius-box) - 5px) calc(var(--radius-box) - 5px) 2px 2px;
+  background: var(--color-primary);
+  border: 2px solid var(--ui-edge);
+  --ui-edge: color-mix(in oklab, var(--color-primary) 40%, #000);
+}
+.cab-marquee > span {
+  font-size: min(15px, calc(100cqi / 8.6));
+  font-weight: 900;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+/* 画面。ゲームの地の色に走査線を重ねる */
+.cab-screen {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  padding: 22px 6px 14px;
+  border: 3px solid var(--ui-edge);
+  border-radius: 6px;
+  text-align: center;
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px);
+}
+.cab-icon {
+  margin-top: auto;
+  font-size: 60px;
+  line-height: 1;
+}
+.cab-status {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ui-muted);
+  margin-bottom: auto;
+}
+.cab-play {
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* 操作盤。レバーとボタンは飾り。押すのは筐体全体 */
+.cab-panel {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  margin: 6px -5px 0;
+  border-top: 2px solid var(--ui-edge);
+  background: var(--color-base-200);
+  border-radius: 0 0 var(--radius-selector) var(--radius-selector);
+}
+.cab-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+}
+.cab-stick {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  border: 2px solid color-mix(in oklab, var(--color-secondary) 50%, #000);
+  margin-right: 6px;
+}
+.cab-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  border: 2px solid color-mix(in oklab, var(--color-primary) 50%, #000);
+  box-shadow: 0 2px 0 color-mix(in oklab, var(--color-primary) 50%, #000);
 }

@@ -31,7 +31,8 @@ export interface SaveData {
   boostUntil: number;
   tutorialDone: boolean;
   games: Partial<Record<GameId, unknown>>;
-  settings: { sound: boolean; vibrate: boolean };
+  /** fonts は画面ごとに選んだフォント（Google Fonts のファミリー名）。キーは src/ui/fonts.ts の FontSlot */
+  settings: { sound: boolean; vibrate: boolean; fonts?: Record<string, string> };
 }
 
 export const SAVE_KEY = "pocket-arcade-save-v1";
