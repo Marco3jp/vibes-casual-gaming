@@ -7,6 +7,7 @@ import { S, commit, useSave } from "../core/store";
 import { closeModal, openModal, Sheet } from "./modal";
 import { openRoulette } from "./popups";
 import { Btn, Tabs } from "./kit";
+import { Slot } from "./widgets";
 
 function builtinUses(d: ItemDef): { label: string; run: () => void }[] {
   if (d.id === "acct:lucky") return [{ label: "ルーレットをまわす", run: openRoulette }];
@@ -66,10 +67,8 @@ export function Inventory() {
         {items.map((d) => {
           const n = s.inv[d.id] ?? 0;
           return (
-            <button class={`flex flex-col items-center gap-1 rounded-box bg-surface px-1 py-2.5 ${n === 0 ? "opacity-40" : ""}`} onClick={() => openItem(d)}>
-              <Icon icon={d.icon} size={40} />
-              <div class={`text-sm font-black tabular-nums ${d.id === YEN ? "text-yen" : ""}`}>{d.id === YEN ? fmtYen(n) : fmtNum(n)}</div>
-              <div class="line-clamp-2 text-[11px] leading-tight text-muted">{d.name}</div>
+            <button class={n === 0 ? "opacity-40" : ""} onClick={() => openItem(d)}>
+              <Slot icon={d.icon} count={d.id === YEN ? fmtYen(n) : fmtNum(n)} label={d.name} yen={d.id === YEN} />
             </button>
           );
         })}

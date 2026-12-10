@@ -2,7 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { Icon } from "../art/Art";
 import { play, vibrate } from "../core/audio";
 import { DAILY_ALL_BONUS, LOGIN_BONUS, ROULETTE, VIP_THRESHOLDS, WELCOME_GIFT, WEEKLY_ALL_BONUS, vipLevel, vipPerkLines } from "../content/common";
-import { count, grant, rewardLabel, sfx } from "../core/economy";
+import { count, grant, sfx } from "../core/economy";
 import { GEM, YEN, fmtNum, fmtYen, item, type Reward } from "../core/items";
 import { claimLogin, claimVipGift, freeSpinsLeft, giveRoulette, spinRoulette, vip } from "../core/progress";
 import { PRODUCTS, buy, firstBonusAvailable, offerActive, product, remaining, type Product } from "../core/shop";
@@ -13,7 +13,7 @@ import { confetti, moneyRain } from "./fx";
 import { Sheet, closeModal, openModal } from "./modal";
 import { current, go } from "./router";
 import { Btn, List, Row } from "./kit";
-import { Countdown, Ratio, RewardRow } from "./widgets";
+import { Countdown, Ratio, RewardRow, Slot } from "./widgets";
 
 const yenIn = (rs: Reward[]) => rs.filter((r) => r.item === YEN).reduce((a, r) => a + r.n, 0);
 const gemIn = (rs: Reward[]) => rs.filter((r) => r.item === GEM).reduce((a, r) => a + r.n, 0);
@@ -122,7 +122,7 @@ export function showLevelUp(level: number, rewards: Reward[]) {
 function ProductBig({ p, onBought }: { p: Product; onBought: () => void }) {
   const until = offerActive(p);
   return (
-    <div class="relative flex flex-col gap-3 rounded-box bg-surface p-4 pt-8">
+    <div class="panel relative flex flex-col gap-3 p-4 pt-8">
       {p.tag && <div class="ribbon">{p.tag}</div>}
       <Ratio ratio={p.ratio} />
       <div class="flex items-center gap-3">
@@ -165,7 +165,25 @@ function ConfirmBuy({ p, close }: { p: Product; close: () => void }) {
   const wallet = s.inv[YEN] ?? 0;
   const contents = [...p.contents, ...(firstBonusAvailable(p) ? p.firstBonus! : [])];
   return (
-    <Sheet title="購入の確認" onClose={close}>
+    <Sheet
+      title="購入の確認"
+      onClose={close}
+      foot={
+        <>
+          <div class="flex justify-between text-sm tabular-nums">
+            <span>
+              ウォレット残高 <b class="text-yen">{fmtYen(wallet)}</b>
+            </span>
+            <span>
+              購入後 <b class={wallet < p.price ? "text-bad" : "text-yen"}>{fmtYen(wallet - p.price)}</b>
+            </span>
+          </div>
+          <Btn act={p.price === 0 ? "confirm" : "buyYen"} tone="main" onClick={() => buy(p.id) && close()}>
+            {p.price === 0 ? "受け取る" : `${fmtYen(p.price)} で購入する`}
+          </Btn>
+        </>
+      }
+    >
       <div class="relative flex flex-col items-center gap-1 pb-2 text-center">
         <Icon icon={p.icon} size={56} />
         <div class="text-lg font-black">{p.name}</div>
@@ -173,25 +191,12 @@ function ConfirmBuy({ p, close }: { p: Product; close: () => void }) {
         <Ratio ratio={p.ratio} />
       </div>
       {contents.length > 0 && (
-        <List class="mb-3">
+        <div class="grid grid-cols-4 gap-x-2 gap-y-3">
           {contents.map((r) => (
-            <Row class="py-1.5 text-sm" icon={<Icon icon={item(r.item).icon} size={22} />}>
-              {rewardLabel(r)}
-            </Row>
+            <Slot icon={item(r.item).icon} size={32} count={r.item === YEN ? fmtYen(r.n) : `×${fmtNum(r.n)}`} yen={r.item === YEN} label={item(r.item).name} />
           ))}
-        </List>
+        </div>
       )}
-      <div class="mb-3 flex justify-between text-sm tabular-nums">
-        <span>
-          ウォレット残高 <b class="text-yen">{fmtYen(wallet)}</b>
-        </span>
-        <span>
-          購入後 <b class={wallet < p.price ? "text-bad" : "text-yen"}>{fmtYen(wallet - p.price)}</b>
-        </span>
-      </div>
-      <Btn act={p.price === 0 ? "confirm" : "buyYen"} tone="main" onClick={() => buy(p.id) && close()}>
-        {p.price === 0 ? "受け取る" : `${fmtYen(p.price)} で購入する`}
-      </Btn>
     </Sheet>
   );
 }
@@ -223,7 +228,7 @@ export function showShortage(itemId: string, need: number) {
         </p>
         <div class="mb-3 grid grid-cols-2 gap-2">
           {packs.map((p) => (
-            <button class="relative flex flex-col items-center gap-1 rounded-box bg-surface px-2 pt-6 pb-3" onClick={() => buy(p.id) && closeModal(id)}>
+            <button class="panel relative flex flex-col items-center gap-1 px-2 pt-6 pb-3" onClick={() => buy(p.id) && closeModal(id)}>
               {firstBonusAvailable(p) && <span class="ribbon">初回2倍</span>}
               <Icon icon="💎" size={30} />
               <b class="text-sm">{p.name}</b>
@@ -376,16 +381,20 @@ function VipSheet() {
       )}
       <List>
         {VIP_THRESHOLDS.map((t, i) => (
-          <Row
-            class={i === lv ? "rounded-field bg-base-content/8 px-2" : i < lv ? "opacity-50" : ""}
-            icon={<span class={`text-sm font-black ${i === lv ? "text-yen" : ""}`}>VIP{i}</span>}
-          >
-            <div class="text-xs text-muted tabular-nums">{fmtYen(t)}〜</div>
-            <ul class="m-0 list-none p-0 text-sm">
-              {vipPerkLines(i).map((l) => (
-                <li>{l}</li>
-              ))}
-            </ul>
+          <Row class={i < lv ? "opacity-50" : ""}>
+            <div class="flex items-start gap-3">
+              <span class={`well flex-none px-2 py-0.5 text-sm font-black tabular-nums ${i === lv ? "text-yen" : ""}`} style={i === lv ? { borderColor: "var(--ui-yen)" } : undefined}>
+                VIP{i}
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs text-muted tabular-nums">{fmtYen(t)}〜</div>
+                <ul class="m-0 list-none p-0 text-sm">
+                  {vipPerkLines(i).map((l) => (
+                    <li>{l}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Row>
         ))}
       </List>
