@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import { addComment, comments, countVisit, lastName, recentComments, removeComment, SITE } from "./local";
 import { FRONT, Footnotes, L, fmtDate, href, leaf, resetNotes, type WikiPage } from "./parts";
 import { MenuBar } from "./menu";
-import { PAGES, pageByName } from "./pages";
+import { GAME_WIKIS, PAGES, pageByName } from "./pages";
 
 const SITE_NAME = "ポケットアーケード攻略wiki";
 const GAME_URL = import.meta.env.BASE_URL;
@@ -52,7 +52,7 @@ function Header({ title, name }: { title: string; name?: string }) {
         <span class="logo-mark">🎮</span>
         <span class="logo-text">
           {SITE_NAME}
-          <small>プリズムポップ・ネオンサバイバー・星紋のアルカナの攻略情報まとめ</small>
+          <small>{GAME_WIKIS.map((g) => g.name).join("・")}の攻略情報まとめ</small>
         </span>
       </a>
       <h1 class="title">{title}</h1>
