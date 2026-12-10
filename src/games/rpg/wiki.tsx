@@ -1,5 +1,4 @@
 // 星紋のアルカナの攻略wikiのページ。数字は data.ts・battle.ts の定義と生成したキャラ・ステージの表から出す
-import dungeonsData from "../../data/rpg-dungeons.json";
 import heroesData from "../../data/rpg-heroes.json";
 import monstersData from "../../data/rpg-monsters.json";
 import stagesData from "../../data/rpg-stages.json";
@@ -7,30 +6,34 @@ import shopData from "../../data/shop.json";
 import { Emblem } from "../../art/Art";
 import { RARITY_COLORS } from "../../art/emblem";
 import { vipPerks, VIP_THRESHOLDS } from "../../content/common";
-import { DRINK_FARM_H, GEM, type Reward } from "../../core/items";
+import { DRINK_FARM_H, GEM } from "../../core/items";
 import type { Product } from "../../core/shop";
 import { RESET_HOUR, fmtCountdown, msToNextWeek } from "../../core/time";
 import { Bad, Caution, Contents, Good, H2, H3, InfoBox, ItemText, L, Note, Red, Rewards, Small, Table, num, pct, fmtDate, type GameWiki, type ItemSource, type WikiPage } from "../../wiki/parts";
 import { BATTLE } from "./battle";
 import {
-  CHAPTER_CLEAR_GEMS, DUNGEON_PER_DAY, DUPE_BONUS, DUST_SHOP, FARM_GEMS_PER_HOUR, FARM_PER_HOUR, IDLE_CAP_H, MAX_DUPES, MAX_RANK, PASSIVE_INFO, PULL_GEMS, ROLE_INFO, SWEEP_FARM_MIN,
-  elemMul, expNeed, gachaRuleLines, goldNeed, heroStats, levelCap, powerOf, rankCost,
+  ASC_UPGRADES, ASCEND, AWAKEN_STEP, CRAFT_ORE, CRAFT_RATES, DUNGEON_PER_DAY, DUNGEON_STEP, DUPE_BONUS, DUST_SHOP, ELEM, GEAR_MAX_LV, GEAR_SLOTS, GEAR_SLOT_INFO, GEM_DROP, IDLE_CAP_H,
+  KILL_GOLD, LEVEL, MAX_DUPES, MAX_RANK, PASSIVE_INFO, PULL_GEMS, RARITY_MUL, ROLE_INFO, SKILL_MAX, SKILL_STEP, SWEEP_FARM_MIN,
+  ascendStones, awakenCost, elemMul, fmtBig, gachaRuleLines, gearUpCost, gearValue, heroStats, killGold, levelCost, levelMul, powerOf, skillCost,
   type HeroDef, type MonsterDef, type Role, type StageDef,
 } from "./data";
-import { DUNGEONS } from "./gen";
+import { DUNGEONS, STAGES_PER_CHAPTER, dungeonStage, stageAt, type StageTune } from "./gen";
 import { heroSpec } from "./HeroCard";
+import { FARM_BACK, RETRY_EVERY, RETRY_POWER } from "./idle";
 import { GAME_INFO } from "./info";
-import { ELEMENTS, ELEMENT_INFO, EXP_VALUE, RP, type Element } from "./items";
+import { ELEMENTS, ELEMENT_INFO, RP, type Element } from "./items";
 import { pickupFoursOf, pickupHeroOf } from "./pickup";
 
 const HEROES = heroesData as HeroDef[];
 const MONSTERS = monstersData as MonsterDef[];
 const CHAPTERS = (stagesData as { chapters: { name: string; element: Element }[] }).chapters;
-const STAGES = (stagesData as unknown as { stages: StageDef[] }).stages;
-const DUNGEON_STAGES = dungeonsData as unknown as StageDef[];
+const TUNE = (stagesData as { tune: StageTune }).tune;
+/** 1巡目の10章ぶん。11章からは同じ景色を強くなった敵で回る */
+const STAGES: StageDef[] = Array.from({ length: CHAPTERS.length * STAGES_PER_CHAPTER }, (_, i) => stageAt(i + 1, TUNE));
 const PRODUCTS = (shopData.products as Product[]).filter((p) => p.game === "rpg");
 const ROLES = Object.keys(ROLE_INFO) as Role[];
-const MAX_LV = levelCap(MAX_RANK);
+/** 強さを比べるときの目安のレベル */
+const REF_LV = 100;
 
 const G = GAME_INFO.name;
 const P = {
@@ -43,6 +46,7 @@ const P = {
   summon: `${G}/召喚`,
   grow: `${G}/育成`,
   adventure: `${G}/冒険とファーム`,
+  ascend: `${G}/転生`,
   list: `${G}/ステージ一覧`,
   chapter: (n: number) => `${G}/第${n}章`,
   dungeon: `${G}/ダンジョン`,
@@ -58,17 +62,13 @@ const El = ({ e }: { e: Element }) => (
 const Stars = ({ n }: { n: number }) => <span style={{ color: RARITY_COLORS[n] }}>{"★".repeat(n)}</span>;
 const HeroLink = ({ h }: { h: HeroDef }) => <L to={P.hero(h)}>{h.name}</L>;
 const strongVs = (def: Element) => ELEMENTS.filter((a) => elemMul(a, def) > 1);
-const maxPower = (h: HeroDef, dupes = 0) => powerOf(heroStats(h, MAX_LV, MAX_RANK, dupes), h.rarity);
+const maxPower = (h: HeroDef, dupes = 0) => powerOf(heroStats(h, REF_LV, MAX_RANK, dupes), h.rarity);
 const monster = (id: string) => MONSTERS.find((m) => m.id === id)!;
 
 /** 今週のピックアップ。トップページのお知らせにも使う */
 export function pickupNow() {
   const hero = pickupHeroOf(HEROES);
   return { hero, page: P.hero(hero), label: `${ELEMENT_INFO[hero.element].icon}${hero.title}・★5` };
-}
-
-function farmPerHour(s: StageDef): Reward[] {
-  return [...s.rewards.map((r) => ({ item: r.item, n: r.n * FARM_PER_HOUR })), { item: GEM, n: FARM_GEMS_PER_HOUR }];
 }
 
 // ---- ページ ----
@@ -82,15 +82,15 @@ function Top() {
         rows={[
           ["ジャンル", `ガチャとキャラ育成のオートバトルRPG（${GAME_INFO.genre}）`],
           ["キャラ", `${HEROES.length}人（★5 ${HEROES.filter((h) => h.rarity === 5).length}・★4 ${HEROES.filter((h) => h.rarity === 4).length}・★3 ${HEROES.filter((h) => h.rarity === 3).length}）`],
-          ["ステージ", `${CHAPTERS.length}章 × ${STAGES.length / CHAPTERS.length}ステージ`],
+          ["ステージ", `終わりなし（1章 ${STAGES_PER_CHAPTER}ステージ、${CHAPTERS.length}章の景色を繰り返す）`],
           ["今週のピックアップ", <HeroLink h={pick.hero} />],
         ]}
       />
-      <p>{GAME_INFO.tagline}。5人のパーティを組み、自動で戦うバトルで章を進めます。負けたステージの手前でファーム（放置）して育て、また挑みます。</p>
+      <p>{GAME_INFO.tagline}。闘技場ではいつも戦闘が流れていて、敵を倒すとゴールドが手に入ります。ゴールドでキャラのレベルを上げて先へ進み、進めなくなったら<L to={P.ascend}>転生</L>して強くなってやり直します。</p>
       <Contents />
       <H2>ページ</H2>
       <ul class="list1">
-        {[P.battle, P.elements, P.roles, P.heroes, P.summon, P.grow, P.adventure, P.list, P.dungeon, P.monsters].map((p) => (
+        {[P.battle, P.elements, P.roles, P.heroes, P.summon, P.grow, P.adventure, P.ascend, P.list, P.dungeon, P.monsters].map((p) => (
           <li>
             <L to={p} />
           </li>
@@ -98,27 +98,30 @@ function Top() {
       </ul>
       <H2>序盤の進め方</H2>
       <ol class="list1">
-        <li>最初にもらえる★3の5人で第1章を進める（想定レベルまで育てればほぼ勝てる）</li>
+        <li>最初にもらえる★3の5人で第1章を進める。ゴールドが貯まったら闘技場の下のボタンでレベルを上げる</li>
         <li>
           ジェムが貯まったら<L to={P.summon}>10連</L>。はじめての10連は★5が1人確定
         </li>
         <li>
-          負けたら<L to={P.adventure}>ファーム</L>の報酬と<L to={P.dungeon}>ダンジョン</L>で育ててから挑み直す
+          負けると<L to={P.adventure}>ファーム</L>に切り替わる。ファームで稼いだゴールドでレベルを上げると、自動で挑み直す
         </li>
         <li>
           章ごとに敵の属性が決まっているので、<L to={P.elements}>有利な属性</L>のキャラを入れると楽になる
         </li>
+        <li>
+          ステージ{ASCEND.unlock}を倒したら<L to={P.ascend}>転生</L>できる。進みが遅くなってきたら転生して、星紋石で強化する
+        </li>
       </ol>
       <H2>最大戦力ランキング</H2>
       <p>
-        Lv{MAX_LV}・限界突破{MAX_RANK}・凸なしのときの戦力です（全員は<L to={P.heroes} />）。
+        Lv{REF_LV}・覚醒{MAX_RANK}・凸なし・装備なしのときの戦力です（全員は<L to={P.heroes} />）。
       </p>
       <Table
         head={["順位", "キャラ", "属性", "役割", "最大戦力"]}
         rows={[...HEROES]
           .sort((a, b) => maxPower(b) - maxPower(a))
           .slice(0, 10)
-          .map((h, i) => [i + 1, <><Stars n={h.rarity} /> <HeroLink h={h} /></>, <El e={h.element} />, ROLE_INFO[h.role].name, num(maxPower(h))])}
+          .map((h, i) => [i + 1, <><Stars n={h.rarity} /> <HeroLink h={h} /></>, <El e={h.element} />, ROLE_INFO[h.role].name, fmtBig(maxPower(h))])}
         align={["c", "l", "c", "c", "r"]}
       />
     </>
@@ -165,7 +168,9 @@ function Battle() {
       <H2>狙われやすさ</H2>
       <p>ふつうの攻撃は、前の2人とタンクが狙われやすくなっています。タンクが挑発しているあいだは、そのタンクだけが狙われます。</p>
       <H2>戦力</H2>
-      <p>キャラの強さの目安で、HP・攻撃・防御・素早さから計算します。★が高いほど少し上がります。ステージの推奨戦力は、そのステージを想定したチームの戦力の合計です。</p>
+      <p>キャラの強さの目安で、HP・攻撃・防御・素早さから計算します。★が高いほど少し上がります。ステージの推奨戦力は、レベルがステージの番号くらいの★5・★4・★4・★3・★3のチームの戦力の合計です。</p>
+      <H2>見ているだけ</H2>
+      <p>戦闘はいつも自動で流れます。スキップや倍速はありません。敵を倒すたびにゴールドが手に入るので、流れている時間がそのまま稼ぎになります。</p>
     </>
   );
 }
@@ -174,7 +179,7 @@ function Elements() {
   return (
     <>
       <p>
-        炎→風→地→水→炎 の順に有利（攻撃が {elemMul("fire", "wind")}倍）、逆向きは不利（{elemMul("wind", "fire")}倍）です。光と闇はお互いに{elemMul("light", "dark")}倍です。
+        炎→風→地→水→炎 の順に有利（攻撃が {ELEM.strong}倍）、逆向きは不利（{ELEM.weak}倍）です。光と闇はお互いに{ELEM.strong}倍です。有利な属性でそろえると、レベル5つぶんくらい楽になります<Note>ステージに釣り合うチームで、勝率が5割になる戦力を比べた値です（npm run balance）。光と闇の章では、有利も不利も相手から同じだけ受けるので差が出ません</Note>。
       </p>
       <Contents />
       <H2>相性表</H2>
@@ -196,7 +201,7 @@ function Elements() {
       <Table
         head={["章", "敵の属性", "有利な属性", "持っておきたい★5"]}
         rows={CHAPTERS.map((c, i) => {
-          const good = strongVs(c.element);
+          const good = strongVs(c.element).filter((e) => elemMul(c.element, e) <= 1);
           return [
             <L to={P.chapter(i + 1)}>{`第${i + 1}章 ${c.name}`}</L>,
             <El e={c.element} />,
@@ -255,10 +260,10 @@ function HeroList() {
   return (
     <>
       <p>
-        全{HEROES.length}人。見出しを押すと並べ替えられます。能力値は Lv1、最大戦力は Lv{MAX_LV}・限界突破{MAX_RANK}・凸なしの値です。
+        全{HEROES.length}人。見出しを押すと並べ替えられます。能力値は Lv1、Lv{REF_LV}の戦力は覚醒{MAX_RANK}・凸なし・装備なしの値です。
       </p>
       <Table
-        head={["", "★", "名前", "属性", "役割", "HP", "攻撃", "防御", "素早さ", "最大戦力", "必殺技"]}
+        head={["", "★", "名前", "属性", "役割", "HP", "攻撃", "防御", "素早さ", `Lv${REF_LV}の戦力`, "必殺技"]}
         rows={rows.map((h) => [
           <Emblem spec={heroSpec(h)} size={32} animate={false} />,
           <Stars n={h.rarity} />,
@@ -273,7 +278,7 @@ function HeroList() {
           heroStats(h, 1, 0, 0).atk,
           heroStats(h, 1, 0, 0).def,
           heroStats(h, 1, 0, 0).spd,
-          num(maxPower(h)),
+          fmtBig(maxPower(h)),
           h.skill.name,
         ])}
         sort={rows.map((h) => {
@@ -289,9 +294,10 @@ function HeroList() {
 function Hero({ h }: { h: HeroDef }) {
   const levels: [number, number][] = [
     [1, 0],
-    [levelCap(0), 0],
-    [levelCap(2), 2],
-    [MAX_LV, MAX_RANK],
+    [25, 0],
+    [50, 0],
+    [REF_LV, 0],
+    [REF_LV, MAX_RANK],
   ];
   const good = CHAPTERS.flatMap((c, i) => (elemMul(h.element, c.element) > 1 ? [i + 1] : []));
   const bad = CHAPTERS.flatMap((c, i) => (elemMul(c.element, h.element) > 1 ? [i + 1] : []));
@@ -332,19 +338,22 @@ function Hero({ h }: { h: HeroDef }) {
       )}
       <H3>能力値</H3>
       <Table
-        head={["Lv", "限界突破", "HP", "攻撃", "防御", "素早さ", "戦力"]}
+        head={["Lv", "覚醒", "HP", "攻撃", "防御", "素早さ", "戦力"]}
         rows={[
           ...levels.map(([lv, rank]) => {
             const s = heroStats(h, lv, rank, 0);
-            return [lv, rank, num(s.hp), num(s.atk), num(s.def), s.spd, num(powerOf(s, h.rarity))];
+            return [lv, rank, fmtBig(s.hp), fmtBig(s.atk), fmtBig(s.def), s.spd, fmtBig(powerOf(s, h.rarity))];
           }),
           (() => {
-            const s = heroStats(h, MAX_LV, MAX_RANK, MAX_DUPES);
-            return [`${MAX_LV}（${MAX_DUPES}凸）`, MAX_RANK, num(s.hp), num(s.atk), num(s.def), s.spd, num(powerOf(s, h.rarity))];
+            const s = heroStats(h, REF_LV, MAX_RANK, MAX_DUPES);
+            return [`${REF_LV}（${MAX_DUPES}凸）`, MAX_RANK, fmtBig(s.hp), fmtBig(s.atk), fmtBig(s.def), s.spd, fmtBig(powerOf(s, h.rarity))];
           })(),
         ]}
         align={["c", "c", "r", "r", "r", "r", "r"]}
       />
+      <p>
+        <Small>レベルは転生で戻ります。覚醒・凸・スキル・装備は残ります。</Small>
+      </p>
       <H3>使いどころ</H3>
       <ul class="list1">
         <li>
@@ -437,37 +446,61 @@ function Summon() {
 }
 
 function Grow() {
-  const marks = [10, 20, 30, 40, 50, 60, 70].filter((l) => l <= MAX_LV);
-  const cum = (to: number, f: (l: number) => number) => Array.from({ length: to - 1 }, (_, i) => f(i + 1)).reduce((a, b) => a + b, 0);
+  const marks = [1, 10, 24, 25, 50, 75, 100, 150, 200];
+  const cum = (lv: number) => (lv <= 1 ? 0 : levelCost(1, lv - 1));
   return (
     <>
       <Contents />
-      <H2>レベル</H2>
+      <H2>レベル（ゴールド）</H2>
       <p>
-        経験値アイテムとゴールドでレベルを上げます。上限は限界突破で上がり、最大はLv{MAX_LV}です。
+        ゴールドだけで上げます。闘技場の下のボタンか、キャラのページで上げられます（×1・×10・×25・最大を切り替えられる。×10と×25は次の10・25の倍数のレベルまで）。1レベルごとに能力が×{LEVEL.grow}、{LEVEL.milestone}の倍数のレベル（節目）でさらに×{LEVEL.milestoneMul}になります。レベルは<L to={P.ascend}>転生</L>すると戻ります。
       </p>
       <Table
-        head={["経験値アイテム", "経験値"]}
-        rows={Object.entries(EXP_VALUE).map(([id, v]) => [<ItemText r={{ item: id, n: 1 }} />, num(v)])}
-        align={["l", "r"]}
+        head={["Lv", "能力の倍率", "次のLvまで", "Lv1からの合計"]}
+        rows={marks.map((l) => [l, `×${fmtBig(levelMul(l))}`, fmtBig(levelCost(l)), fmtBig(cum(l))])}
+        align={["c", "r", "r", "r"]}
       />
+      <H2>覚醒（結晶）</H2>
+      <p>
+        キャラの属性の結晶で上げます。1段ごとに能力 +{pct(AWAKEN_STEP)}・素早さ +2、最大{MAX_RANK}段。転生しても残ります。結晶は<L to={P.dungeon}>結晶の祭壇</L>とステージの初回クリアで手に入ります。
+      </p>
       <Table
-        head={["Lv", "次のLvまでの経験値", "次のLvまでのゴールド", "Lv1からの経験値の合計", "Lv1からのゴールドの合計"]}
-        rows={marks.map((l) => [l, num(expNeed(l)), num(goldNeed(l)), num(cum(l, expNeed)), num(cum(l, goldNeed))])}
+        head={["覚醒", "能力", "要るもの（炎の例）"]}
+        rows={Array.from({ length: MAX_RANK }, (_, r) => [`${r}→${r + 1}`, `×${1 + AWAKEN_STEP * (r + 1)}`, <Rewards list={awakenCost(r, "fire")} />])}
+        align={["c", "r", "l"]}
+      />
+      <H2>スキル（スキルの書）</H2>
+      <p>
+        必殺技の効果がスキルレベル1つごとに +{pct(SKILL_STEP)}、最大Lv{SKILL_MAX}。転生しても残ります。スキルの書は<L to={P.dungeon}>知恵の書庫</L>で手に入ります。
+      </p>
+      <Table
+        head={["スキルLv", "必殺技の効果", "要るスキルの書"]}
+        rows={Array.from({ length: SKILL_MAX - 1 }, (_, i) => [`${i + 1}→${i + 2}`, `×${(1 + SKILL_STEP * (i + 1)).toFixed(2)}`, skillCost(i + 1)])}
+        align={["c", "r", "r"]}
+      />
+      <H2>装備（鉱石）</H2>
+      <p>
+        鉱石{CRAFT_ORE}個で、武器・防具・護符のどれかを作ります。1人に1つずつ着けられ、転生しても残ります。強化は+{GEAR_MAX_LV}まで。鉱石は<L to={P.dungeon}>鉱石の坑道</L>とボスの初回クリアで手に入ります。
+      </p>
+      <ul class="list1">
+        {GEAR_SLOTS.map((g) => (
+          <li>
+            {GEAR_SLOT_INFO[g].icon} {GEAR_SLOT_INFO[g].name}：{GEAR_SLOT_INFO[g].desc}が上がる{g === "charm" && "（武器・防具の半分）"}
+          </li>
+        ))}
+      </ul>
+      <Table
+        head={["レア度", "作ったときの確率", "+0の効果", `+${GEAR_MAX_LV}の効果`, `+${GEAR_MAX_LV}までの鉱石`]}
+        rows={CRAFT_RATES.map((r, k) => {
+          const rarity = k + 1;
+          const total = Array.from({ length: GEAR_MAX_LV }, (_, l) => gearUpCost({ rarity, lv: l })).reduce((a, b) => a + b, 0);
+          return [<span style={{ color: RARITY_COLORS[rarity] }}>{"★".repeat(rarity)}</span>, pct(r), `+${pct(gearValue({ rarity, lv: 0, slot: "weapon" }))}`, `+${pct(gearValue({ rarity, lv: GEAR_MAX_LV, slot: "weapon" }))}`, num(total)];
+        })}
         align={["c", "r", "r", "r", "r"]}
-      />
-      <H2>限界突破</H2>
-      <p>
-        レベルが上限に届いたら、属性ごとの結晶とゴールドで限界突破します。限界突破1回ごとに素早さも少し上がります。
-      </p>
-      <Table
-        head={["限界突破", "上限Lv", "要るもの（炎の例）"]}
-        rows={Array.from({ length: MAX_RANK }, (_, r) => [`${r}→${r + 1}`, `${levelCap(r)}→${levelCap(r + 1)}`, <Rewards list={rankCost(r, "fire")} />])}
-        align={["c", "c", "l"]}
       />
       <H2>凸（重なり）</H2>
       <p>
-        同じキャラを召喚すると凸になり、1つにつき能力値が +{pct(DUPE_BONUS)}。最大{MAX_DUPES}凸で、それ以上は星屑に変わります。
+        同じキャラを召喚すると凸になり、1つにつき能力値が +{pct(DUPE_BONUS)}。最大{MAX_DUPES}凸で、それ以上は星屑に変わります。★ごとの能力の差は ★4 が×{RARITY_MUL[4]}、★5 が×{RARITY_MUL[5]}（★3 と比べて）です。
       </p>
     </>
   );
@@ -480,67 +513,95 @@ function Adventure() {
       <Contents />
       <H2>冒険</H2>
       <ul class="list1">
-        <li>パーティは自動で次のステージに挑み、勝つと先へ進みます</li>
-        <li>負けるとそのステージで足止めされ、倒せた中でいちばん先のステージでファームします</li>
-        <li>育成や編成で、足止めされたときより戦力が上がると自動で1回挑み直します。「挑む」ボタンでいつでも挑めます</li>
+        <li>闘技場ではいつも戦闘が流れていて、勝つと次のステージへ進みます</li>
         <li>
-          章の最後のステージ（ボス）を初めて倒すと、ジェム{CHAPTER_CLEAR_GEMS}と <ItemText r={{ item: RP.ticket, n: 1 }} /> が足されます
+          負けると、倒したいちばん先のステージから{FARM_BACK}つ戻ったステージでファームします。ファームでも負けるときは、勝てるところまでさらに戻ります
+        </li>
+        <li>
+          戦力が負けたときの{RETRY_POWER}倍を超えるか、ファームを{RETRY_EVERY}回するたびに、自動で挑み直します
+        </li>
+        <li>
+          ステージを初めて倒すとジェムと結晶。章の最後（ボス）を初めて倒すと、さらに <ItemText r={{ item: RP.ticket, n: 1 }} />・スキルの書・鉱石が足されます。転生したあとに同じステージを倒しても、初回の報酬は出ません
         </li>
       </ul>
-      <H2>ファーム（放置報酬）</H2>
-      <ul class="list1">
-        <li>
-          ファーム中のステージの報酬が、1時間に{FARM_PER_HOUR}戦ぶんたまります。ジェムも1時間に{FARM_GEMS_PER_HOUR}個
-        </li>
-        <li>
-          たまるのは最大{IDLE_CAP_H}時間ぶん（VIP{vipFirst}から伸びる）
-        </li>
-        <li>
-          <ItemText r={{ item: "acct:drink", n: 1 }} /> でファーム{DRINK_FARM_H}時間ぶん、<ItemText r={{ item: RP.sweep, n: 1 }} /> で{SWEEP_FARM_MIN}分ぶんをすぐ受け取れます
-        </li>
-      </ul>
+      <H2>敵を倒すとゴールド</H2>
       <p>
-        ファームの報酬はステージが先なほど多くなります。1時間あたりの量は<L to={P.list}>章ごとのページ</L>にあります。
+        敵1体のゴールドは {KILL_GOLD.base} × {KILL_GOLD.grow}^(ステージ−1)、ボスは{KILL_GOLD.bossMul}倍。<L to={P.ascend}>黄金の星紋</L>で増えます。ジェムも1体につき{pct(GEM_DROP)}の確率で出ます。
       </p>
-      <Caution>画面を開いたままにしていても、ファームの戦闘そのものからは報酬は出ません。報酬は時間で数えています。</Caution>
+      <Table head={["ステージ", "敵1体", "ボス"]} rows={[1, 10, 25, 50, 100, 150, 200].map((s) => [s, fmtBig(killGold(s)), fmtBig(killGold(s, true))])} align={["c", "r", "r"]} />
+      <H2>留守のあいだ</H2>
+      <ul class="list1">
+        <li>闘技場を開いていないあいだも、ファームのステージを流していたものとして、倒せた数のゴールドとジェムがたまります。次に闘技場を開いたときに受け取ります</li>
+        <li>倒せる数は、今のパーティでファームのステージを何回か戦わせて、1戦の時間と倒した数から出します。強くなるほど速く倒せるので、たまる量も増えます</li>
+        <li>
+          たまるのは最大{IDLE_CAP_H}時間ぶん（VIP{vipFirst}と時の星紋で伸びる）
+        </li>
+        <li>
+          <ItemText r={{ item: "acct:drink", n: 1 }} /> でファーム{DRINK_FARM_H}時間ぶん、<ItemText r={{ item: RP.sweep, n: 1 }} /> で{SWEEP_FARM_MIN}分ぶんのゴールドをすぐ受け取れます
+        </li>
+      </ul>
+      <Caution>冒険のタブから離れているあいだは、闘技場の戦闘は止まり、留守と同じ数え方になります。</Caution>
+    </>
+  );
+}
+
+function Ascend() {
+  return (
+    <>
+      <Contents />
+      <H2>転生とは</H2>
+      <p>
+        ステージ{ASCEND.unlock}を倒すと転生できます。転生すると、今回のステージ・全キャラのレベル・ゴールドが最初に戻り、今回いちばん先まで倒したステージに応じた <ItemText r={{ item: RP.sigil, n: 1 }} /> をもらえます。キャラ・凸・覚醒・スキル・装備・転生の強化は残ります。
+      </p>
+      <Table head={["倒したステージ", "星紋石"]} rows={[40, 60, 80, 100, 120, 150, 200, 250].map((s) => [s, num(ascendStones(s))])} align={["c", "r"]} />
+      <p>
+        <Small>進みが遅くなってきたら転生するのが目安です。1日4回・15分ずつ遊ぶと、1回目の転生は2日目ごろになります（npm run balance）。</Small>
+      </p>
+      <H2>転生の強化</H2>
+      <Table
+        head={["強化", "効果", "最大", "1段目", "2段目", "3段目", "4段目", "5段目"]}
+        rows={ASC_UPGRADES.map((u) => [
+          <b>
+            {u.icon} {u.name}
+          </b>,
+          `${u.desc}：${u.value(1)}${u.max > 1 ? `、${u.value(2)}…` : ""}`,
+          u.max > 100 ? "なし" : u.max,
+          ...[0, 1, 2, 3, 4].map((n) => (n < u.max ? num(u.cost(n)) : "-")),
+        ])}
+        align={["l", "l", "c", "r", "r", "r", "r", "r"]}
+      />
     </>
   );
 }
 
 function StageList() {
+  const marks = [1, 8, 16, 25, 40, 60, 80, 100, 150, 200, 300];
   return (
     <>
       <p>
-        {CHAPTERS.length}章 × {STAGES.length / CHAPTERS.length}ステージ。推奨戦力は、想定した育成段階のチームの戦力です。
+        ステージに終わりはありません。1章は{STAGES_PER_CHAPTER}ステージで、{CHAPTERS.length}章の景色を繰り返します（第{CHAPTERS.length + 1}章からは「{CHAPTERS[0].name} II」のように2巡目）。敵はステージ1つごとに×{(stageAt(2, TUNE).scale / stageAt(1, TUNE).scale).toFixed(2)}くらい強くなります。
       </p>
       <Table
-        head={["章", "敵の属性", "ステージ", "想定Lv", "推奨戦力", "有利な属性"]}
-        rows={CHAPTERS.map((c, i) => {
-          const list = STAGES.filter((s) => s.chapter === i + 1);
-          return [
-            <L to={P.chapter(i + 1)}>{`第${i + 1}章 ${c.name}`}</L>,
-            <El e={c.element} />,
-            `${list[0].id}〜${list[list.length - 1].id}`,
-            `${list[0].refLevel}〜${list[list.length - 1].refLevel}`,
-            `${num(list[0].power)}〜${num(list[list.length - 1].power)}`,
-            strongVs(c.element).map((e) => <El e={e} />),
-          ];
-        })}
-        align={["l", "c", "c", "c", "r", "c"]}
+        head={["章", "敵の属性", "ステージ", "有利な属性"]}
+        rows={CHAPTERS.map((c, i) => [
+          <L to={P.chapter(i + 1)}>{`第${i + 1}章 ${c.name}`}</L>,
+          <El e={c.element} />,
+          `${i * STAGES_PER_CHAPTER + 1}〜${(i + 1) * STAGES_PER_CHAPTER}`,
+          strongVs(c.element).map((e) => <El e={e} />),
+        ])}
+        align={["l", "c", "c", "c"]}
       />
-      <H2>勝ちにくいステージ</H2>
+      <H2>ステージごとの強さ</H2>
       <p>
-        想定の育成段階で、属性が「普通」のチームの勝率が低いステージです
-        <Note>ステージを作るときに、想定したチームで何十回も戦わせて測った勝率です</Note>。
+        推奨戦力は、レベルがステージの番号くらいの★5・★4・★4・★3・★3のチームの戦力です。普通の相性で、ふだんのステージは7割ほど、各章の6〜7面は6割、ボスは5割ほど勝てる強さにしてあります。
       </p>
       <Table
-        head={["ステージ", "推奨戦力", "普通の勝率", "有利の勝率"]}
-        rows={[...STAGES]
-          .filter((s) => s.rates)
-          .sort((a, b) => a.rates!.neutral - b.rates!.neutral)
-          .slice(0, 8)
-          .map((s) => [<L to={P.chapter(s.chapter)} hash={s.name}>{s.name}</L>, num(s.power), <Red>{pct(s.rates!.neutral)}</Red>, pct(s.rates!.adv)])}
-        align={["l", "r", "r", "r"]}
+        head={["ステージ", "敵の数", "推奨戦力", "敵1体のゴールド"]}
+        rows={marks.map((n) => {
+          const s = stageAt(n, TUNE);
+          return [`${n}（${s.chapter}-${s.index}${s.boss ? " BOSS" : ""}）`, s.enemies.length, fmtBig(s.power), fmtBig(killGold(n))];
+        })}
+        align={["l", "c", "r", "r"]}
       />
     </>
   );
@@ -561,8 +622,8 @@ function Chapter({ n }: { n: number }) {
         rows={[
           ["敵の属性", <El e={c.element} />],
           ["有利な属性", good.map((e) => <El e={e} />)],
-          ["想定Lv", `${list[0].refLevel}〜${list[list.length - 1].refLevel}`],
-          ["推奨戦力", `${num(list[0].power)}〜${num(list[list.length - 1].power)}`],
+          ["推奨戦力", `${fmtBig(list[0].power)}〜${fmtBig(list[list.length - 1].power)}`],
+          ["2巡目", `第${n + CHAPTERS.length}章（ステージ${(n + CHAPTERS.length - 1) * STAGES_PER_CHAPTER + 1}〜）`],
         ]}
       />
       {n >= 7 && <p>この章からは、ほかの属性の敵も混ざります。</p>}
@@ -584,19 +645,9 @@ function Chapter({ n }: { n: number }) {
           <InfoBox
             rows={[
               ["敵", s.enemies.map((e, k) => (<>{k > 0 && "、"}{monster(e.monster).emoji}{monster(e.monster).name}</>))],
-              ["想定Lv／推奨戦力", `${s.refLevel}／${num(s.power)}`],
-              [
-                "勝率（想定チーム）",
-                s.rates ? (
-                  <>
-                    <Good>有利 {pct(s.rates.adv)}</Good>・普通 {pct(s.rates.neutral)}・<Bad>不利 {pct(s.rates.disadv)}</Bad>・不利でLv+8 {pct(s.rates.over)}
-                  </>
-                ) : (
-                  "-"
-                ),
-              ],
+              ["推奨戦力", fmtBig(s.power)],
+              ["敵1体のゴールド", fmtBig(killGold(s.id))],
               ["初回クリア", <Rewards list={s.firstRewards} />],
-              ["ファーム（1時間）", <Rewards list={farmPerHour(s)} />],
             ]}
           />
         </>
@@ -609,27 +660,24 @@ function Dungeons() {
   return (
     <>
       <p>
-        ダンジョンは育成の素材をまとめて集める場所です。どれも1日{DUNGEON_PER_DAY}回まで（負けたときは減りません）。レベルは前のレベルを倒すと開きます。
+        ダンジョンは、転生しても残る強化の素材を集める場所です。どれも1日{DUNGEON_PER_DAY}回まで（負けたときは減りません）。レベル k はステージ k×{DUNGEON_STEP} と同じ強さで、そのステージを倒したことがあれば挑めます。転生してもレベルは閉じないので、転生する前の強いうちに高いレベルへ挑んでおくと多くもらえます。
       </p>
       <Contents />
-      {DUNGEONS.map((d, k) => {
-        const list = DUNGEON_STAGES.filter((s) => Math.floor((s.id - 1000) / 10) === k);
-        return (
-          <>
-            <H2>
-              {d.icon} {d.name}
-            </H2>
-            <p>
-              敵の属性：<El e={d.element} />（有利：{strongVs(d.element).map((e) => <El e={e} />)}）
-            </p>
-            <Table
-              head={["レベル", "敵のLv", "推奨戦力", "報酬"]}
-              rows={list.map((s) => [s.index, s.refLevel, num(s.power), <Rewards list={s.rewards} />])}
-              align={["c", "r", "r", "l"]}
-            />
-          </>
-        );
-      })}
+      {DUNGEONS.map((d, k) => (
+        <>
+          <H2>
+            {d.icon} {d.name}
+          </H2>
+          <p>
+            {d.desc}。敵の属性：<El e={d.element} />（有利：{strongVs(d.element).map((e) => <El e={e} />)}）
+          </p>
+          <Table
+            head={["レベル", "開くステージ", "推奨戦力", "報酬"]}
+            rows={[1, 2, 3, 5, 8, 12, 20].map((lv) => [lv, lv * DUNGEON_STEP, fmtBig(dungeonStage(k, lv, TUNE).power), <Rewards list={d.reward(lv)} />])}
+            align={["c", "r", "r", "l"]}
+          />
+        </>
+      ))}
     </>
   );
 }
@@ -637,9 +685,9 @@ function Dungeons() {
 function Monsters() {
   return (
     <>
-      <p>冒険とダンジョンに出てくるモンスターです。ボスは HP が多く、必殺技が強力です。</p>
+      <p>冒険とダンジョンに出てくるモンスターです。ボスは HP が多く、必殺技が強力です。2巡目からは同じモンスターが強くなって出てきます。</p>
       <Table
-        head={["", "名前", "属性", "役割", "出てくる章"]}
+        head={["", "名前", "属性", "役割", "出てくる章（1巡目）"]}
         rows={MONSTERS.map((m) => {
           const chs = [...new Set(STAGES.filter((s) => s.enemies.some((e) => e.monster === m.id)).map((s) => s.chapter))];
           return [
@@ -667,8 +715,9 @@ function Monsters() {
 function sources(): ItemSource[] {
   const out: ItemSource[] = [];
   for (const id of new Set(STAGES.flatMap((s) => s.firstRewards.map((r) => r.item)))) out.push({ item: id, where: "アルカナのステージの初回クリア", page: P.list });
-  for (const id of new Set(STAGES.flatMap((s) => s.rewards.map((r) => r.item)))) out.push({ item: id, where: "アルカナのファーム（放置報酬）", page: P.adventure });
-  out.push({ item: GEM, where: "アルカナのファーム（放置報酬）", page: P.adventure });
+  out.push({ item: RP.gold, where: "アルカナで敵を倒す（留守のあいだも）", page: P.adventure });
+  out.push({ item: GEM, where: "アルカナで敵を倒す（たまに）", page: P.adventure });
+  out.push({ item: RP.sigil, where: "アルカナで転生する", page: P.ascend });
   for (const d of DUNGEONS) for (const r of d.reward(1)) out.push({ item: r.item, where: `アルカナのダンジョン「${d.name}」`, page: P.dungeon });
   out.push({ item: RP.dust, where: "アルカナで凸が最大のキャラが重なる", page: P.summon });
   for (const x of DUST_SHOP) out.push({ item: x.reward.item, where: "アルカナの星屑の交換所", page: P.summon });
@@ -688,12 +737,13 @@ export const rpgWiki: GameWiki = {
     { name: P.summon, body: () => <Summon /> },
     { name: P.grow, body: () => <Grow /> },
     { name: P.adventure, body: () => <Adventure /> },
+    { name: P.ascend, body: () => <Ascend /> },
     { name: P.list, body: () => <StageList /> },
     ...CHAPTERS.map((_, i) => ({ name: P.chapter(i + 1), body: () => <Chapter n={i + 1} /> })),
     { name: P.dungeon, body: () => <Dungeons /> },
     { name: P.monsters, body: () => <Monsters /> },
     ...HEROES.map((h): WikiPage => ({ name: P.hero(h), body: () => <Hero h={h} /> })),
   ],
-  menu: [P.top, P.battle, P.elements, P.heroes, P.summon, P.grow, P.adventure, P.list, P.dungeon],
+  menu: [P.top, P.battle, P.elements, P.heroes, P.summon, P.grow, P.adventure, P.ascend, P.list, P.dungeon],
   sources: sources(),
 };

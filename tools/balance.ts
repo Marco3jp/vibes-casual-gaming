@@ -9,9 +9,9 @@ import type { MissionDef } from "../src/core/registry";
 import { missions as puzzleMissions } from "../src/games/puzzle/missions";
 import { missions as rpgMissions } from "../src/games/rpg/missions";
 import { missions as survivorMissions } from "../src/games/survivor/missions";
-import { FARM_PER_HOUR, expNeed, heroStats, type HeroDef, type StageDef as RpgStage } from "../src/games/rpg/data";
-import { EXP_VALUE } from "../src/games/rpg/items";
-import { refLevel, winRate } from "../src/games/rpg/gen";
+import { ASCEND, AWAKEN_STEP, DUPE_BONUS, ELEM, LEVEL, MAX_DUPES, MAX_RANK, RARITY_MUL, stageScale, type HeroDef } from "../src/games/rpg/data";
+import { STAGE_TARGET, refTeam, stageAt, winRate, type StageTune } from "../src/games/rpg/gen";
+import { ASCEND_SLOW, runActive, runBot, type BotHero } from "../src/games/rpg/bot";
 import passData from "../src/data/pass.json";
 import shopData from "../src/data/shop.json";
 import type { Product } from "../src/core/shop";
@@ -179,43 +179,76 @@ function economy(): string {
 }
 
 function rpgReport(): string {
-  const data = JSON.parse(readFileSync("src/data/rpg-stages.json", "utf8")) as { stages: RpgStage[] };
-  const lines = ["## アルカナ", "", "生成時に、想定の育成段階のチーム（★5・★4・★4・★3・★3、役割は1人ずつ）を戦わせて測った勝率。敵の強さは「普通」の相性で狙いの勝率になるよう決めてある。", "", "| ステージ | 想定Lv | 有利な属性 | 普通 | 不利な属性 | 不利でもLv+8 |", "|---|---|---|---|---|---|"];
-  const pct = (x?: number) => (x === undefined ? "-" : `${Math.round(x * 100)}%`);
-  for (const st of data.stages) {
-    if (st.index !== 1 && !st.boss) continue;
-    const r = st.rates!;
-    lines.push(`| ${st.id} ${st.name}${st.boss ? "（ボス）" : ""} | ${st.refLevel} | ${pct(r.adv)} | ${pct(r.neutral)} | ${pct(r.disadv)} | ${pct(r.over)} |`);
-  }
-  const avg = (f: (r: NonNullable<RpgStage["rates"]>) => number) => Math.round((data.stages.reduce((a, s) => a + f(s.rates!), 0) / data.stages.length) * 100);
-  lines.push("", `全${data.stages.length}ステージの平均：有利 ${avg((r) => r.adv)}%・普通 ${avg((r) => r.neutral)}%・不利 ${avg((r) => r.disadv)}%・不利でもLv+8 ${avg((r) => r.over)}%`);
-  // 最初にもらえる★3の5人（ゲームの starter() と同じ選び方）で第1章を進めたときの勝率
+  const { tune } = JSON.parse(readFileSync("src/data/rpg-stages.json", "utf8")) as { tune: StageTune };
   const heroes = JSON.parse(readFileSync("src/data/rpg-heroes.json", "utf8")) as HeroDef[];
+  const lines = ["## アルカナ", ""];
+  lines.push("敵の強さは、レベルがステージの番号くらいの想定チームが普通の相性で戦ったときに、狙いの勝率になる倍率にしてある（「種類:敵の数」ごとに、章をまたいだ10面の平均で測る）。", "");
+  lines.push("| 種類:敵の数 | 倍率 | 狙いの勝率 |", "|---|---|---|");
+  for (const [k, v] of Object.entries(tune)) lines.push(`| ${k} | ×${v} | ${Math.round(STAGE_TARGET[k.split(":")[0] as keyof typeof STAGE_TARGET] * 100)}% |`);
+
+  // 最初にもらえる★3の5人（ゲームの starter() と同じ選び方）と、★5・★4・★4・★3・★3 の標準のチーム
   const pick = (role: string, prefer: string[]) => heroes.find((h) => h.rarity === 3 && h.role === role && prefer.includes(h.element)) ?? heroes.find((h) => h.rarity === 3 && h.role === role)!;
-  const starters = [pick("attacker", ["fire"]), pick("mage", ["fire", "earth"]), pick("tank", ["water", "fire"]), pick("healer", ["light", "fire"]), pick("support", ["dark", "fire"])];
-  lines.push("", "最初にもらえる★3の5人を、ステージの想定Lvまで育てて第1章に挑んだときの勝率（各200回）", "");
-  const cells: string[] = [];
-  for (const st of data.stages.filter((x) => x.chapter === 1)) {
-    const team = starters.map((h, k) => ({ key: `a${k}`, name: h.name, element: h.element, role: h.role, rarity: h.rarity, stats: heroStats(h, st.refLevel, 0, 0), skill: h.skill, passives: h.passives, look: {} }));
-    cells.push(`1-${st.index}（Lv${st.refLevel}）${Math.round(winRate(team, st, 200, 9) * 100)}%`);
+  const starters: BotHero[] = [pick("tank", ["water", "fire"]), pick("attacker", ["fire"]), pick("mage", ["fire", "earth"]), pick("support", ["dark", "fire"]), pick("healer", ["light", "fire"])].map((def) => ({ def, rank: 0, dupes: 0 }));
+  const byRole = (role: string, rar: number) => heroes.find((h) => h.rarity === rar && h.role === role)!;
+  const team: BotHero[] = [byRole("tank", 4), byRole("attacker", 5), byRole("mage", 4), byRole("support", 3), byRole("healer", 3)].map((def) => ({ def, rank: 0, dupes: 0 }));
+
+  lines.push("", "### 開きっぱなしで遊んだとき", "", "闘技場を開いたまま、ゴールドが貯まるたびにいちばん低いレベルのキャラを上げる。転生はしない。各5回の平均", "");
+  const mins = [3, 5, 15, 30, 60, 120];
+  lines.push(`| チーム | ${mins.map((m) => `${m}分`).join(" | ")} |`, `|---|${mins.map(() => "---").join("|")}|`);
+  for (const [name, t] of [["最初の★3の5人", starters], ["★5・★4・★4・★3・★3", team]] as const) {
+    const sum = mins.map(() => 0);
+    for (let seed = 1; seed <= 5; seed++) runActive(t, tune, mins, seed).forEach((r, k) => (sum[k] += r.stage / 5));
+    lines.push(`| ${name} | ${sum.map((x) => `ステージ${Math.round(x)}`).join(" | ")} |`);
   }
-  lines.push(cells.join("・"));
-  lines.push("", "光と闇はお互いに弱点なので、光の章に闇のキャラで挑むと与えるダメージも受けるダメージも増える。");
-  // ファーム（放置報酬）。ステージ i まで倒して次で止まったとき、初回クリア報酬で足りない6割の経験値を何時間で稼げるか
-  lines.push("", `ファーム（放置報酬）の稼ぎ。倒せた中でいちばん先のステージの報酬を1時間に${FARM_PER_HOUR}戦ぶん受け取る。「次の想定Lvまで」は、そのステージまで倒して次で止まったとき、想定チーム5人を次の想定レベルへ上げるのに足りない経験値（初回クリア報酬で足りない6割）をファームだけで稼ぐ時間`, "");
-  lines.push("| ファームするステージ | ゴールド/時 | 経験値/時 | 次の想定Lvまで |", "|---|---|---|---|");
-  let total = 0;
-  for (const st of data.stages) {
-    const i = st.id - 1;
-    const per = (id: string) => (st.rewards.find((r) => r.item === id)?.n ?? 0) * FARM_PER_HOUR;
-    const exp = Object.keys(EXP_VALUE).reduce((a, id) => a + per(id) * EXP_VALUE[id], 0);
-    let need = 0;
-    for (let l = refLevel(i); l < Math.max(refLevel(i + 1), refLevel(i) + 1); l++) need += expNeed(l) * 5;
-    const h = (need * 0.6) / exp;
-    total += h;
-    if (st.index === 1 || st.boss) lines.push(`| ${st.id} ${st.name}${st.boss ? "（ボス）" : ""} | ${per("rpg:gold").toLocaleString("ja-JP")} | ${exp.toLocaleString("ja-JP")} | ${h.toFixed(1)}時間 |`);
+
+  const plan = { sessions: [8, 12.5, 19, 22.5], sessionMin: 15, days: 21, ascend: true };
+  lines.push("", "### 1日4回・15分ずつ遊んだとき", "", `${plan.sessions.map((h) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`).join("・")}に開き、15分ずつ闘技場を流す。あいだは留守の稼ぎ（ファームのステージを流し続けた分、上限12時間＋時の星紋）を受け取る。チームは★5・★4・★4・★3・★3。1日で進んだステージが${ASCEND_SLOW}より少なくなり、星紋石が強化1段ぶん以上もらえるなら転生し、自動の星紋・時の星紋・力と黄金の安いほうの順に買う。3回の平均`, "");
+  const runsBot = [1, 2, 3].map((seed) => runBot(team, tune, plan, seed));
+  lines.push("| 日 | 今回のステージ | これまでの最高 | 転生した回数 |", "|---|---|---|---|");
+  for (const d of [1, 2, 3, 5, 7, 10, 14, 21]) {
+    const at = runsBot.map((r) => r.points.filter((p) => p.h <= d * 24).at(-1)!);
+    const avg = (f: (p: (typeof at)[number]) => number) => at.reduce((a, p) => a + f(p), 0) / at.length;
+    lines.push(`| ${d}日目の終わり | ${Math.round(avg((p) => p.stage))} | ${Math.round(avg((p) => p.best))} | ${avg((p) => p.asc).toFixed(1)} |`);
   }
-  lines.push("", `全${data.stages.length}ステージを、ダンジョンを使わずファームだけで育てて進むと合計 ${Math.round(total)} 時間（放置報酬を12時間ごとに受け取ると ${(total / 24).toFixed(1)} 日）。`);
+  lines.push("", "転生した時期（1回目の試行）", "", "| 時期 | 倒したステージ | 星紋石 | 買ったあとの強化 |", "|---|---|---|---|");
+  for (const a of runsBot[0].ascends) lines.push(`| ${(a.h / 24).toFixed(1)}日目 | ${a.stage} | ${a.stones} | ${Object.entries(a.up).map(([k, v]) => `${k}${v}`).join("・")} |`);
+
+  // 属性：勝率が5割になる戦力の比を、有利・普通・不利で比べる
+  const perLevel = LEVEL.grow * LEVEL.milestoneMul ** (1 / LEVEL.milestone);
+  const asLv = (x: number) => Math.log(x) / Math.log(perLevel);
+  const half = (s: number, mode: "adv" | "neutral" | "disadv") => {
+    const st = stageAt(s, tune);
+    let lo = 0.2;
+    let hi = 4;
+    for (let it = 0; it < 12; it++) {
+      const mid = (lo + hi) / 2;
+      if (winRate(refTeam(stageScale(s) * mid, st.element, mode), st, 60, s * 13 + it) > 0.5) hi = mid;
+      else lo = mid;
+    }
+    return (lo + hi) / 2;
+  };
+  lines.push("", "### 属性の相性", "", `勝率が5割になる戦力（ステージに釣り合うチームを1としたとき）と、普通の相性と比べた得・損をレベルに直した値。ダメージは有利で×${ELEM.strong}、不利で×${ELEM.weak}`, "");
+  lines.push("| ステージ | 敵の属性 | 有利 | 普通 | 不利 | 有利の得 | 不利の損 |", "|---|---|---|---|---|---|---|");
+  const gains: number[] = [];
+  const losses: number[] = [];
+  for (const s of [12, 20, 28, 37, 45, 60, 90, 130]) {
+    const st = stageAt(s, tune);
+    const [a, n, d] = (["adv", "neutral", "disadv"] as const).map((m) => half(s, m));
+    gains.push(asLv(n / a));
+    losses.push(asLv(d / n));
+    lines.push(`| ${s} | ${st.element} | ×${a.toFixed(2)} | ×${n.toFixed(2)} | ×${d.toFixed(2)} | レベル${asLv(n / a).toFixed(1)} | レベル${asLv(d / n).toFixed(1)} |`);
+  }
+  const mean = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / xs.length;
+  lines.push("", `平均：有利でレベル${mean(gains).toFixed(1)}ぶん得、不利でレベル${mean(losses).toFixed(1)}ぶん損。光の章は有利も不利も闇のチームになるので、差が出ない`);
+
+  lines.push("", "### 転生しても残る強化の効き目", "", `ステージ1つで敵は×${perLevel.toFixed(3)}強くなる。能力の倍率を、何ステージぶん先へ進めるかに直した値`, "");
+  lines.push("| 強化 | 能力 | ステージ |", "|---|---|---|");
+  const row = (name: string, mul: number) => lines.push(`| ${name} | ×${mul.toFixed(2)} | +${asLv(mul).toFixed(1)} |`);
+  row(`覚醒 最大（${MAX_RANK}段）`, 1 + AWAKEN_STEP * MAX_RANK);
+  row(`凸 最大（${MAX_DUPES}）`, 1 + DUPE_BONUS * MAX_DUPES);
+  row("★5 と ★3 の差", RARITY_MUL[5] / RARITY_MUL[3]);
+  row("装備 ★5+10 の武器と防具（攻撃と HP・防御）", Math.sqrt(1 + 0.8 * 2.5) * Math.sqrt(1 + 0.8 * 2.5));
+  lines.push("", `転生はステージ${ASCEND.unlock}を倒すとできる。`);
   return lines.join("\n");
 }
 

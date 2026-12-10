@@ -163,8 +163,13 @@ export function Summon() {
         </div>
       )}
       <div class="pity">
-        <div>
-          ★5確定まで あと <b>{HARD_PITY - st.pity}</b> 回
+        <div class="flex items-baseline justify-between">
+          <span>
+            ★5確定まで あと <b>{HARD_PITY - st.pity}</b> 回
+          </span>
+          <span class="text-xs text-muted">
+            {banner === "pickup" ? "🎟️" : "🎫"} {tickets}枚
+          </span>
         </div>
         <div class="pity-bar">
           <div style={{ width: `${(st.pity / HARD_PITY) * 100}%` }} />

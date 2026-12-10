@@ -37,7 +37,7 @@ const OFFER_TRIGGERS: Record<string, string> = {
   "offer.levelup": "アカウントレベルが5の倍数になったとき",
   "offer.puzzle": "パズルの同じステージで2回続けて失敗したとき",
   "offer.survivor": "サバイバーでクリアできずに終わったとき",
-  "offer.rpg_lose": "アルカナの冒険で、次のステージに負けて足止めされたとき",
+  "offer.rpg_lose": "アルカナの冒険で、まだ倒したことのないステージに初めて負けたとき",
   "offer.rpg_unlucky": "アルカナの10連で★5が出ず、天井のカウントが40回以上のとき",
 };
 

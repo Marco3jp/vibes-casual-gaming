@@ -72,20 +72,20 @@
      "n": 15000
     },
     {
-     "item": "rpg:exp2",
-     "n": 125
+     "item": "rpg:sweep",
+     "n": 200
     },
     {
      "item": "survivor:coin",
      "n": 25000
     },
     {
-     "item": "rpg:gold",
-     "n": 300000
+     "item": "rpg:ore",
+     "n": 2000
     }
    ],
-   "value": 8565,
-   "ratio": 14.04
+   "value": 8640,
+   "ratio": 14.16
   },
   {
    "id": "daily.deal",
@@ -114,12 +114,12 @@
      "n": 3
     },
     {
-     "item": "rpg:exp2",
-     "n": 25
+     "item": "rpg:sweep",
+     "n": 40
     }
    ],
-   "value": 697,
-   "ratio": 5.81
+   "value": 712,
+   "ratio": 5.93
   },
   {
    "id": "weekly.deal",
@@ -152,12 +152,12 @@
      "n": 10000
     },
     {
-     "item": "rpg:exp3",
-     "n": 18
+     "item": "rpg:book",
+     "n": 50
     }
    ],
-   "value": 3364,
-   "ratio": 7.01
+   "value": 3388,
+   "ratio": 7.06
   },
   {
    "id": "monthly",
@@ -189,8 +189,8 @@
    "hue": 45,
    "desc": "今シーズンのプレミアム報酬がすべて解放される",
    "contents": [],
-   "value": 18568,
-   "ratio": 18.95
+   "value": 17224,
+   "ratio": 17.58
   },
   {
    "id": "passplus",
@@ -208,8 +208,8 @@
    "icon": "👑",
    "hue": 330,
    "desc": "プレミアムパスに加えて、パスレベル+10と💎500",
-   "value": 19368,
-   "ratio": 7.94
+   "value": 18024,
+   "ratio": 7.39
   },
   {
    "id": "lucky.bag",
@@ -272,12 +272,12 @@
      "n": 50000
     },
     {
-     "item": "rpg:exp3",
-     "n": 70
+     "item": "rpg:book",
+     "n": 200
     }
    ],
-   "value": 10020,
-   "ratio": 10.22
+   "value": 10180,
+   "ratio": 10.39
   },
   {
    "id": "puzzle.boosters",
@@ -483,16 +483,16 @@
      "n": 1600
     },
     {
-     "item": "rpg:exp3",
-     "n": 90
+     "item": "rpg:book",
+     "n": 250
     },
     {
-     "item": "rpg:gold",
-     "n": 710000
+     "item": "rpg:ore",
+     "n": 5000
     }
    ],
-   "value": 12280,
-   "ratio": 2.51
+   "value": 12560,
+   "ratio": 2.56
   },
   {
    "id": "rpg.pull10",
@@ -535,12 +535,16 @@
    "hue": 120,
    "contents": [
     {
-     "item": "rpg:exp3",
-     "n": 70
+     "item": "rpg:book",
+     "n": 125
     },
     {
-     "item": "rpg:gold",
-     "n": 370000
+     "item": "rpg:ore",
+     "n": 2500
+    },
+    {
+     "item": "rpg:sweep",
+     "n": 125
     },
     {
      "item": "rpg:crys_fire",
@@ -567,8 +571,8 @@
      "n": 16
     }
    ],
-   "value": 6024,
-   "ratio": 6.15
+   "value": 6054,
+   "ratio": 6.18
   },
   {
    "id": "offer.rpg_unlucky",
@@ -615,20 +619,20 @@
    "desc": "あと少しの戦力をすぐに",
    "contents": [
     {
-     "item": "rpg:exp3",
-     "n": 60
-    },
-    {
-     "item": "rpg:gold",
-     "n": 500000
-    },
-    {
      "item": "rpg:sweep",
-     "n": 50
+     "n": 400
+    },
+    {
+     "item": "rpg:book",
+     "n": 70
+    },
+    {
+     "item": "rpg:ore",
+     "n": 1500
     }
    ],
-   "value": 4220,
-   "ratio": 8.79
+   "value": 4140,
+   "ratio": 8.63
   },
   {
    "id": "gems.160",

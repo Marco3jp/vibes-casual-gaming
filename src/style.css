@@ -1214,8 +1214,6 @@ h3 {
   font-weight: 800;
 }
 
-
-
 .pz-result {
   margin: auto 0;
   display: flex;
@@ -1563,77 +1561,387 @@ h3 {
 
 /* ---- アルカナ ---- */
 
-@keyframes glow {
-  to {
-    box-shadow: 0 0 18px color-mix(in oklab, var(--color-primary) 60%, transparent);
-  }
+/* ゲームの中だけで使う色。ゴールドの数字と、拾ったゴールドの文字 */
+[data-theme="arcana"] {
+  --rpg-gold: var(--color-gold);
+  --rpg-gold-edge: color-mix(in oklab, var(--color-gold) 45%, #000);
 }
 
-/* 通貨の行。1つずつくぼみに入れる */
-.rpg-wallet {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+/* 上の帯の通貨。表示するだけなのでくぼみに入れる */
+.rpg-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
   font-size: 12px;
   font-weight: 800;
-  padding: 0 0 10px;
-}
-
-.rpg-wallet > * {
-  padding: 1px 8px;
   background: var(--ui-well);
   border: 2px solid var(--ui-edge);
   border-radius: 999px;
+  font-variant-numeric: tabular-nums;
 }
 
-.idle-chest {
-  font-size: 34px;
+.has-dock .gs-title {
+  flex: none;
+  white-space: nowrap;
+  font-size: 16px;
 }
 
-.team-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 10px 0;
-  padding: 8px 10px;
-  border-radius: var(--radius-box);
-  background: var(--color-base-200);
+.rpg-mute {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--color-base-300);
   border: 2px solid var(--ui-edge);
   box-shadow: 0 3px 0 var(--ui-edge);
-  margin-bottom: 3px;
-  cursor: pointer;
+  font-size: 16px;
 }
-
-.team-bar:active {
+.rpg-mute:active {
   translate: 0 2px;
   box-shadow: 0 1px 0 var(--ui-edge);
 }
 
-.tb-heroes {
-  display: flex;
-  gap: 4px;
-  flex: 1;
+/* 下のメニュー。ゲームのテーマの色で、ゲームの外の下のメニューと同じ形にする */
+.game-shell.has-dock {
+  padding-bottom: 84px;
+}
+.rpg-dock {
+  height: 64px;
+  background: var(--color-base-200);
+  border-top: 2px solid var(--ui-edge);
+}
+.rpg-dock > button {
+  opacity: 0.65;
+}
+.rpg-dock > .dock-active {
+  opacity: 1;
+}
+.rpg-dock > .dock-active .dock-icon {
+  translate: 0 -8px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: -10px;
+  background: var(--ui-selected);
+  border: 2px solid color-mix(in oklab, var(--ui-selected) 58%, #000);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--ui-selected) 58%, #000);
+}
+.rpg-dock > .dock-active .dock-label {
+  font-weight: 900;
 }
 
-.tb-empty {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px dashed var(--ui-line);
+/* 闘技場の下のパーティ。5人を並べ、1人ずつレベル上げのボタンを置く */
+.party-lv {
+  margin-top: 12px;
+  padding: 10px 8px 6px;
+  background: var(--color-base-200);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-box);
+}
+
+.lv-grid {
   display: grid;
-  place-items: center;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lv-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  position: relative;
+}
+
+.lv-empty {
+  justify-content: center;
+  min-height: 132px;
+  font-size: 24px;
+  font-weight: 900;
   color: var(--ui-muted);
 }
 
-.tb-power {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+.lv-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+  box-shadow: 0 3px 0 var(--ui-edge);
+}
+.lv-face:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+.lv-face .elem {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  transform: scale(0.8);
 }
 
-.tb-power b {
+.lv-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ui-muted);
+  line-height: 1;
+}
+.lv-num b {
+  font-size: 15px;
+  color: var(--color-base-content);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: 3px var(--ui-edge);
+  paint-order: stroke fill;
+}
+
+/* 次の節目（能力×2）までの進み。表示だけなのでくぼみ */
+.lv-ms {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ui-well);
+  border: 1px solid var(--ui-edge);
+  overflow: hidden;
+}
+.lv-ms div {
+  height: 100%;
+  background: var(--ui-bar);
+}
+.lv-ms.near div {
+  background: var(--ui-deal);
+}
+
+.lv-near {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ui-deal);
+  color: var(--ui-deal-fg);
+  font-size: 9px;
+  font-weight: 900;
+  white-space: nowrap;
+  animation: blink 0.9s infinite alternate;
+}
+
+/* レベル上げのボタン。押せるので浮かせる。5つ並ぶので塗らず、ゴールドが足りるときは文字と縁を決定の色にする */
+.lv-up {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 96px;
+  padding: 4px 10px;
+  border-radius: var(--radius-field);
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+  box-shadow: 0 3px 0 var(--ui-edge);
+  margin-bottom: 3px;
+  line-height: 1.1;
+}
+.lv-up.compact {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 2px;
+}
+.lv-up b {
+  font-size: 12px;
+  font-weight: 900;
+}
+.lv-up span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.lv-up.ok {
+  color: var(--ui-confirm);
+  border-color: color-mix(in oklab, var(--ui-confirm) 70%, #000);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--ui-confirm) 55%, #000);
+}
+.lv-up:not(:disabled):active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+.lv-up:disabled {
+  opacity: 0.55;
+}
+
+.ar-mode {
+  background: var(--color-neutral);
+  color: var(--color-neutral-content);
+}
+.ar-mode.boss {
+  background: var(--ui-deal);
+  color: var(--ui-deal-fg);
+}
+
+.ar-flash.first b,
+.ar-flash.clear b {
+  color: var(--rpg-gold);
+  font-size: 30px;
+  -webkit-text-stroke: 5px var(--rpg-gold-edge);
+  paint-order: stroke fill;
+}
+.ar-flash.clear b {
+  font-size: 22px;
+}
+.ar-flash.close b {
+  color: var(--ui-deal-fg);
+  background: var(--ui-deal);
+  padding: 2px 12px;
+  border-radius: 999px;
   font-size: 18px;
-  color: var(--color-primary);
+  animation: blink 0.7s infinite alternate;
+}
+.ar-flash.wall b {
+  font-size: 18px;
+}
+
+.bt-float.gold {
+  top: -12px;
+  color: var(--rpg-gold);
+  font-size: 15px;
+  -webkit-text-stroke: 3px var(--rpg-gold-edge);
+  paint-order: stroke fill;
+  animation: floatUp 1.2s forwards;
+}
+.bt-float.gem {
+  top: -30px;
+  font-size: 15px;
+}
+
+.dg-desc {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+/* 転生 */
+.ascension {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.asc-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.asc-glyph {
+  font-size: 40px;
+}
+.asc-stones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.asc-get {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 34px;
+  font-weight: 900;
+}
+.asc-lock {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ui-muted);
+}
+
+/* 装備 */
+.forge-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.forge-anvil {
+  font-size: 34px;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.gear-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px 4px;
+  min-width: 0;
+}
+.gear-stars {
+  color: var(--rpg-gold);
+  font-size: 9px;
+  letter-spacing: -1px;
+}
+.gear-lv {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font-size: 11px;
+  font-weight: 900;
+}
+.gear-val {
+  font-size: 11px;
+  font-weight: 800;
+}
+.gear-who {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--ui-muted);
+}
+.gear-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.gear-empty {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--ui-well);
+  border: 2px dashed var(--ui-edge);
+  font-size: 18px;
+  opacity: 0.6;
+}
+.craft-glow {
+  animation: glow 1.2s infinite alternate;
+  border-radius: var(--radius-box);
+}
+
+@keyframes glow {
+  to {
+    box-shadow: 0 0 18px color-mix(in oklab, var(--color-primary) 60%, transparent);
+  }
 }
 
 .pb-power.ok {
@@ -1983,7 +2291,6 @@ h3 {
 }
 
 .battle > .bt-row,
-.battle > .bt-controls,
 .battle > .bt-banner {
   position: relative;
   z-index: 1;
@@ -2085,20 +2392,6 @@ h3 {
   z-index: 3;
 }
 
-.battle .bt-controls {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  margin: 0;
-  gap: 4px;
-  z-index: 4;
-}
-
-.battle .bt-controls button {
-  padding: 3px 7px;
-  font-size: 11px;
-}
-
 .ar-head {
   position: absolute;
   top: 8px;
@@ -2122,16 +2415,6 @@ h3 {
   text-shadow: none;
 }
 
-.ar-mode.push {
-  background: var(--color-primary);
-  color: var(--color-primary-content);
-}
-
-.ar-mode.farm {
-  background: var(--color-neutral);
-  color: var(--color-neutral-content);
-}
-
 .ar-flash {
   position: absolute;
   left: 0;
@@ -2152,24 +2435,8 @@ h3 {
   font-weight: 900;
 }
 
-.ar-flash.clear b {
-  color: var(--color-primary);
-  text-shadow: 0 0 14px #ffb800;
-  font-size: 30px;
-}
-
 .ar-flash.wall b {
   color: #ff8a9a;
-}
-
-.ar-flash.farm b {
-  color: #8affc4;
-  font-size: 18px;
-}
-
-.ar-flash.retreat b {
-  color: var(--ui-muted);
-  font-size: 18px;
 }
 
 .ar-empty {
@@ -2181,69 +2448,6 @@ h3 {
   gap: 8px;
   border-radius: 18px;
   background: var(--ui-surface);
-}
-
-.wall-card {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: var(--radius-box);
-  background: var(--color-base-200);
-  border: 2px solid var(--ui-edge);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.wall-card.close {
-  animation: glow 1.2s infinite alternate;
-}
-
-.wc-close {
-  padding: 1px 8px;
-  border-radius: var(--radius-selector);
-  background: var(--ui-deal);
-  color: var(--ui-deal-fg);
-  font-size: 12px;
-  animation: blink 0.8s infinite;
-}
-
-.ch-pips {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 4px;
-  margin-top: 8px;
-}
-
-.ch-pip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px 0 4px;
-  border-radius: var(--radius-field);
-  background: var(--ui-well);
-  border: 2px solid var(--ui-edge);
-  font-weight: 900;
-  color: var(--ui-muted);
-}
-
-.ch-pip small {
-  font-size: 8px;
-  height: 11px;
-  color: var(--color-primary);
-}
-
-.ch-pip.done {
-  color: var(--color-base-content);
-}
-
-.ch-pip.now {
-  color: var(--color-base-content);
-  border-color: var(--ui-selected);
-}
-
-.ch-pip.stuck {
-  color: var(--color-base-content);
-  border-color: var(--ui-bad);
 }
 
 .bt-row {
@@ -2470,15 +2674,15 @@ h3 {
   }
 }
 
-.bt-controls {
+/* 上げるレベルの数（×1・×10・×25・最大）の切り替え */
+.lv-mode {
   display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 16px;
+  gap: 4px;
 }
 
-.bt-controls button {
-  padding: 4px 10px;
+.lv-mode button {
+  padding: 2px 9px;
+  font-size: 12px;
   border-radius: var(--radius-field);
   background: var(--color-base-300);
   border: 2px solid var(--ui-edge);
@@ -2486,7 +2690,12 @@ h3 {
   font-weight: 800;
 }
 
-.bt-controls button.on {
+.lv-mode button:active {
+  translate: 0 1px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+
+.lv-mode button.on {
   background: var(--ui-selected);
   color: var(--ui-selected-fg);
   border-color: color-mix(in oklab, var(--ui-selected) 50%, #000);
@@ -2854,45 +3063,6 @@ h3 {
 
 .dg-lv:disabled {
   opacity: 0.35;
-}
-
-.ex-head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.ex-head b {
-  font-size: 22px;
-  color: var(--color-primary);
-}
-
-.ex-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: var(--radius-box);
-  background: var(--color-base-200);
-  border: 2px solid var(--ui-edge);
-  margin-bottom: 6px;
-}
-
-.ex-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.ex-body small {
-  color: var(--ui-muted);
-}
-
-.ex-buy {
-  min-width: 76px;
-  font-variant-numeric: tabular-nums;
 }
 
 /* 動く図形。部品の canvas を重ね、回転と色相だけを CSS で動かす（src/art/Art.tsx の LiveEmblem） */

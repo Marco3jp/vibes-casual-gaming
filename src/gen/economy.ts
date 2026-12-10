@@ -44,13 +44,13 @@ export interface PassData {
 
 export function genPass(): PassData {
   const { levels, xpPerLevel } = PASS_SPEC;
-  const freeCycle: Reward[][] = [[{ item: GEM, n: 1 }], [{ item: PZ.hammer, n: 1 }], [{ item: "acct:lucky", n: 1 }], [{ item: RP.exp2, n: 5 }], [{ item: SV.coin, n: 300 }]];
+  const freeCycle: Reward[][] = [[{ item: GEM, n: 1 }], [{ item: PZ.hammer, n: 1 }], [{ item: "acct:lucky", n: 1 }], [{ item: RP.sweep, n: 3 }], [{ item: SV.coin, n: 300 }]];
   const premCycle: Reward[][] = [
     [{ item: GEM, n: 1 }],
     [{ item: RP.pticket, n: 1 }],
     [{ item: PZ.startPrism, n: 1 }, { item: PZ.moves5, n: 1 }],
     [{ item: SV.coin, n: 1500 }, { item: SV.revive, n: 1 }],
-    [{ item: RP.exp3, n: 5 }, { item: RP.gold, n: 20000 }],
+    [{ item: RP.book, n: 3 }, { item: RP.ore, n: 60 }],
   ];
   const free: Reward[][] = [];
   const premium: Reward[][] = [];

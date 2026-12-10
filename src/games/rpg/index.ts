@@ -6,7 +6,7 @@ import { registerGame, registerUse } from "../../core/registry";
 import { msToNextWeek } from "../../core/time";
 import { go } from "../../ui/router";
 import { ELEMENT_INFO, RPG_ITEMS } from "./items";
-import { farmNow, farmStage, idlePreview, nextStage, pickupHero, rpg } from "./logic";
+import { awayHours, canAscend, farmNow, pickupHero, rpg } from "./logic";
 import { RpgCatalog } from "./RpgCatalog";
 import { RpgScreen } from "./Rpg";
 
@@ -17,12 +17,10 @@ registerGame({
   achievements,
   Screen: RpgScreen,
   Catalog: RpgCatalog,
-  badge: () => (idlePreview().hours >= 4 ? 1 : 0) + (rpg().fresh.length > 0 ? 1 : 0),
+  badge: () => (awayHours() >= 4 ? 1 : 0) + (rpg().fresh.length > 0 ? 1 : 0),
   status: () => {
-    const next = nextStage();
-    const farm = farmStage();
-    if (!next) return `全ステージ制覇　${farm.chapter}-${farm.index} をファーム中`;
-    return rpg().wall?.stage === next.id ? `${next.chapter}-${next.index} で足止め　${farm.chapter}-${farm.index} をファーム中` : `${next.chapter}-${next.index} に挑戦中`;
+    const st = rpg();
+    return `ステージ ${st.stage}${st.asc.n ? `　転生${st.asc.n}回` : ""}${canAscend() ? "　転生できる" : ""}`;
   },
   banner: () => {
     const h = pickupHero();

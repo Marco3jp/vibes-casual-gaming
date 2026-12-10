@@ -14,8 +14,7 @@ import { RPG_ITEMS } from "../src/games/rpg/items";
 import { SURVIVOR_ITEMS } from "../src/games/survivor/items";
 import type { StageDef } from "../src/games/puzzle/engine";
 import { genSurvivorStages } from "../src/games/survivor/gen";
-import { CHAPTERS, DUNGEONS, DUNGEON_LEVELS, MONSTERS, STAGES_PER_CHAPTER, genDungeonStage, genHeroes, genStage } from "../src/games/rpg/gen";
-import type { StageDef as RpgStage } from "../src/games/rpg/data";
+import { CHAPTERS, MONSTERS, genHeroes, tuneOne, tuneTargets } from "../src/games/rpg/gen";
 
 registerItems([...PUZZLE_ITEMS, ...SURVIVOR_ITEMS, ...RPG_ITEMS]);
 
@@ -86,17 +85,13 @@ async function rpg() {
   const t0 = performance.now();
   write("rpg-heroes.json", genHeroes());
   write("rpg-monsters.json", MONSTERS);
-  const ids = Array.from({ length: CHAPTERS.length * STAGES_PER_CHAPTER }, (_, i) => i);
-  const stages = await pool<number, RpgStage>("rpg", ids, "アルカナのステージ");
-  write("rpg-stages.json", { chapters: CHAPTERS, stages });
-  const djobs = DUNGEONS.flatMap((_, k) => DUNGEON_LEVELS.map((_, l) => [k, l] as [number, number]));
-  const dstages = await pool<[number, number], RpgStage>("dungeon", djobs, "ダンジョン");
-  write("rpg-dungeons.json", dstages);
+  // ステージは終わりがないので表にせず、ゲームが番号から作る。ここでは敵の強さの調整の倍率だけを測る
+  const targets = tuneTargets();
+  const tuned = await pool<number, ReturnType<typeof tuneOne>>("rpg", targets.map((_, k) => k), "アルカナの敵の強さ");
+  const tune = Object.fromEntries(tuned.map((t) => [t.key, t.mul]));
+  write("rpg-stages.json", { chapters: CHAPTERS, tune });
   console.log(`アルカナ: ${((performance.now() - t0) / 1000).toFixed(1)}秒`);
-  for (const s of stages) {
-    const r = s.rates!;
-    if (s.index === 1 || s.boss) console.log(`  ${String(s.id).padStart(2)} ${s.name.padEnd(10, "　")} Lv${s.refLevel} 倍率${s.enemies[0].mul} 有利${pct(r.adv)} 普通${pct(r.neutral)} 不利${pct(r.disadv)} 不利+8Lv${pct(r.over)}`);
-  }
+  for (const t of tuned) console.log(`  ${t.key.padEnd(10)} 倍率${t.mul} 勝率${pct(t.rate)}`);
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`.padStart(4);
@@ -122,6 +117,8 @@ if (isMainThread) {
       parentPort!.postMessage(tuneStage(def, n, id * 1000));
     });
   }
-  if (task === "rpg") parentPort!.on("message", (i: number) => parentPort!.postMessage(genStage(i, n)));
-  if (task === "dungeon") parentPort!.on("message", ([k, l]: [number, number]) => parentPort!.postMessage(genDungeonStage(k, l, n)));
+  if (task === "rpg") {
+    const targets = tuneTargets();
+    parentPort!.on("message", (k: number) => parentPort!.postMessage(tuneOne(targets[k], n)));
+  }
 }
