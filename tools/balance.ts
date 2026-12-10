@@ -20,8 +20,8 @@ import { fileURLToPath } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { CHARS, type SurvivorStage } from "../src/games/survivor/data";
 import { BOT_BOSS_LIMIT, botRun, type BotResult } from "../src/games/survivor/bot";
-import { META_PROFILES, advantage, genSurvivorStages } from "../src/games/survivor/gen";
-import { DTYPE_NAME, WEAPONS } from "../src/games/survivor/data";
+import { MASTERY_PROFILES, META_PROFILES, advantage, genSurvivorStages } from "../src/games/survivor/gen";
+import { DTYPE_NAME, PASSIVES, WEAPONS } from "../src/games/survivor/data";
 
 const args = process.argv.slice(2);
 const runs = Number(args.find((a) => a.startsWith("--runs="))?.split("=")[1] ?? 12);
@@ -50,7 +50,8 @@ function runJob(stages: SurvivorStage[], j: Job): BotResult {
   const adv = advantage(stage);
   const types = j.style === "weak" ? adv.good : adv.bad;
   const favor = WEAPONS.filter((w) => types.includes(w.dtype)).map((w) => w.id);
-  return botRun({ stage, char: CHARS.find((c) => c.id === j.char)!, meta: META_PROFILES[j.profile], seed: j.seed }, favor);
+  const mastery = Object.fromEntries([...WEAPONS, ...PASSIVES].map((x) => [x.id, MASTERY_PROFILES[j.profile]]));
+  return botRun({ stage, char: CHARS.find((c) => c.id === j.char)!, meta: META_PROFILES[j.profile], mastery, seed: j.seed }, favor);
 }
 
 async function pool<T, R>(jobs: T[], task: string, extra: unknown): Promise<R[]> {

@@ -13,5 +13,5 @@ export const missions: MissionDef[] = [
 export const achievements: AchievementDef[] = [
   { id: "sv.a.stage", game: "survivor", key: "survivor.stage", label: "サバイバーのステージ{n}をクリア", tiers: [1, 2, 3, 4, 5, 6, 7, 8].map((t, i) => ({ target: t, rewards: [{ item: GEM, n: 60 + i * 30 }, { item: YEN, n: [50, 100, 150, 200, 300, 400, 600, 1000][i] }] })) },
   { id: "sv.a.kills", game: "survivor", key: "survivor.kills", label: "サバイバーで累計{n}体倒す", tiers: [1000, 5000, 20000, 60000].map((t, i) => ({ target: t, rewards: [{ item: SV.coin, n: 1000 * (i + 1) }, { item: GEM, n: 100 * (i + 1) }] })) },
-  { id: "sv.a.level", game: "survivor", key: "survivor.level", label: "1回のプレイでレベル{n}", tiers: [10, 20, 30, 40].map((t, i) => ({ target: t, rewards: [{ item: SV.reroll, n: 3 + i * 2 }, { item: GEM, n: 80 * (i + 1) }] })) },
+  { id: "sv.a.level", game: "survivor", key: "survivor.level", label: "1回のプレイでレベル{n}", tiers: [6, 10, 14, 18].map((t, i) => ({ target: t, rewards: [{ item: SV.reroll, n: 3 + i * 2 }, { item: GEM, n: 80 * (i + 1) }] })) },
 ];

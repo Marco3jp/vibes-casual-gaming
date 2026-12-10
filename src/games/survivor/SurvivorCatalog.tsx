@@ -1,4 +1,4 @@
-import { CHARS, DTYPE_NAME, ENEMIES, WEAPONS } from "./data";
+import { CHARS, DTYPE_NAME, ENEMIES, WEAPONS, WEAPON_MAX } from "./data";
 import { glowSpriteUrl } from "./render";
 import { STAGES } from "./state";
 
@@ -31,7 +31,7 @@ export function SurvivorCatalog() {
           <tr>
             <th>武器</th>
             <th>種類</th>
-            <th>Lv1→7 威力</th>
+            <th>Lv1→{WEAPON_MAX} 威力</th>
             <th>間隔</th>
             <th>進化</th>
           </tr>
@@ -42,10 +42,10 @@ export function SurvivorCatalog() {
               <td>{w.name}</td>
               <td>{DTYPE_NAME[w.dtype]}</td>
               <td>
-                {w.levels[0].dmg}→{w.levels[6].dmg}
+                {w.levels[0].dmg}→{w.levels[WEAPON_MAX - 1].dmg}
               </td>
               <td>
-                {w.levels[0].cd}→{w.levels[6].cd}
+                {w.levels[0].cd}→{w.levels[WEAPON_MAX - 1].cd}
               </td>
               <td>{w.evo ? `${w.evo.name}` : "-"}</td>
             </tr>

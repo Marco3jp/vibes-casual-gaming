@@ -1,8 +1,8 @@
 // サバイバーの1回分の進行。描画と入力から切り離してあるので、ボットでも同じものを回せる
 import { Rng } from "../../core/rng";
 import {
-  BOSS_BASE, CHARS, ENEMIES, HARD, PASSIVES, WEAPONS,
-  type CharDef, type DType, type EnemyDef, type SurvivorStage, type WeaponDef, type WeaponLv,
+  BOSS_BASE, CHARS, ENEMIES, HARD, LOADOUT, PASSIVES, WEAPONS, WEAPON_MAX, masteryMul, passiveEffect,
+  type CharDef, type DType, type EnemyDef, type Loadout, type SurvivorStage, type WeaponDef, type WeaponLv,
 } from "./data";
 
 export interface Enemy {
@@ -99,6 +99,10 @@ export interface RunConfig {
   dash?: boolean;
   /** 何周目か。2周目以降は敵が強い */
   hard?: boolean;
+  /** レベルアップに出す武器とパッシブ。省くと全部 */
+  loadout?: Loadout;
+  /** 武器・パッシブの id ごとの熟練度 */
+  mastery?: Record<string, number>;
 }
 
 const VIEW_R = 520;
@@ -107,7 +111,7 @@ const MAX_ENEMIES = 420;
 export const ELITE_EVERY = 30;
 
 export function xpNeed(level: number): number {
-  return Math.floor(3 + (level - 1) * 2.5 + Math.pow(level, 1.6) / 2);
+  return Math.floor(2 + 1.2 * Math.pow(level, 2.2));
 }
 
 export class World {
@@ -161,20 +165,27 @@ export class World {
   pl(id: string): number {
     return this.passives[id] ?? 0;
   }
+  /** パッシブ id がレベル lv（省くといま）のときの効果 */
+  pe(id: string, lv = this.pl(id)): number {
+    return passiveEffect(PASSIVES.find((p) => p.id === id)!, lv, this.mastery(id));
+  }
+  mastery(id: string): number {
+    return this.cfg.mastery?.[id] ?? 0;
+  }
   dmgMul(): number {
-    return (1 + this.pl("might") * 0.1) * (1 + (this.cfg.meta.power ?? 0) * 0.08) * (1 + (this.cfg.char.bonus.dmg ?? 0)) * (this.cfg.hard ? 1 : 1);
+    return (1 + this.pe("might")) * (1 + (this.cfg.meta.power ?? 0) * 0.08) * (1 + (this.cfg.char.bonus.dmg ?? 0));
   }
   cdMul(): number {
-    return (1 - this.pl("haste") * 0.08) * (1 - (this.cfg.meta.haste ?? 0) * 0.04);
+    return (1 - this.pe("haste")) * (1 - (this.cfg.meta.haste ?? 0) * 0.04);
   }
   areaMul(): number {
-    return (1 + this.pl("area") * 0.1) * (1 + (this.cfg.char.bonus.area ?? 0));
+    return (1 + this.pe("area")) * (1 + (this.cfg.char.bonus.area ?? 0));
   }
   speed(): number {
-    return 160 * (1 + this.pl("swift") * 0.08) * (1 + (this.cfg.meta.speed ?? 0) * 0.05) * (1 + (this.cfg.char.bonus.speed ?? 0));
+    return 160 * (1 + this.pe("swift")) * (1 + (this.cfg.meta.speed ?? 0) * 0.05) * (1 + (this.cfg.char.bonus.speed ?? 0));
   }
   pickupR(): number {
-    return 60 * (1 + this.pl("magnet") * 0.3) * (1 + (this.cfg.meta.magnet ?? 0) * 0.2);
+    return 60 * (1 + this.pe("magnet")) * (1 + (this.cfg.meta.magnet ?? 0) * 0.2);
   }
   stat(w: OwnedWeapon): WeaponLv {
     const def = WEAPONS.find((d) => d.id === w.id)!;
@@ -183,10 +194,10 @@ export class World {
       for (const [k, m] of Object.entries(def.evo.mul)) s[k as keyof WeaponLv] *= m!;
       s.count = Math.round(s.count);
     }
-    s.dmg *= this.dmgMul();
+    s.dmg *= this.dmgMul() * masteryMul(this.mastery(w.id));
     s.cd *= this.cdMul();
     s.area *= def.id === "laser" ? 1 + (this.areaMul() - 1) * 0.5 : this.areaMul();
-    if (["bolt", "missile", "boomerang", "chain"].includes(def.id)) s.count += Math.floor(this.pl("multi") / 2);
+    if (["bolt", "missile", "boomerang", "chain"].includes(def.id)) s.count += this.pe("multi");
     return s;
   }
 
@@ -202,7 +213,7 @@ export class World {
       this.facing = Math.atan2(my, mx);
     }
     this.invuln = Math.max(0, this.invuln - dt);
-    const regen = this.pl("regen") * 0.5;
+    const regen = this.pe("regen");
     if (regen) this.hp = Math.min(this.maxHp, this.hp + regen * dt);
     this.spawn(dt);
     this.buildGrid();
@@ -720,19 +731,23 @@ export class World {
     const evo = this.evoCandidates();
     out.push(...evo);
     const pool: Choice[] = [];
+    const lo = this.cfg.loadout;
     for (const w of this.weapons) {
       const def = WEAPONS.find((d) => d.id === w.id)!;
-      if (w.lv < 7) pool.push({ kind: "weapon", id: w.id, name: def.name, icon: "w", hue: def.hue, lv: w.lv + 1, desc: def.desc });
+      if (w.lv < WEAPON_MAX) pool.push({ kind: "weapon", id: w.id, name: def.name, icon: "w", hue: def.hue, lv: w.lv + 1, desc: def.desc });
     }
-    if (this.weapons.length < 5) {
-      for (const def of WEAPONS) if (!this.weapons.some((w) => w.id === def.id)) pool.push({ kind: "weapon", id: def.id, name: def.name, icon: "w", hue: def.hue, lv: 1, desc: def.desc });
+    if (this.weapons.length < LOADOUT.weapons) {
+      for (const def of WEAPONS) {
+        if (this.weapons.some((w) => w.id === def.id) || (lo && !lo.weapons.includes(def.id))) continue;
+        pool.push({ kind: "weapon", id: def.id, name: def.name, icon: "w", hue: def.hue, lv: 1, desc: def.desc });
+      }
     }
     const owned = Object.keys(this.passives);
     for (const p of PASSIVES) {
       const lv = this.passives[p.id] ?? 0;
       if (lv >= p.max) continue;
-      if (lv === 0 && owned.length >= 5) continue;
-      pool.push({ kind: "passive", id: p.id, name: p.name, icon: p.icon, hue: 0, lv: lv + 1, desc: p.desc });
+      if (lv === 0 && (owned.length >= LOADOUT.passives || (lo && !lo.passives.includes(p.id)))) continue;
+      pool.push({ kind: "passive", id: p.id, name: p.name, icon: p.icon, hue: 0, lv: lv + 1, desc: p.text(this.pe(p.id, lv + 1)) });
     }
     this.rng.shuffle(pool);
     // 持っている武器の強化を少し出やすくする
@@ -753,8 +768,8 @@ export class World {
     const out: Choice[] = [];
     for (const w of this.weapons) {
       const def = WEAPONS.find((d) => d.id === w.id)!;
-      if (def.evo && !w.evo && w.lv >= 7 && (this.passives[def.evo.passive] ?? 0) > 0) {
-        out.push({ kind: "evo", id: w.id, name: def.evo.name, icon: "✨", hue: def.hue, lv: 8, desc: `進化！${def.evo.desc}` });
+      if (def.evo && !w.evo && w.lv >= WEAPON_MAX && (this.passives[def.evo.passive] ?? 0) > 0) {
+        out.push({ kind: "evo", id: w.id, name: def.evo.name, icon: "✨", hue: def.hue, lv: WEAPON_MAX + 1, desc: `進化！${def.evo.desc}` });
       }
     }
     return out;
@@ -766,10 +781,12 @@ export class World {
       if (w) w.lv++;
       else this.weapons.push({ id: c.id, lv: 1, cdT: 0.2, evo: false });
     } else if (c.kind === "passive") {
+      const before = this.pe(c.id);
       this.passives[c.id] = (this.passives[c.id] ?? 0) + 1;
       if (c.id === "vigor") {
-        this.maxHp += 20;
-        this.hp += 20;
+        const up = Math.round(this.pe(c.id) - before);
+        this.maxHp += up;
+        this.hp += up;
       }
     } else if (c.kind === "evo") {
       const w = this.weapons.find((x) => x.id === c.id);

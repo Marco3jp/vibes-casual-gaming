@@ -96,6 +96,9 @@ try {
   await dismiss();
   await page.locator("[data-game]").nth(1).click();
   await shot("15-survivor-lobby", 800);
+  await page.locator('[aria-label="持ち込むパッシブ"] button').first().click();
+  await shot("15b-survivor-loadout", 500);
+  await page.locator(".sheet .x").click();
   await click("出撃！");
   await page.waitForTimeout(800);
   await page.keyboard.down("d");

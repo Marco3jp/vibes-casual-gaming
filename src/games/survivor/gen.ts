@@ -35,6 +35,9 @@ export const META_PROFILES: Record<string, Record<string, number>> = {
   最大: { power: 10, hp: 10, armor: 5, haste: 5, speed: 5, magnet: 5, growth: 5, revival: 1 },
 };
 
+/** 永続強化の段階ごとの、持ち込んだ武器とパッシブの熟練度 */
+export const MASTERY_PROFILES: Record<string, number> = { なし: 0, 少し: 1, 中: 2, 多め: 3, 最大: 5 };
+
 /** ステージごとに、越えられるはずの永続強化の段階（META_PROFILES の名前）。ボスの HP はこの段階に合わせて決める */
 export const STAGE_PROFILE = ["なし", "なし", "少し", "中", "中", "多め", "多め", "最大"];
 
@@ -54,10 +57,10 @@ export interface SurvivorTuning {
 }
 
 export const DEFAULT_TUNING: SurvivorTuning = {
-  hpMul: [1, 1.25, 1.5, 1.8, 2.1, 2.5, 3, 3.6],
+  hpMul: [1, 1.25, 1.5, 1.8, 2.1, 2.5, 3, 4.2],
   hpGrowth: [0.6, 0.72, 0.84, 1, 1.16, 1.32, 1.5, 1.7],
   dmgMul: [1, 1.1, 1.2, 1.3, 1.45, 1.6, 1.75, 2],
-  bossHp: [4300, 5000, 3000, 10400, 6300, 14000, 9000, 8000],
+  bossHp: [3600, 4000, 2600, 12000, 6500, 15000, 12000, 13000],
   baseBudget: 1.6,
   budgetGrowth: 0.25,
 };

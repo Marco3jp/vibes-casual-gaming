@@ -8,11 +8,12 @@ import { S, commit, useSave } from "../../core/store";
 import { fmtMinSec } from "../../core/time";
 import { confetti } from "../../ui/fx";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
-import { Btn, Section, Stats } from "../../ui/kit";
+import { Btn, Help, Section, Stats } from "../../ui/kit";
 import { RewardRow } from "../../ui/widgets";
 import { vipLevel, vipPerks } from "../../content/common";
 import {
-  CHARS, CLEAR_GEMS, DOUBLE_COIN_GEMS, DTYPE_NAME, ENEMIES, FREE_REROLLS, HARD, META, MILESTONE_GEMS, MILESTONE_GEMS_HARD, PASSIVES, REVIVE_GEMS, WEAPONS, metaCost, runCoins,
+  CHARS, CLEAR_GEMS, DOUBLE_COIN_GEMS, DTYPE_NAME, ENEMIES, FREE_REROLLS, HARD, MASTERY, META, MILESTONE_GEMS, MILESTONE_GEMS_HARD, PASSIVES, REVIVE_GEMS, WEAPONS, WEAPON_MAX,
+  autoLoadout, evoPassive, evoWeapon, masteryCost, metaCost, passiveEffect, runCoins,
   type CharDef, type SurvivorStage,
 } from "./data";
 import { describeChoice } from "./describe";
@@ -35,11 +36,14 @@ function Coin({ n, size = 14 }: { n: number; size?: number }) {
   );
 }
 
+const WEAPON_SHAPE: Record<string, string> = { bolt: "tri", orbit: "diamond", aura: "circle", laser: "diamond", chain: "star", missile: "tri", nova: "hex", boomerang: "star" };
+
+function WeaponIcon({ id, size }: { id: string; size: number }) {
+  return <ShapeIcon shape={WEAPON_SHAPE[id] ?? "circle"} hue={WEAPONS.find((w) => w.id === id)!.hue} size={size} />;
+}
+
 function ChoiceIcon({ c }: { c: Choice }) {
-  if (c.kind === "weapon" || c.kind === "evo") {
-    const shape = { bolt: "tri", orbit: "diamond", aura: "circle", laser: "diamond", chain: "star", missile: "tri", nova: "hex", boomerang: "star" }[c.id] ?? "circle";
-    return <ShapeIcon shape={shape} hue={c.hue} size={48} />;
-  }
+  if (c.kind === "weapon" || c.kind === "evo") return <WeaponIcon id={c.id} size={48} />;
   if (c.kind === "coin") return <Icon icon={item(SV.coin).icon} size={40} />;
   return <span style={{ fontSize: "34px" }}>{c.icon}</span>;
 }
@@ -79,6 +83,172 @@ function MetaSheet({ id }: { id: string }) {
         )}
       </Btn>
     </Sheet>
+  );
+}
+
+type SlotKind = "weapons" | "passives";
+
+function buyMastery(id: string) {
+  const st = sv();
+  const lv = st.mastery[id] ?? 0;
+  if (lv >= MASTERY.max) return;
+  if (!pay([{ item: SV.coin, n: masteryCost(lv) }])) return;
+  st.mastery[id] = lv + 1;
+  play("levelup");
+  commit();
+}
+
+/** 熟練度の段階 m のときの効果の文 */
+function masteryText(kind: SlotKind, id: string, m: number): string {
+  if (kind === "weapons") return m ? `威力+${Math.round(m * MASTERY.per * 100)}%` : "なし";
+  const p = PASSIVES.find((x) => x.id === id)!;
+  return `Lv${p.max}で${p.text(passiveEffect(p, p.max, m))}`;
+}
+
+function SlotIcon({ kind, id, size }: { kind: SlotKind; id: string; size: number }) {
+  if (kind === "weapons") return <WeaponIcon id={id} size={size} />;
+  return <span style={{ fontSize: `${Math.round(size * 0.7)}px`, lineHeight: `${size}px` }}>{PASSIVES.find((p) => p.id === id)!.icon}</span>;
+}
+
+/** 進化の相方の名前。持ち込みに入っていれば ready */
+function partner(kind: SlotKind, id: string, lo: { weapons: string[]; passives: string[] }): { name: string; ready: boolean } | null {
+  if (kind === "weapons") {
+    const p = evoPassive(id);
+    return p ? { name: `${p.icon}${p.name}`, ready: lo.passives.includes(p.id) } : null;
+  }
+  const w = evoWeapon(id);
+  return w ? { name: w.name, ready: lo.weapons.includes(w.id) } : null;
+}
+
+/** 持ち込みの1枠。いまの中身の熟練度を上げるのと、ほかのものと入れ替えるのをここでする */
+function SlotSheet({ kind, index }: { kind: SlotKind; index: number }) {
+  useSave();
+  const st = sv();
+  const lo = st.loadout;
+  const id = lo[kind][index];
+  const fixed = kind === "weapons" && index === 0;
+  const m = st.mastery[id] ?? 0;
+  const max = m >= MASTERY.max;
+  const all = kind === "weapons" ? WEAPONS : PASSIVES;
+  const def = all.find((x) => x.id === id)!;
+  const w = kind === "weapons" ? WEAPONS.find((x) => x.id === id)! : undefined;
+  const evoW = w ?? evoWeapon(id);
+  const evoP = w ? evoPassive(id) : PASSIVES.find((p) => p.id === id);
+  const swap = (to: string) => {
+    lo[kind][index] = to;
+    play("tap");
+    commit();
+  };
+  return (
+    <Sheet
+      title={def.name}
+      foot={
+        <Btn tone="main" disabled={max} onClick={() => buyMastery(id)}>
+          {max ? (
+            "MAX"
+          ) : (
+            <>
+              <Coin n={masteryCost(m)} /> で熟練度を上げる
+            </>
+          )}
+        </Btn>
+      }
+    >
+      <div class="flex items-center gap-3">
+        <SlotIcon kind={kind} id={id} size={48} />
+        <div class="flex-1 text-sm">
+          {w ? (
+            <>
+              <b>{DTYPE_NAME[w.dtype]}</b>：{w.desc}
+            </>
+          ) : (
+            <>1レベルで{(def as (typeof PASSIVES)[number]).text(passiveEffect(def as (typeof PASSIVES)[number], 1, m))}</>
+          )}
+          {evoW?.evo && evoP && (
+            <div class="mt-1 text-xs text-muted">
+              ✨ {evoW.name} Lv{WEAPON_MAX}＋{evoP.icon}
+              {evoP.name}で「{evoW.evo.name}」に進化（{evoW.evo.desc}）
+            </div>
+          )}
+          {fixed && <div class="mt-1 text-xs text-muted">キャラの武器なので入れ替えられない</div>}
+        </div>
+      </div>
+      <Stats
+        items={[
+          { label: `熟練度（段階 ${m}/${MASTERY.max}）`, value: masteryText(kind, id, m) },
+          { label: "次の段階", value: max ? "MAX" : masteryText(kind, id, m + 1) },
+        ]}
+      />
+      {!fixed && (
+        <>
+          <div class="mt-4 mb-2 text-sm font-bold text-muted">入れ替える</div>
+          <div class="grid grid-cols-2 gap-2">
+            {all
+              .filter((x) => !lo[kind].includes(x.id))
+              .map((x) => {
+                const pt = partner(kind, x.id, lo);
+                return (
+                  <button class="tile flex items-center gap-2 px-2 py-1.5 text-left text-xs" onClick={() => swap(x.id)}>
+                    <SlotIcon kind={kind} id={x.id} size={30} />
+                    <span class="flex min-w-0 flex-col">
+                      <b class="truncate text-sm">{x.name}</b>
+                      <span class="text-muted">
+                        {kind === "weapons" ? DTYPE_NAME[(x as (typeof WEAPONS)[number]).dtype] : "パッシブ"}・熟練{st.mastery[x.id] ?? 0}
+                      </span>
+                      {pt && <span class={pt.ready ? "text-good" : "text-muted"}>✨ {pt.name}</span>}
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
+        </>
+      )}
+    </Sheet>
+  );
+}
+
+/** レベルアップに出す武器とパッシブ。武器と、それを進化させるパッシブが両方入っていると ✨ を光らせる */
+function LoadoutSection({ stage }: { stage: SurvivorStage }) {
+  const st = sv();
+  const lo = st.loadout;
+  const auto = () => {
+    const adv = advantage(stage);
+    st.loadout = autoLoadout(lo.weapons[0], WEAPONS.filter((w) => adv.good.includes(w.dtype)).map((w) => w.id));
+    play("swap");
+    commit();
+  };
+  return (
+    <Section
+      title="持ち込み"
+      aside={
+        <Btn small block={false} onClick={auto}>
+          おまかせ
+        </Btn>
+      }
+    >
+      <div class="flex flex-wrap items-center gap-x-2 text-xs text-muted">
+        <span class="flex-1">レベルアップにはここに入れたものだけが出る</span>
+        <Help>
+          武器をLv{WEAPON_MAX}にして、対になるパッシブを持っていると、レベルアップと宝箱で進化を選べる。✨が光っている枠は、相方も持ち込んでいる。熟練度は枠を押してネオンコインで上げ、1段階ごとに武器の威力かパッシブの効果が{Math.round(MASTERY.per * 100)}%増える。おまかせは、いまのステージの有利な攻撃の武器と、その相方のパッシブを入れる。
+        </Help>
+      </div>
+      {(["weapons", "passives"] as SlotKind[]).map((kind) => (
+        <div class="mt-2 grid grid-cols-4 gap-1.5" aria-label={kind === "weapons" ? "持ち込む武器" : "持ち込むパッシブ"}>
+          {lo[kind].map((id, i) => {
+            const pt = partner(kind, id, lo);
+            const def = (kind === "weapons" ? WEAPONS : PASSIVES).find((x) => x.id === id)!;
+            return (
+              <button class="tile relative flex flex-col items-center py-1.5 text-[10px]" onClick={() => openModal(() => <SlotSheet kind={kind} index={i} />)}>
+                <SlotIcon kind={kind} id={id} size={32} />
+                <b class="w-full truncate px-0.5 text-center text-[11px]">{def.name}</b>
+                <span class="text-muted tabular-nums">熟練{st.mastery[id] ?? 0}</span>
+                {pt && <span class={`sv-pair ${pt.ready ? "ready" : ""}`}>✨</span>}
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </Section>
   );
 }
 
@@ -194,6 +364,8 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
         </div>
       </Section>
 
+      <LoadoutSection stage={stage} />
+
       <Section title="パワーアップ" aside={`合計Lv${metaTotal}`}>
         <div class="grid grid-cols-3 gap-x-2 gap-y-3">
           {META.map((m) => {
@@ -258,7 +430,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
   const char = CHARS.find((c) => c.id === st.char) ?? CHARS[0];
 
   useEffect(() => {
-    const w = new World({ stage, char, meta: st.meta, seed: Date.now() & 0xffffff, dash, hard });
+    const w = new World({ stage, char, meta: st.meta, loadout: st.loadout, mastery: st.mastery, seed: Date.now() & 0xffffff, dash, hard });
     worldRef.current = w;
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
@@ -472,6 +644,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
                   </b>
                   <small>{d.main}</small>
                   {d.change && <em class="lu-change">{d.change}</em>}
+                  {d.syn && <span class={`lu-syn ${d.syn.ready ? "ready" : ""}`}>✨ {d.syn.text}</span>}
                 </div>
               </button>
             );

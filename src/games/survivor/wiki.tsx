@@ -7,10 +7,11 @@ import type { Product } from "../../core/shop";
 import { fmtMinSec } from "../../core/time";
 import { Bad, Caution, Contents, Good, H2, H3, InfoBox, ItemText, L, Note, Rewards, Small, Table, num, pct, type GameWiki, type WikiPage } from "../../wiki/parts";
 import {
-  CHARS, CLEAR_GEMS, DOUBLE_COIN_GEMS, DTYPE_NAME, ENEMIES, FREE_REROLLS, HARD, META, MILESTONE_GEMS, MILESTONE_GEMS_HARD, PASSIVES, REVIVE_GEMS, WEAPONS, metaCost,
+  CHARS, CLEAR_GEMS, DOUBLE_COIN_GEMS, DTYPE_NAME, ENEMIES, FREE_REROLLS, HARD, LOADOUT, MASTERY, META, MILESTONE_GEMS, MILESTONE_GEMS_HARD, PASSIVES, REVIVE_GEMS, WEAPONS, WEAPON_MAX,
+  masteryCost, metaCost, passiveEffect,
   type DType, type EnemyDef, type SurvivorStage, type WeaponDef,
 } from "./data";
-import { META_PROFILES, STAGE_PROFILE, advantage } from "./gen";
+import { MASTERY_PROFILES, META_PROFILES, STAGE_PROFILE, advantage } from "./gen";
 import { GAME_INFO } from "./info";
 import { SV } from "./items";
 import { glowSpriteUrl } from "./render";
@@ -57,7 +58,12 @@ function Mul({ v }: { v: number | undefined }) {
 }
 
 const weaponLink = (w: WeaponDef) => <L to={P.weapons} hash={w.name}>{w.name}</L>;
-const profileCost = (name: string) => META.reduce((a, m) => a + Array.from({ length: META_PROFILES[name][m.id] ?? 0 }, (_, lv) => metaCost(m, lv)).reduce((x, y) => x + y, 0), 0);
+/** 熟練度を 0 から lv まで上げるコイン */
+const masteryTotal = (lv: number) => Array.from({ length: lv }, (_, k) => masteryCost(k)).reduce((a, b) => a + b, 0);
+/** 段階の強化をそろえるコイン。熟練度は持ち込む武器とパッシブのぶん */
+const profileCost = (name: string) =>
+  META.reduce((a, m) => a + Array.from({ length: META_PROFILES[name][m.id] ?? 0 }, (_, lv) => metaCost(m, lv)).reduce((x, y) => x + y, 0), 0) +
+  masteryTotal(MASTERY_PROFILES[name]) * (LOADOUT.weapons + LOADOUT.passives);
 
 // ---- ページ ----
 
@@ -122,7 +128,7 @@ function Rules() {
       <H2>1プレイの流れ</H2>
       <ol class="list1">
         <li>キャラの初期武器1つで始まる。画面をドラッグ（PC は WASD）で動く。攻撃は自動</li>
-        <li>敵を倒すと経験値。レベルが上がると武器かパッシブを3つから1つ選ぶ</li>
+        <li>敵を倒すと経験値。レベルが上がると、持ち込んだ武器かパッシブを3つから1つ選ぶ</li>
         <li>
           {ELITE_EVERY}秒ごとに精鋭（大きくて硬い敵）が出る。倒すと宝箱を落とし、まれにコイン袋も落とす
         </li>
@@ -132,15 +138,28 @@ function Rules() {
       </ol>
       <H2>レベルアップと選択肢</H2>
       <ul class="list1">
-        <li>選択肢は、持っている武器の強化・新しい武器・パッシブから3つ</li>
+        <li>
+          選択肢は、持っている武器の強化・新しい武器・パッシブから3つ。出てくるのは<L to={P.rules} hash="持ち込みと熟練度">持ち込み</L>に入れたものだけ
+        </li>
         <li>
           気に入らなければ引き直せる。無料で引き直せるのは1プレイ{FREE_REROLLS}回（<L to={P.meta}>パワーアップ</L>の「引き直し」で増える）。使い切ったら <ItemText r={{ item: SV.reroll, n: 1 }} /> を使う
         </li>
         <li>
-          武器がLv7で、対になるパッシブを持っていると<L to={P.evo}>進化</L>を選べるようになる。進化は宝箱からも出る
+          武器がLv{WEAPON_MAX}で、対になるパッシブを持っていると<L to={P.evo}>進化</L>を選べるようになる。進化は宝箱からも出る。選択肢には、その武器やパッシブで進化する相手も書いてある
         </li>
         <li>
           <ItemText r={{ item: SV.dash, n: 1 }} /> を使うと、レベル3から始まる
+        </li>
+      </ul>
+      <H2 id="持ち込みと熟練度">持ち込みと熟練度</H2>
+      <ul class="list1">
+        <li>
+          ロビーの「持ち込み」で、レベルアップに出す武器を{LOADOUT.weapons}つ（1つはキャラの初期武器で外せない）、<L to={P.passives}>パッシブ</L>を{LOADOUT.passives}つ選ぶ。1回のプレイで持てる数も同じ
+        </li>
+        <li>武器と、それを進化させるパッシブを両方持ち込むと、枠の ✨ が光る</li>
+        <li>「おまかせ」は、選んでいるステージで有利な攻撃の武器と、先頭2つの武器の進化の相方・パワー・ヘイストを入れる</li>
+        <li>
+          枠を押すと熟練度を上げられる。1段階ごとに、武器は威力、パッシブは効果が{Math.round(MASTERY.per * 100)}%増える（最大{MASTERY.max}段階）。値段は<L to={P.meta} hash="熟練度">パワーアップ</L>
         </li>
       </ul>
       <H2>倒れたとき</H2>
@@ -196,13 +215,13 @@ function Chars() {
 function Weapons() {
   return (
     <>
-      <p>武器はレベル1〜7。間隔は秒で、短いほど速く撃ちます。範囲・数・貫通は武器ごとに意味が少し違います（説明を見てください）。</p>
+      <p>武器はレベル1〜{WEAPON_MAX}。間隔は秒で、短いほど速く撃ちます。範囲・数・貫通は武器ごとに意味が少し違います（説明を見てください）。威力は熟練度で上がります。</p>
       <Contents />
       <H2>一覧</H2>
       <Table
-        head={["武器", "種類", "Lv1→7 威力", "Lv1→7 間隔", "進化"]}
-        rows={WEAPONS.map((w) => [weaponLink(w), DTYPE_NAME[w.dtype], `${w.levels[0].dmg}→${w.levels[6].dmg}`, `${w.levels[0].cd}→${w.levels[6].cd}`, w.evo ? w.evo.name : "-"])}
-        sort={WEAPONS.map((w) => [w.name, w.dtype, w.levels[6].dmg, w.levels[6].cd, w.evo?.name ?? ""])}
+        head={["武器", "種類", `Lv1→${WEAPON_MAX} 威力`, `Lv1→${WEAPON_MAX} 間隔`, "進化"]}
+        rows={WEAPONS.map((w) => [weaponLink(w), DTYPE_NAME[w.dtype], `${w.levels[0].dmg}→${w.levels[WEAPON_MAX - 1].dmg}`, `${w.levels[0].cd}→${w.levels[WEAPON_MAX - 1].cd}`, w.evo ? w.evo.name : "-"])}
+        sort={WEAPONS.map((w) => [w.name, w.dtype, w.levels[WEAPON_MAX - 1].dmg, w.levels[WEAPON_MAX - 1].cd, w.evo?.name ?? ""])}
         align={["l", "c", "r", "r", "l"]}
       />
       {WEAPONS.map((w) => {
@@ -222,7 +241,7 @@ function Weapons() {
             />
             {w.evo && pas && (
               <p>
-                進化：<b>{w.evo.name}</b>（Lv7 ＋ {pas.icon}{pas.name}）— {w.evo.desc}
+                進化：<b>{w.evo.name}</b>（Lv{WEAPON_MAX} ＋ {pas.icon}{pas.name}）— {w.evo.desc}
               </p>
             )}
           </>
@@ -236,7 +255,7 @@ function Evo() {
   return (
     <>
       <p>
-        武器がLv7のときに、対になるパッシブを1つでも持っていると、レベルアップや宝箱の選択肢に進化が出ます。進化は選択肢の中でいちばん強い強化です。
+        武器がLv{WEAPON_MAX}のときに、対になるパッシブを1つでも持っていると、レベルアップや宝箱の選択肢に進化が出ます。進化は選択肢の中でいちばん強い強化です。武器とパッシブは1つずつ組になっているので、進化させたい武器の相方をロビーで<L to={P.rules} hash="持ち込みと熟練度">持ち込んで</L>おきましょう。
       </p>
       <Table
         head={["武器", "要るパッシブ", "進化後", "効果"]}
@@ -245,14 +264,16 @@ function Evo() {
           return [weaponLink(w), `${p.icon} ${p.name}`, <b>{w.evo!.name}</b>, w.evo!.desc];
         })}
       />
-      <p>
-        進化の無い武器：{WEAPONS.filter((w) => !w.evo).map((w, i) => (
-          <>
-            {i > 0 && "、"}
-            {weaponLink(w)}
-          </>
-        ))}
-      </p>
+      {WEAPONS.some((w) => !w.evo) && (
+        <p>
+          進化の無い武器：{WEAPONS.filter((w) => !w.evo).map((w, i) => (
+            <>
+              {i > 0 && "、"}
+              {weaponLink(w)}
+            </>
+          ))}
+        </p>
+      )}
     </>
   );
 }
@@ -260,13 +281,13 @@ function Evo() {
 function Passives() {
   return (
     <>
-      <p>パッシブは持っているだけで効果がある強化です。</p>
+      <p>パッシブは持っているだけで効果がある強化です。効果は熟練度で、1段階ごとに{Math.round(MASTERY.per * 100)}%増えます（下の表は熟練度0のとき）。</p>
       <Table
-        head={["", "名前", "効果", "最大Lv", "進化に使う武器"]}
+        head={["", "名前", "効果（Lvごと）", "最大Lv", "進化に使う武器"]}
         rows={PASSIVES.map((p) => [
           p.icon,
           <b>{p.name}</b>,
-          p.desc,
+          Array.from({ length: p.max }, (_, lv) => p.text(passiveEffect(p, lv + 1, 0))).join(" → "),
           p.max,
           WEAPONS.filter((w) => w.evo?.passive === p.id).map((w, i) => (
             <>
@@ -323,22 +344,31 @@ function Meta() {
         ])}
         align={["c", "l", "c", "l", "l", "r"]}
       />
+      <H2 id="熟練度">熟練度</H2>
+      <p>
+        持ち込みの枠から、武器とパッシブを1つずつ強くします。1段階ごとに武器は威力、パッシブは効果が{Math.round(MASTERY.per * 100)}%増えます。値段はどの武器・パッシブも同じです。
+      </p>
+      <Table
+        head={["段階", ...Array.from({ length: MASTERY.max }, (_, k) => k + 1), "合計"]}
+        rows={[["値段", ...Array.from({ length: MASTERY.max }, (_, k) => `🪙${num(masteryCost(k))}`), `🪙${num(masteryTotal(MASTERY.max))}`]]}
+      />
       <H2 id="強化の段階">強化の段階</H2>
       <p>
         ステージの強さは、下の段階まで強化したプレイヤーが越えられるように作られています
         <Note>ボスの HP は、その段階のボットがボスが出た時点の火力で30秒ほどで倒せる量に決めてあります</Note>。
       </p>
       <Table
-        head={["段階", "強化のレベル", "合計のコイン", "目安のステージ"]}
+        head={["段階", "強化のレベル", "熟練度", "合計のコイン", "目安のステージ"]}
         rows={Object.keys(META_PROFILES).map((name) => [
           <b>{name}</b>,
           Object.entries(META_PROFILES[name])
             .map(([id, lv]) => `${META.find((m) => m.id === id)?.name}${lv}`)
             .join("・") || "なし",
+          MASTERY_PROFILES[name],
           `🪙${num(profileCost(name))}`,
           STAGE_PROFILE.flatMap((p, i) => (p === name ? [i + 1] : [])).join("・") || "-",
         ])}
-        align={["c", "l", "r", "c"]}
+        align={["c", "l", "c", "r", "c"]}
       />
       <H2>ショップの商品</H2>
       <ul class="list1">
