@@ -3238,14 +3238,15 @@ h3 {
   min-height: 250px;
   scroll-snap-align: start;
 }
-/* 画面の外に通知のある筐体があるときの、列の端の印。押すと1台ぶん流れる */
+/* 画面の外に通知のある筐体があるときの、列の端の印。押すと1台ぶん流れる。
+   筐体の画面に重ならないよう、飾りの操作盤の高さに置く */
 .arcade-more {
   position: absolute;
-  top: 45%;
+  bottom: 22px;
   display: grid;
   place-items: center;
   width: 30px;
-  height: 44px;
+  height: 36px;
   font-size: 14px;
   font-weight: 900;
   background: var(--color-base-300);
