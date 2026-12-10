@@ -183,6 +183,75 @@ try {
     await closeTop();
     await page.waitForTimeout(300);
   }
+  // スロット。当たり・フリースピンは開発用の止まる位置の指定（src/games/slots/dev.ts）で、章の節目はセーブを書き換えて起こす
+  type Sl = { force: (k: string) => void };
+  const slotsDone = async () => page.locator(".sl-spin:not([disabled])").waitFor({ timeout: 90_000 });
+  await dismiss();
+  await page.locator('[data-game="slots"]').click();
+  await shot("39-slots-hall", 800);
+  await page.getByText("毎日のメダル配布").click();
+  await shot("40-slots-daily", 900);
+  await page.locator(".reward-pop").first().click().catch(() => {});
+  await page.waitForTimeout(600);
+  await page.getByRole("button", { name: "この台で遊ぶ" }).click();
+  await shot("41-slots-picnic", 600);
+  await page.locator(".sl-spin").click();
+  await shot("42-slots-spinning", 300);
+  await slotsDone();
+  await shot("43-slots-result", 300);
+  await page.getByRole("button", { name: "遊び方と配当表" }).click();
+  await shot("44-slots-paytable", 600);
+  await page.locator(".sheet .x").click();
+  await page.evaluate(() => (window as unknown as { __slots: Sl }).__slots.force("big"));
+  await page.locator(".sl-spin").click();
+  await page.locator(".sl-banner").waitFor({ timeout: 8000 });
+  await shot("45-slots-bigwin", 700);
+  await slotsDone();
+  await page.getByRole("button", { name: "オート" }).click();
+  await shot("46-slots-auto", 500);
+  await page.getByRole("button", { name: /回まわす/ }).click();
+  await shot("47-slots-auto-running", 2500);
+  await page.getByRole("button", { name: /^オートを止める/ }).click();
+  await slotsDone();
+  await page.locator(".back").first().click();
+  await page.locator('[data-machine="deep"]').click();
+  await page.getByRole("button", { name: "この台で遊ぶ" }).click();
+  await page.evaluate(() => (window as unknown as { __pa: Pa }).__pa.grant([{ item: "slots:medal", n: 2000 }], { silent: true }));
+  await page.evaluate(() => (window as unknown as { __slots: Sl }).__slots.force("bonus"));
+  await page.locator(".sl-spin").click();
+  await page.locator(".sl-banner.fs").waitFor({ timeout: 8000 });
+  await shot("48-slots-freespin-in", 500);
+  await page.locator(".sl-progress.fs").waitFor({ timeout: 8000 });
+  await shot("49-slots-freespin", 1500);
+  await slotsDone();
+  await shot("50-slots-freespin-end", 300);
+  await page.locator(".back").first().click();
+  await page.locator('[data-machine="comet"]').click();
+  await shot("51-slots-hall-comet", 600);
+  await page.getByRole("button", { name: "この台で遊ぶ" }).click();
+  // 第1章の終わりの1ポイント手前にする
+  await page.evaluate(() => {
+    const pa = (window as unknown as { __pa: { S: () => { games: { slots: { engines: { comet: { points: number; pot: number } } } } }; commit: () => void } }).__pa;
+    const e = pa.S().games.slots.engines.comet;
+    e.points = 199;
+    e.pot = 87;
+    pa.commit();
+  });
+  await shot("52-slots-comet", 300);
+  await page.locator(".sl-spin").click();
+  await page.locator(".sl-chapter").waitFor({ timeout: 8000 });
+  await shot("53-slots-chapter", 900);
+  await page.getByRole("button", { name: "旅を続ける" }).click();
+  await slotsDone();
+  await page.locator(".back").first().click();
+  await page.locator(".back").first().click();
+  await page.waitForTimeout(500);
+  for (let k = 0; k < 4; k++) {
+    await dismiss();
+    await closeTop();
+    await page.waitForTimeout(300);
+  }
+
   const menu = async (label: string) => {
     await page.locator('[aria-label="メニュー"]').click();
     await page.locator(".acct-menu button", { hasText: label }).click();
