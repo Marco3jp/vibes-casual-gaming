@@ -11,15 +11,16 @@ import { Sheet, closeModal, openModal } from "../../ui/modal";
 import { Btn, Section, Stats } from "../../ui/kit";
 import { RewardRow } from "../../ui/widgets";
 import { vipLevel, vipPerks } from "../../content/common";
-import { CHARS, DTYPE_NAME, ENEMIES, FREE_REROLLS, META, PASSIVES, WEAPONS, metaCost, type CharDef, type SurvivorStage } from "./data";
+import {
+  CHARS, CLEAR_GEMS, DOUBLE_COIN_GEMS, DTYPE_NAME, ENEMIES, FREE_REROLLS, HARD, META, MILESTONE_GEMS, MILESTONE_GEMS_HARD, PASSIVES, REVIVE_GEMS, WEAPONS, metaCost, runCoins,
+  type CharDef, type SurvivorStage,
+} from "./data";
 import { describeChoice } from "./describe";
 import { advantage } from "./gen";
 import { SV } from "./items";
 import { glowSprite, render } from "./render";
 import { World, xpNeed, type Choice } from "./sim";
 import { STAGES, sv } from "./state";
-
-const REVIVE_GEMS = 50;
 
 function ShapeIcon({ shape, hue, size = 40 }: { shape: string; hue: number; size?: number }) {
   const spr = glowSprite(shape, hue, size * 0.28, 62);
@@ -147,7 +148,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
         </div>
         {st.cleared[stage.id] ? (
           <label class="mt-2 flex cursor-pointer items-center justify-between text-sm">
-            ハードモード（敵が強い・報酬3倍）
+            ハードモード（敵が強い・報酬{HARD.coins}倍）
             <input type="checkbox" class="toggle toggle-sm" checked={hard} onChange={(e) => setHard((e.target as HTMLInputElement).checked)} />
           </label>
         ) : null}
@@ -212,10 +213,6 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
     </div>
   );
 }
-
-/** 3・6・8面の初回クリアで足すジェム。ふつうと高難度で別に1回ずつ */
-const MILESTONE_GEMS: Record<number, number> = { 3: 60, 6: 120, 8: 300 };
-const MILESTONE_GEMS_HARD: Record<number, number> = { 3: 180, 6: 300, 8: 600 };
 
 interface RunEnd {
   clear: boolean;
@@ -503,14 +500,13 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
   const st = sv();
   const [doubled, setDoubled] = useState(false);
   const greed = 1 + (st.meta.greed ?? 0) * 0.12 + vipPerks(vipLevel(S().spent)).coinBonus;
-  const mult = (r.hard ? 3 : 1) * (r.clear ? 1.5 : 1);
-  const base = Math.round((r.coins + r.kills * 0.6 + r.time * 0.8) * greed * mult * (1 + r.stage.id * 0.15));
+  const base = runCoins({ ...r, stageId: r.stage.id }, greed);
   const [{ rewards, milestone }] = useState(() => {
     const out: Reward[] = [{ item: SV.coin, n: base }];
     const prev = st.cleared[r.stage.id] ?? 0;
     const tier = r.hard ? 2 : 1;
     const bonus = r.clear && prev < tier ? (r.hard ? MILESTONE_GEMS_HARD : MILESTONE_GEMS)[r.stage.id] : undefined;
-    if (r.clear && prev < tier) out.push({ item: GEM, n: (r.hard ? 100 : 50) + (bonus ?? 0) });
+    if (r.clear && prev < tier) out.push({ item: GEM, n: (r.hard ? CLEAR_GEMS.hard : CLEAR_GEMS.normal) + (bonus ?? 0) });
     return { rewards: out, milestone: !!bonus };
   });
   useEffect(() => {
@@ -532,7 +528,7 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
     grant(rewards, { silent: !milestone, title: r.clear ? "ステージクリア報酬" : "獲得報酬" });
   }, []);
   const double = () => {
-    if (!pay([{ item: GEM, n: 30 }])) return;
+    if (!pay([{ item: GEM, n: DOUBLE_COIN_GEMS }])) return;
     grant([{ item: SV.coin, n: base }], { title: "コイン2倍！" });
     setDoubled(true);
   };
@@ -561,7 +557,7 @@ function Results({ r, onBack }: { r: RunEnd; onBack: () => void }) {
         <RewardRow rewards={rewards} size={30} />
         {!doubled ? (
           <Btn act="buyGem" tone="main" onClick={double}>
-            💎30 でコインを2倍にする
+            💎{DOUBLE_COIN_GEMS} でコインを2倍にする
           </Btn>
         ) : (
           <div class="text-muted">2倍で受け取りました</div>

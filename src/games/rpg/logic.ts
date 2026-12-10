@@ -12,7 +12,8 @@ import { dayKey, weekKey } from "../../core/time";
 import type { CombatantInit } from "./battle";
 import { enemyTeam } from "./gen";
 import {
-  FARM_GEMS_PER_HOUR, FARM_PER_HOUR, IDLE_CAP_H, MAX_RANK, elemMul, expNeed, goldNeed, heroStats, levelCap, powerOf, rankCost,
+  DUST_BY_RARITY, FARM_GEMS_PER_HOUR, FARM_PER_HOUR, HARD_PITY, IDLE_CAP_H, MAX_DUPES, MAX_RANK, PICKUP4_SHARE, PICKUP_SHARE, PULL_GEMS, RATES, SOFT_PITY,
+  SOFT_PITY_STEP, elemMul, expNeed, goldNeed, heroStats, levelCap, powerOf, rankCost,
   type HeroDef, type MonsterDef, type StageDef,
 } from "./data";
 import { EXP_VALUE, RP, type Element } from "./items";
@@ -23,10 +24,7 @@ export const CHAPTERS = (stagesData as { chapters: { name: string; element: Elem
 export const STAGES = (stagesData as unknown as { stages: StageDef[] }).stages;
 export const DUNGEON_STAGES = dungeonsData as unknown as StageDef[];
 
-export const PULL_GEMS = 160;
-export const RATES = { 5: 0.03, 4: 0.15 };
-export const SOFT_PITY = 74;
-export const HARD_PITY = 90;
+export { HARD_PITY, PULL_GEMS, RATES, SOFT_PITY };
 
 export interface OwnedHero {
   id: string;
@@ -181,7 +179,7 @@ export interface PullResult {
 
 function rollRarity(rng: Rng, pity: number): 3 | 4 | 5 {
   let p5 = RATES[5];
-  if (pity >= SOFT_PITY) p5 += (pity - SOFT_PITY + 1) * 0.06;
+  if (pity >= SOFT_PITY) p5 += (pity - SOFT_PITY + 1) * SOFT_PITY_STEP;
   if (pity >= HARD_PITY - 1) p5 = 1;
   const r = rng.next();
   if (r < p5) return 5;
@@ -210,7 +208,7 @@ export function pull(n: number, banner: "pickup" | "standard"): PullResult[] | n
     let h: HeroDef;
     if (rar === 5) {
       st.pity = 0;
-      if (banner === "pickup" && (st.guaranteed || rng.chance(0.5))) {
+      if (banner === "pickup" && (st.guaranteed || rng.chance(PICKUP_SHARE))) {
         h = feat;
         st.guaranteed = false;
       } else {
@@ -219,7 +217,7 @@ export function pull(n: number, banner: "pickup" | "standard"): PullResult[] | n
         if (banner === "pickup") st.guaranteed = true;
       }
     } else if (rar === 4) {
-      h = banner === "pickup" && rng.chance(0.5) ? rng.pick(feat4) : rng.pick(HEROES.filter((x) => x.rarity === 4));
+      h = banner === "pickup" && rng.chance(PICKUP4_SHARE) ? rng.pick(feat4) : rng.pick(HEROES.filter((x) => x.rarity === 4));
     } else h = rng.pick(HEROES.filter((x) => x.rarity === 3));
     out.push(addHero(h, rar === 5 && rng.chance(0.3)));
   }
@@ -236,11 +234,11 @@ export function addHero(h: HeroDef, fakeout = false): PullResult {
     st.fresh.push(h.id);
     return { hero: h, kind: "new", dust: 0, fakeout };
   }
-  if (own.dupes < 5) {
+  if (own.dupes < MAX_DUPES) {
     own.dupes++;
     return { hero: h, kind: "dupe", dust: 0, fakeout };
   }
-  const dust = { 3: 2, 4: 10, 5: 50 }[h.rarity];
+  const dust = DUST_BY_RARITY[h.rarity];
   addRaw(RP.dust, dust);
   return { hero: h, kind: "dust", dust, fakeout };
 }

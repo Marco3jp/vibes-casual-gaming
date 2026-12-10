@@ -1,6 +1,7 @@
 import { achievements, missions } from "./missions";
 import { pay } from "../../core/economy";
 import { DRINK_FARM_H } from "../../core/items";
+import { GAME_INFO } from "./info";
 import { registerGame, registerUse } from "../../core/registry";
 import { msToNextWeek } from "../../core/time";
 import { go } from "../../ui/router";
@@ -10,13 +11,7 @@ import { RpgCatalog } from "./RpgCatalog";
 import { RpgScreen } from "./Rpg";
 
 registerGame({
-  id: "rpg",
-  name: "星紋のアルカナ",
-  tagline: "紋章の英霊を召喚して育てるオートバトルRPG。属性の弱点を突け",
-  genre: "ヘビー",
-  icon: "✴️",
-  hue: 265,
-  theme: "arcana",
+  ...GAME_INFO,
   items: RPG_ITEMS,
   missions,
   achievements,

@@ -176,6 +176,24 @@ export const META: MetaDef[] = [
 /** 永続強化なしで、1回のプレイで無料で引き直せる回数 */
 export const FREE_REROLLS = 1;
 
+/** 1度クリアしたステージで選べるハードモード。敵の HP・与えるダメージとコインの倍率 */
+export const HARD = { hp: 2.2, dmg: 1.5, coins: 3 };
+/** 倒れたときにジェムで復活する値段。2回目は2倍、3回目は3倍 */
+export const REVIVE_GEMS = 50;
+/** 結果の画面で、受け取ったコインをもう1回ぶん受け取る値段 */
+export const DOUBLE_COIN_GEMS = 30;
+/** ステージの初回クリアのジェム。ふつうとハードで別に1回ずつ */
+export const CLEAR_GEMS = { normal: 50, hard: 100 };
+/** 3・6・8面の初回クリアで足すジェム。ふつうとハードで別に1回ずつ */
+export const MILESTONE_GEMS: Record<number, number> = { 3: 60, 6: 120, 8: 300 };
+export const MILESTONE_GEMS_HARD: Record<number, number> = { 3: 180, 6: 300, 8: 600 };
+
+/** 1プレイで受け取るネオンコイン。拾ったコイン・撃破数・生き残った秒数から決まる。greed は永続強化「強欲」と VIP の倍率 */
+export function runCoins(r: { coins: number; kills: number; time: number; clear: boolean; hard: boolean; stageId: number }, greed: number): number {
+  const mult = (r.hard ? HARD.coins : 1) * (r.clear ? 1.5 : 1);
+  return Math.round((r.coins + r.kills * 0.6 + r.time * 0.8) * greed * mult * (1 + r.stageId * 0.15));
+}
+
 export function metaCost(m: MetaDef, lv: number): number {
   return Math.round((m.base * Math.pow(m.growth, lv)) / 10) * 10;
 }

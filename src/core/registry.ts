@@ -56,6 +56,9 @@ export interface GameModule {
   Catalog?: ComponentType;
 }
 
+/** ゲームの名前と見た目。画面を読み込まずに使えるよう、各ゲームの info.ts に置く（攻略wikiから読む） */
+export type GameInfo = Pick<GameModule, "id" | "name" | "tagline" | "genre" | "icon" | "hue" | "theme">;
+
 export interface UseAction {
   label: string;
   run: () => void;
