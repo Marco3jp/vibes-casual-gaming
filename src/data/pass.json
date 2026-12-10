@@ -5,7 +5,7 @@
   [
    {
     "item": "acct:gem",
-    "n": 70
+    "n": 90
    }
   ],
   [
@@ -22,8 +22,8 @@
   ],
   [
    {
-    "item": "rpg:exp2",
-    "n": 5
+    "item": "rpg:sweep",
+    "n": 3
    }
   ],
   [
@@ -35,7 +35,7 @@
   [
    {
     "item": "acct:gem",
-    "n": 70
+    "n": 90
    }
   ],
   [
@@ -52,72 +52,8 @@
   ],
   [
    {
-    "item": "rpg:exp2",
-    "n": 5
-   }
-  ],
-  [
-   {
-    "item": "survivor:coin",
-    "n": 300
-   },
-   {
-    "item": "acct:yen",
-    "n": 100
-   }
-  ],
-  [
-   {
-    "item": "acct:gem",
-    "n": 70
-   }
-  ],
-  [
-   {
-    "item": "puzzle:hammer",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "acct:lucky",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "rpg:exp2",
-    "n": 5
-   }
-  ],
-  [
-   {
-    "item": "survivor:coin",
-    "n": 300
-   }
-  ],
-  [
-   {
-    "item": "acct:gem",
-    "n": 70
-   }
-  ],
-  [
-   {
-    "item": "puzzle:hammer",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "acct:lucky",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "rpg:exp2",
-    "n": 5
+    "item": "rpg:sweep",
+    "n": 3
    }
   ],
   [
@@ -133,7 +69,7 @@
   [
    {
     "item": "acct:gem",
-    "n": 70
+    "n": 90
    }
   ],
   [
@@ -150,8 +86,8 @@
   ],
   [
    {
-    "item": "rpg:exp2",
-    "n": 5
+    "item": "rpg:sweep",
+    "n": 3
    }
   ],
   [
@@ -163,7 +99,7 @@
   [
    {
     "item": "acct:gem",
-    "n": 70
+    "n": 90
    }
   ],
   [
@@ -180,8 +116,8 @@
   ],
   [
    {
-    "item": "rpg:exp2",
-    "n": 5
+    "item": "rpg:sweep",
+    "n": 3
    }
   ],
   [
@@ -197,7 +133,7 @@
   [
    {
     "item": "acct:gem",
-    "n": 70
+    "n": 90
    }
   ],
   [
@@ -214,8 +150,8 @@
   ],
   [
    {
-    "item": "rpg:exp2",
-    "n": 5
+    "item": "rpg:sweep",
+    "n": 3
    }
   ],
   [
@@ -227,7 +163,7 @@
   [
    {
     "item": "acct:gem",
-    "n": 70
+    "n": 90
    }
   ],
   [
@@ -244,8 +180,72 @@
   ],
   [
    {
-    "item": "rpg:exp2",
-    "n": 5
+    "item": "rpg:sweep",
+    "n": 3
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   },
+   {
+    "item": "acct:yen",
+    "n": 100
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 90
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:sweep",
+    "n": 3
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 300
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 90
+   }
+  ],
+  [
+   {
+    "item": "puzzle:hammer",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "acct:lucky",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:sweep",
+    "n": 3
    }
   ],
   [
@@ -294,108 +294,12 @@
   ],
   [
    {
-    "item": "rpg:exp3",
-    "n": 5
+    "item": "rpg:book",
+    "n": 3
    },
    {
-    "item": "rpg:gold",
-    "n": 20000
-   },
-   {
-    "item": "acct:yen",
-    "n": 125
-   }
-  ],
-  [
-   {
-    "item": "acct:gem",
-    "n": 200
-   }
-  ],
-  [
-   {
-    "item": "rpg:pticket",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "puzzle:start_prism",
-    "n": 1
-   },
-   {
-    "item": "puzzle:moves5",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "survivor:coin",
-    "n": 1500
-   },
-   {
-    "item": "survivor:revive",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "rpg:exp3",
-    "n": 5
-   },
-   {
-    "item": "rpg:gold",
-    "n": 20000
-   },
-   {
-    "item": "acct:yen",
-    "n": 125
-   },
-   {
-    "item": "rpg:ticket",
-    "n": 5
-   }
-  ],
-  [
-   {
-    "item": "acct:gem",
-    "n": 200
-   }
-  ],
-  [
-   {
-    "item": "rpg:pticket",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "puzzle:start_prism",
-    "n": 1
-   },
-   {
-    "item": "puzzle:moves5",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "survivor:coin",
-    "n": 1500
-   },
-   {
-    "item": "survivor:revive",
-    "n": 1
-   }
-  ],
-  [
-   {
-    "item": "rpg:exp3",
-    "n": 5
-   },
-   {
-    "item": "rpg:gold",
-    "n": 20000
+    "item": "rpg:ore",
+    "n": 60
    },
    {
     "item": "acct:yen",
@@ -436,12 +340,12 @@
   ],
   [
    {
-    "item": "rpg:exp3",
-    "n": 5
+    "item": "rpg:book",
+    "n": 3
    },
    {
-    "item": "rpg:gold",
-    "n": 20000
+    "item": "rpg:ore",
+    "n": 60
    },
    {
     "item": "acct:yen",
@@ -486,12 +390,12 @@
   ],
   [
    {
-    "item": "rpg:exp3",
-    "n": 5
+    "item": "rpg:book",
+    "n": 3
    },
    {
-    "item": "rpg:gold",
-    "n": 20000
+    "item": "rpg:ore",
+    "n": 60
    },
    {
     "item": "acct:yen",
@@ -532,12 +436,12 @@
   ],
   [
    {
-    "item": "rpg:exp3",
-    "n": 5
+    "item": "rpg:book",
+    "n": 3
    },
    {
-    "item": "rpg:gold",
-    "n": 20000
+    "item": "rpg:ore",
+    "n": 60
    },
    {
     "item": "acct:yen",
@@ -582,12 +486,12 @@
   ],
   [
    {
-    "item": "rpg:exp3",
-    "n": 5
+    "item": "rpg:book",
+    "n": 3
    },
    {
-    "item": "rpg:gold",
-    "n": 20000
+    "item": "rpg:ore",
+    "n": 60
    },
    {
     "item": "acct:yen",
@@ -628,12 +532,108 @@
   ],
   [
    {
-    "item": "rpg:exp3",
-    "n": 5
+    "item": "rpg:book",
+    "n": 3
    },
    {
-    "item": "rpg:gold",
-    "n": 20000
+    "item": "rpg:ore",
+    "n": 60
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   },
+   {
+    "item": "rpg:ticket",
+    "n": 5
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:book",
+    "n": 3
+   },
+   {
+    "item": "rpg:ore",
+    "n": 60
+   },
+   {
+    "item": "acct:yen",
+    "n": 125
+   }
+  ],
+  [
+   {
+    "item": "acct:gem",
+    "n": 200
+   }
+  ],
+  [
+   {
+    "item": "rpg:pticket",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "puzzle:start_prism",
+    "n": 1
+   },
+   {
+    "item": "puzzle:moves5",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "survivor:coin",
+    "n": 1500
+   },
+   {
+    "item": "survivor:revive",
+    "n": 1
+   }
+  ],
+  [
+   {
+    "item": "rpg:book",
+    "n": 3
+   },
+   {
+    "item": "rpg:ore",
+    "n": 60
    },
    {
     "item": "acct:yen",

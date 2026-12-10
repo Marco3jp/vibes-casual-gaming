@@ -47,15 +47,15 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "starter", name: "スターターパック", kind: "bundle", section: "おすすめ", price: 610, limit: { n: 1, per: "ever" }, tag: "初回限定", icon: "🌠", hue: 280,
     desc: "3つのゲームすべてがはかどる最初の一歩",
-    auto: { ratio: 14, must: [r(GEM, 600), r(RP.ticket, 10), r(PZ.moves5, 3), r(SV.revive, 2)], pool: [{ item: PZ.coin, w: 1 }, { item: RP.exp2, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.gold, w: 1 }] },
+    auto: { ratio: 14, must: [r(GEM, 600), r(RP.ticket, 10), r(PZ.moves5, 3), r(SV.revive, 2)], pool: [{ item: PZ.coin, w: 1 }, { item: RP.sweep, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.ore, w: 1 }] },
   },
   {
     id: "daily.deal", name: "デイリーお得パック", kind: "bundle", section: "毎日・毎週", price: 120, limit: { n: 1, per: "day" }, tag: "毎日1回", icon: "☀️", hue: 45,
-    auto: { ratio: 6, must: [r(GEM, 120), r("acct:lucky", 1)], pool: [{ item: "acct:drink", w: 1 }, { item: RP.exp2, w: 1 }] },
+    auto: { ratio: 6, must: [r(GEM, 120), r("acct:lucky", 1)], pool: [{ item: "acct:drink", w: 1 }, { item: RP.sweep, w: 1 }] },
   },
   {
     id: "weekly.deal", name: "ウィークリーパック", kind: "bundle", section: "毎日・毎週", price: 480, limit: { n: 1, per: "week" }, tag: "毎週1回", icon: "📅", hue: 200,
-    auto: { ratio: 7, must: [r(GEM, 600), r(RP.pticket, 3)], pool: [{ item: PZ.coin, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.exp3, w: 1 }] },
+    auto: { ratio: 7, must: [r(GEM, 600), r(RP.pticket, 3)], pool: [{ item: PZ.coin, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.book, w: 1 }] },
   },
   { id: "monthly", name: "マンスリーカード", kind: "monthly", section: "パス・カード", price: 610, contents: [r(GEM, 300)], tag: "人気No.1", icon: "📆", hue: 210, desc: "購入時に💎300、さらに30日間毎日💎90。合計💎3,000" },
   { id: "pass", name: "プレミアムパス", kind: "pass", section: "パス・カード", price: 980, tag: "実質無料", icon: "🎫", hue: 45, desc: "今シーズンのプレミアム報酬がすべて解放される" },
@@ -66,7 +66,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   },
   {
     id: "offer.levelup", name: "レベルアップ記念パック", kind: "offer", section: "期間限定", price: 980, limit: { n: 1, per: "ever" }, tag: "24時間限定", icon: "🎉", hue: 300,
-    auto: { ratio: 10, must: [r(GEM, 1000), r(RP.pticket, 5)], pool: [{ item: PZ.coin, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.exp3, w: 1 }] },
+    auto: { ratio: 10, must: [r(GEM, 1000), r(RP.pticket, 5)], pool: [{ item: PZ.coin, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.book, w: 1 }] },
   },
   {
     id: "puzzle.boosters", name: "ブースター箱", kind: "bundle", section: "パズル", game: "puzzle", price: 360, limit: { n: 3, per: "week" }, icon: "🧰", hue: 330,
@@ -96,7 +96,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   },
   {
     id: "rpg.ssr", name: "★5確定パック", kind: "bundle", section: "アルカナ", game: "rpg", price: 4900, limit: { n: 1, per: "season" }, tag: "★5確定", icon: "🌟", hue: 50,
-    auto: { ratio: 2.5, must: [r(RP.ssr, 1), r(GEM, 1600)], pool: [{ item: RP.exp3, w: 1 }, { item: RP.gold, w: 1 }] },
+    auto: { ratio: 2.5, must: [r(RP.ssr, 1), r(GEM, 1600)], pool: [{ item: RP.book, w: 1 }, { item: RP.ore, w: 1 }] },
   },
   {
     id: "rpg.pull10", name: "ピックアップ10連パック", kind: "bundle", section: "アルカナ", game: "rpg", price: 2440, limit: { n: 1, per: "week" }, icon: "🎟️", hue: 290,
@@ -104,7 +104,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   },
   {
     id: "rpg.grow", name: "育成応援パック", kind: "bundle", section: "アルカナ", game: "rpg", price: 980, limit: { n: 2, per: "week" }, icon: "📈", hue: 120,
-    auto: { ratio: 6, pool: [{ item: RP.exp3, w: 3 }, { item: RP.gold, w: 2 }, { item: RP.crystal("fire"), w: 0.5 }, { item: RP.crystal("water"), w: 0.5 }, { item: RP.crystal("wind"), w: 0.5 }, { item: RP.crystal("earth"), w: 0.5 }, { item: RP.crystal("light"), w: 0.5 }, { item: RP.crystal("dark"), w: 0.5 }] },
+    auto: { ratio: 6, pool: [{ item: RP.book, w: 2 }, { item: RP.ore, w: 2 }, { item: RP.sweep, w: 1 }, { item: RP.crystal("fire"), w: 0.5 }, { item: RP.crystal("water"), w: 0.5 }, { item: RP.crystal("wind"), w: 0.5 }, { item: RP.crystal("earth"), w: 0.5 }, { item: RP.crystal("light"), w: 0.5 }, { item: RP.crystal("dark"), w: 0.5 }] },
   },
   {
     id: "offer.rpg_unlucky", name: "ピックアップ応援パック", kind: "offer", section: "期間限定", game: "rpg", price: 980, limit: { n: 1, per: "week" }, tag: "1時間限定", icon: "🍀", hue: 130,
@@ -114,7 +114,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   {
     id: "offer.rpg_lose", name: "戦力アップ応援パック", kind: "offer", section: "期間限定", game: "rpg", price: 480, limit: { n: 1, per: "day" }, tag: "30分限定", icon: "💪", hue: 25,
     desc: "あと少しの戦力をすぐに",
-    auto: { ratio: 9, pool: [{ item: RP.exp3, w: 2 }, { item: RP.gold, w: 2 }, { item: RP.sweep, w: 0.3 }] },
+    auto: { ratio: 9, pool: [{ item: RP.sweep, w: 3 }, { item: RP.book, w: 1 }, { item: RP.ore, w: 1 }] },
   },
   ...GEM_PACKS.map(([price, gems, bonus]): ProductSpec => ({
     id: `gems.${price}`, name: `💎${gems.toLocaleString("ja-JP")}`, kind: "gems", section: "ジェム", price, contents: [r(GEM, gems)], firstBonus: [r(GEM, bonus)], tag: price === 2440 ? "人気" : undefined, icon: "💎", hue: 200,
