@@ -9,6 +9,11 @@
 5. `info.ts` にゲームの名前・紹介文・重さ・アイコン・色・テーマを `GAME_INFO` として書く。画面のコンポーネントを書き、`index.ts` で `registerGame({ ...GAME_INFO, ... })` する。`theme` に 4 の `name` を渡すと、ゲームの画面にいる間はアプリ全体（モーダル・トーストも）がそのテーマになる。`status()` の文字はホームの筐体の画面に出て、全角スペース（「　」）のところで行が分かれる
 6. `src/main.tsx` で `import "./games/<id>";` を足す
 7. `wiki.tsx` に攻略wikiのページを書き、`src/wiki/pages.ts` の `GAME_WIKIS` に足して、アイテムを `registerItems` に足す。ゲームのトップ・基本ルール・ステージ一覧は最低限そろえる。数字は表と定義から出し、画面のファイルと `store.ts` は読み込まない（値段や報酬の定数は、画面を読み込まずに読めるファイルに置く）
+8. `src/wiki/common.tsx` の `GAMES`・`MISSIONS`・`ACHIEVEMENTS` にそのゲームの情報・ミッション・実績を足す。期間限定オファーを出すなら `OFFER_TRIGGERS` に出る条件を書く
+9. `tools/balance.ts` の `GAME_MISSIONS` にミッションを足す。経済の試算は、デイリー・ウィークリーのミッションをゲームの数だけ数える
+10. 生成の表があるなら `tools/gen.ts` に task を足し、`tools/gen.ts` と `src/wiki/pages.ts` の `registerItems` にアイテムを足す
+
+ホームの筐体は登録されたゲームから並ぶ。4台からは横に流れるので、筐体の数のために画面を直すことはない。
 
 ゲームの中から使う共通の処理：
 
@@ -45,6 +50,16 @@
 ```
 
 期間限定オファーにするときは `kind: "offer"` にして、ゲームの中から `startOffer(id, ms)` で出す。画面に出るのはゲームから出たあと。
+
+## 菓子店の系統・イベントを増やす
+
+- 系統と段：`src/games/merge/data.ts` の `CORE.chains`（工房）と `EVENTS` の `chains`。段の絵文字と名前を並べるだけで、見た目の珍しさ（★1〜5）と売値は `npm run gen -- merge` が段の数から決める。系統の ID はセーブの盤面に入るので変えない
+- 生成器：`gens`。`at` は盤面のマスの番号（左上から横に数える）、`unlock` は使えるようになる工房レベル
+- 注文の難しさ：`bands`。工房は工房レベル、イベントは届けた注文の数で帯を選ぶ
+- イベント：`EVENTS` に足すと、週の番号の順に回る。足すと、それより後の週のテーマの並びが変わる。節目の報酬は `MILESTONE_REWARDS`、最後の節目に届く日は `EVENT_TARGET_DAYS`
+- スタミナ・値段・報酬の量：`STAMINA`・`GEN_LEVELS`・`COINS_PER_VALUE`・`PLAY_VALUE` など
+
+作り直したら `npm run gen -- merge` で節目のポイントを測り直し、`npm run balance -- merge` で、スタミナ100で届けられる注文の数、1日のひと仕事の回数、イベントの最後の節目に届く日を確かめる。
 
 ## パズルのステージを増やす
 
