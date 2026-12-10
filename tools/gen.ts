@@ -1,6 +1,6 @@
 // ゲームの表を作り直して src/data/*.json に書く。
 // 使い方: npm run gen                  全部
-//         npm run gen -- puzzle shop   名前を指定したものだけ（economy / puzzle / rpg / survivor）
+//         npm run gen -- puzzle shop   名前を指定したものだけ（economy / puzzle / rpg / survivor / slots）
 //         npm run gen -- puzzle --runs=60   ボットの試行回数を変える（既定 40）
 import { mkdirSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
@@ -15,8 +15,11 @@ import { SURVIVOR_ITEMS } from "../src/games/survivor/items";
 import type { StageDef } from "../src/games/puzzle/engine";
 import { genSurvivorStages } from "../src/games/survivor/gen";
 import { CHAPTERS, MONSTERS, genHeroes, tuneOne, tuneTargets } from "../src/games/rpg/gen";
+import { SLOTS_ITEMS } from "../src/games/slots/items";
+import { MACHINE_SPECS } from "../src/games/slots/machines";
+import { tuneMachine } from "../src/games/slots/gen";
 
-registerItems([...PUZZLE_ITEMS, ...SURVIVOR_ITEMS, ...RPG_ITEMS]);
+registerItems([...PUZZLE_ITEMS, ...SURVIVOR_ITEMS, ...RPG_ITEMS, ...SLOTS_ITEMS]);
 
 const OUT = "src/data";
 const PUZZLE_STAGES = 60;
@@ -96,6 +99,14 @@ async function rpg() {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`.padStart(4);
 
+async function slots() {
+  const t0 = performance.now();
+  const res = await pool<number, ReturnType<typeof tuneMachine>>("slots", MACHINE_SPECS.map((_, i) => i), "スロットのリール");
+  write("slots.json", { machines: res.map(({ log: _, ...d }) => d) });
+  console.log(`スロット: ${((performance.now() - t0) / 1000).toFixed(1)}秒`);
+  for (const r of res) console.log(`  ${r.log}`);
+}
+
 async function main() {
   if (want("economy") || want("shop") || want("pass")) {
     const pass = genPass();
@@ -105,6 +116,7 @@ async function main() {
   if (want("puzzle")) await puzzle();
   if (want("survivor")) write("survivor-stages.json", genSurvivorStages());
   if (want("rpg")) await rpg();
+  if (want("slots")) await slots();
 }
 
 if (isMainThread) {
@@ -120,5 +132,8 @@ if (isMainThread) {
   if (task === "rpg") {
     const targets = tuneTargets();
     parentPort!.on("message", (k: number) => parentPort!.postMessage(tuneOne(targets[k], n)));
+  }
+  if (task === "slots") {
+    parentPort!.on("message", (k: number) => parentPort!.postMessage(tuneMachine(MACHINE_SPECS[k])));
   }
 }
