@@ -152,7 +152,7 @@ function importSave() {
 function confirmReset() {
   openModal(() => (
     <Sheet title="データを消す">
-      <p class="mt-0">アカウント・もちもの・3つのゲームの進み具合がすべて消えて、最初からになります。元に戻せません。</p>
+      <p class="mt-0">アカウント・もちもの・すべてのゲームの進み具合がすべて消えて、最初からになります。元に戻せません。</p>
       <Btn
         act="danger"
         tone="main"

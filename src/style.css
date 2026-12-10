@@ -3215,6 +3215,58 @@ h3 {
   box-shadow: 0 1px 0 var(--ui-edge);
 }
 
+/* 4台からは横に流す。1台の幅は「2台と半分」が見えるくらいにし、筐体ごとに止める。床の帯は列の枠に付けているので流れない */
+.arcade-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  margin: 0 -12px -20px;
+}
+.arcade-row.arcade-scroll {
+  flex: 1;
+  display: flex;
+  margin: 0;
+  /* 筐体の右上の通知の数が、横に流す枠で切れないように上を空ける */
+  padding-top: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+}
+.arcade-scroll > .cabinet {
+  flex: 0 0 calc((100% - 16px) / 2.5);
+  min-height: 250px;
+  scroll-snap-align: start;
+}
+/* 画面の外に通知のある筐体があるときの、列の端の印。押すと1台ぶん流れる */
+.arcade-more {
+  position: absolute;
+  top: 45%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 900;
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+  box-shadow: 0 3px 0 var(--ui-edge);
+}
+.arcade-more.right {
+  right: 0;
+  border-right: none;
+  border-radius: var(--radius-field) 0 0 var(--radius-field);
+}
+.arcade-more.left {
+  left: 0;
+  border-left: none;
+  border-radius: 0 var(--radius-field) var(--radius-field) 0;
+}
+.arcade-more:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+
 /* 看板。ゲームの主の色で塗り、名前は幅に収まる大きさにする */
 .cab-marquee {
   container-type: inline-size;
