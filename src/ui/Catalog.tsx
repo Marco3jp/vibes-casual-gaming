@@ -12,7 +12,7 @@ export function Catalog() {
     <div class="catalog">
       <PageHead title="図鑑" />
       <h2>図形（レア度ごと）</h2>
-      <p class="text-muted text-xs">アルカナのキャラの絵に使う図形。レア度が上がるほど層と曲線の種類が増える</p>
+      <p class="text-muted text-xs">アルカナのキャラの絵に使う図形。レア度が上がるほど層と曲線の種類が増える。★4・★5 は1つ目だけ動かす</p>
       <button class="btn btn-soft btn-sm" onClick={() => setSeed((x) => x + 1)}>
         種を変える
       </button>
@@ -22,7 +22,7 @@ export function Catalog() {
             {"★".repeat(r)}
           </span>
           {Array.from({ length: 6 }, (_, i) => (
-            <Emblem spec={genEmblem(`cat${seed}-${i}`, r)} size={58} />
+            <Emblem spec={genEmblem(`cat${seed}-${i}`, r)} size={58} animate={i === 0} />
           ))}
         </div>
       ))}

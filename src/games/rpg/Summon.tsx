@@ -11,7 +11,7 @@ import { Btn, Tabs } from "../../ui/kit";
 import { Countdown } from "../../ui/widgets";
 import { ROLE_INFO, gachaRuleLines } from "./data";
 import { ElemBadge, HeroCard, Stars, heroSpec } from "./HeroCard";
-import { HARD_PITY, PULL_GEMS, SOFT_PITY, pickupFours, pickupHero, pull, rpg, type PullResult } from "./logic";
+import { HARD_PITY, PULL_GEMS, RATES, SOFT_PITY, pickupFours, pickupHero, pull, rpg, type PullResult } from "./logic";
 import { ELEMENT_INFO, RP } from "./items";
 
 function Reveal({ results, onDone, again }: { results: PullResult[]; onDone: () => void; again: () => void }) {
@@ -97,7 +97,7 @@ function Reveal({ results, onDone, again }: { results: PullResult[]; onDone: () 
           <Btn act="buyGem" tone="main" onClick={again}>
             もう一度{results.length === 10 ? "10連" : "1回"}
           </Btn>
-          <Btn act="cancel" tone="ghost" onClick={onDone}>
+          <Btn act="cancel" tone="soft" onClick={onDone}>
             閉じる
           </Btn>
         </div>
@@ -159,7 +159,9 @@ export function Summon() {
         <div class="banner-card std">
           <div class="bc-tag">常設召喚</div>
           <div class="bc-name">すべてのアルカナが登場</div>
-          <div class="text-muted text-xs">★5 {Math.round(0.03 * 100)}%・★4 15%・★3 82%</div>
+          <div class="text-muted text-xs">
+            ★5 {Math.round(RATES[5] * 100)}%・★4 {Math.round(RATES[4] * 100)}%・★3 {Math.round((1 - RATES[5] - RATES[4]) * 100)}%
+          </div>
         </div>
       )}
       <div class="pity">

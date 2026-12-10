@@ -13,7 +13,7 @@ import {
 import { META_PROFILES, STAGE_PROFILE, advantage } from "./gen";
 import { GAME_INFO } from "./info";
 import { SV } from "./items";
-import { glowSprite } from "./render";
+import { glowSpriteUrl } from "./render";
 import { ELITE_EVERY } from "./sim";
 
 const STAGES = stagesData as SurvivorStage[];
@@ -38,17 +38,10 @@ const PATTERN_TEXT: Record<SurvivorStage["boss"]["pattern"], string> = {
   burst: "こちらへ5方向の弾をまとめて撃つ",
 };
 
-const spriteCache = new Map<string, string>();
 function Shape({ shape, hue, ghost = false, size = 28 }: { shape: string; hue: number; ghost?: boolean; size?: number }) {
-  const k = `${shape}:${hue}:${ghost}`;
-  let url = spriteCache.get(k);
-  if (!url) {
-    url = glowSprite(shape, hue, 14, 62, ghost).toDataURL();
-    spriteCache.set(k, url);
-  }
   return (
     <span class="wk-dark">
-      <img src={url} width={size} height={size} alt="" />
+      <img src={glowSpriteUrl(shape, hue, 14, 62, ghost)} width={size} height={size} alt="" />
     </span>
   );
 }

@@ -50,11 +50,33 @@ function glowSprite(shape: string, hue: number, r: number, light = 60, ghost = f
   const key = `${shape}:${hue}:${Math.round(r)}:${light}:${ghost}`;
   const hit = spriteCache.get(key);
   if (hit) return hit;
+  const c = drawGlow(shape, hue, r, light, ghost);
+  spriteCache.set(key, c);
+  return c;
+}
+
+const urlCache = new Map<string, string>();
+
+/**
+ * 画面の <img> に出す光る図形。CPU で描く canvas から作る。
+ * GPU で描いた canvas を toDataURL すると読み戻しで1枚 3〜14ms かかり、CPU で描けば 0.5ms で済む
+ */
+export function glowSpriteUrl(shape: string, hue: number, r: number, light = 60, ghost = false): string {
+  const key = `${shape}:${hue}:${Math.round(r)}:${light}:${ghost}`;
+  let url = urlCache.get(key);
+  if (!url) {
+    url = drawGlow(shape, hue, r, light, ghost, { willReadFrequently: true }).toDataURL();
+    urlCache.set(key, url);
+  }
+  return url;
+}
+
+function drawGlow(shape: string, hue: number, r: number, light: number, ghost: boolean, settings?: CanvasRenderingContext2DSettings): HTMLCanvasElement {
   const pad = r * 1.2 + 8;
   const size = Math.ceil((r + pad) * 2);
   const c = document.createElement("canvas");
   c.width = c.height = size;
-  const ctx = c.getContext("2d")!;
+  const ctx = c.getContext("2d", settings)!;
   ctx.translate(size / 2, size / 2);
   ctx.shadowColor = `hsl(${hue}, 100%, ${light}%)`;
   ctx.shadowBlur = r * 0.9 + 6;
@@ -69,7 +91,6 @@ function glowSprite(shape: string, hue: number, r: number, light = 60, ghost = f
   ctx.strokeStyle = `hsla(${hue}, 100%, 85%, 0.8)`;
   ctx.lineWidth = Math.max(1, r * 0.08);
   ctx.stroke();
-  spriteCache.set(key, c);
   return c;
 }
 

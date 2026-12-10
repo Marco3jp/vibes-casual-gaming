@@ -47,14 +47,36 @@ function path(ctx: CanvasRenderingContext2D, shape: (typeof SHAPES)[number], r: 
 }
 
 const cache = new Map<string, HTMLCanvasElement>();
+const urlCache = new Map<string, string>();
 
+/** 盤面に描くタイル。GPU の canvas のまま盤面へ貼る */
 export function tileSprite(color: number, special: Special, size: number): HTMLCanvasElement {
   const key = `${color}:${special}:${size}`;
   const hit = cache.get(key);
   if (hit) return hit;
+  const c = drawTile(color, special, size);
+  cache.set(key, c);
+  return c;
+}
+
+/**
+ * 画面の <img> に出すタイル。CPU で描く canvas から作る。
+ * GPU で描いた canvas を toDataURL すると読み戻しで1枚 3〜14ms かかり、CPU で描けば 0.5ms で済む
+ */
+export function tileSpriteUrl(color: number, special: Special, size: number): string {
+  const key = `${color}:${special}:${size}`;
+  let url = urlCache.get(key);
+  if (!url) {
+    url = drawTile(color, special, size, { willReadFrequently: true }).toDataURL();
+    urlCache.set(key, url);
+  }
+  return url;
+}
+
+function drawTile(color: number, special: Special, size: number, settings?: CanvasRenderingContext2DSettings): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = c.height = size;
-  const ctx = c.getContext("2d")!;
+  const ctx = c.getContext("2d", settings)!;
   const r = size * 0.4;
   ctx.translate(size / 2, size / 2);
   if (special === "prism") {
@@ -116,7 +138,6 @@ export function tileSprite(color: number, special: Special, size: number): HTMLC
       ctx.fill();
     }
   }
-  cache.set(key, c);
   return c;
 }
 

@@ -3088,6 +3088,11 @@ h3 {
   animation: embHue linear infinite;
 }
 
+.emblem-live[data-off] .emb-group,
+.emblem-live[data-off] .emb-part {
+  animation-play-state: paused;
+}
+
 @keyframes embSpin {
   to {
     transform: rotate(360deg);

@@ -15,7 +15,7 @@ export function RpgCatalog() {
           <div class="hero-grid">
             {HEROES.filter((h) => h.rarity === r).map((h) => (
               <div title={`${h.title} ${ROLE_INFO[h.role].name} 戦力Lv1 ${powerOf(heroStats(h, 1, 0, 0), h.rarity)}`}>
-                <HeroCard h={h} size={52} animate={r === 5} />
+                <HeroCard h={h} size={52} animate={false} />
               </div>
             ))}
           </div>

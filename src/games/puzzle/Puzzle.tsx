@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "../../art/Art";
 import { play } from "../../core/audio";
 import { addRaw, count, grant, pay, toast } from "../../core/economy";
-import { GEM, type Reward } from "../../core/items";
+import { GEM, item, type Reward } from "../../core/items";
 import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
 import { commit, useSave, useTick } from "../../core/store";
 import { fmtMinSec } from "../../core/time";
@@ -15,7 +15,7 @@ import { Board, goalProgress, goalsDone, type Goal, type StageDef } from "./engi
 import { PZ } from "./items";
 import { STAGES, currentStage, infinite, maxLives, nextLifeMs, pz, syncLives, totalStars } from "./state";
 import { CONTINUE_GEMS, CONTINUE_MOVES, LEFT_MOVE_SCORE, LIFE_REFILL_GEMS, MILESTONE_EVERY, MILESTONE_GEMS, START_BOOSTERS, TOOL_GEMS, stageRewards, starsOf } from "./rules";
-import { TILE_HUES, tileSprite } from "./tiles";
+import { TILE_HUES, tileSpriteUrl } from "./tiles";
 import { PuzzleView } from "./view";
 
 /** ショップでパズルの商品を並べている区分 */
@@ -25,8 +25,7 @@ const COMBO_HUES = [190, 190, 190, 140, 55, 25, 330];
 
 function GoalIcon({ g, size = 28 }: { g: Goal; size?: number }) {
   if (g.kind === "color") {
-    const url = tileSprite(g.color!, "none", size * 2).toDataURL();
-    return <img src={url} width={size} height={size} />;
+    return <img src={tileSpriteUrl(g.color!, "none", size * 2)} width={size} height={size} />;
   }
   return <span style={{ fontSize: `${size * 0.8}px` }}>{g.kind === "ice" ? "🧊" : g.kind === "crate" ? "📦" : "⭐"}</span>;
 }
@@ -48,7 +47,7 @@ function LivesBar() {
         </>
       )}
       <span class="pz-coin">
-        <Icon icon="geo:coin:48" size={18} /> {(s.inv[PZ.coin] ?? 0).toLocaleString("ja-JP")}
+        <Icon icon={item(PZ.coin).icon} size={18} /> {(s.inv[PZ.coin] ?? 0).toLocaleString("ja-JP")}
       </span>
     </div>
   );
@@ -119,7 +118,16 @@ function PreStage({ def, onStart }: { def: StageDef; onStart: (boosts: string[])
           return (
             <button class={`ps-boost tile ${on ? "tile-selected" : ""}`} onClick={() => toggle(b.item, b.coins)}>
               <Icon icon={b.item === PZ.startLine ? "geo:line:200" : b.item === PZ.startBomb ? "💣" : "geo:prism:300"} size={36} />
-              <small>{n > 0 ? `×${n}` : `🪙${b.coins}`}</small>
+              <small>
+                {n > 0 ? (
+                  `×${n}`
+                ) : (
+                  <span class="inline-flex items-center gap-0.5">
+                    <Icon icon={item(PZ.coin).icon} size={12} />
+                    {b.coins}
+                  </span>
+                )}
+              </small>
             </button>
           );
         })}
@@ -235,6 +243,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     const total = def.goals.reduce((a, g) => a + g.n, 0);
     const restSum = left.reduce((a, x) => a + (x.g.kind === "score" ? (x.rest / x.g.n) * 10 : x.rest), 0);
     const close = restSum <= Math.max(5, total * 0.15);
+    const donePct = Math.floor((def.goals.reduce((a, g) => a + Math.min(1, goalProgress(v.board, g) / g.n), 0) / def.goals.length) * 100);
     const add5 = () => {
       continues.current++;
       v.movesLeft += CONTINUE_MOVES;
@@ -252,7 +261,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
               </div>
             ))}
           </div>
-          {close && <div class="cont-hype">ここでやめるのはもったいない！</div>}
+          {close && <div class="cont-hype">目標の {donePct}% まで来た！</div>}
           <div class="flex flex-col gap-2">
             {count(PZ.moves5) > 0 ? (
               <Btn tone="main" onClick={() => pay([{ item: PZ.moves5, n: 1 }]) && add5()}>
@@ -265,7 +274,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
             )}
             <Btn
               act="cancel"
-              tone="ghost"
+              tone="soft"
               onClick={() => {
                 closeModal();
                 ended.current = true;
