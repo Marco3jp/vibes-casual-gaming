@@ -1,7 +1,7 @@
 // ヘッドレス Chromium で主な画面を順に開いて撮る。npm run dev を立てた状態で使う
 // 使い方: npm run headless -- [URL] [保存先ディレクトリ]
 import { mkdirSync } from "node:fs";
-import { launchHeadless } from "./headless";
+import { isSoftwareRenderer, launchHeadless, rendererOf } from "./headless";
 
 const url = process.argv[2] ?? "http://localhost:5173/";
 const out = process.argv[3] ?? "shots";
@@ -11,6 +11,9 @@ const browser = await launchHeadless();
 const errors: string[] = [];
 try {
   const page = await browser.newPage({ viewport: { width: 420, height: 860 }, deviceScaleFactor: 1 });
+  const renderer = await rendererOf(page);
+  console.log(`renderer: ${renderer}`);
+  if (isSoftwareRenderer(renderer)) console.log("注意: CPU で描いている。演出の速さや fps は当てにならない（docs/handoff.md の「確かめ方」）");
   page.on("console", (m) => m.type() === "error" && errors.push(`[console] ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`[pageerror] ${e.message}`));
   const shot = async (name: string, wait = 600) => {

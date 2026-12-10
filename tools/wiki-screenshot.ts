@@ -2,7 +2,7 @@
 // 使い方: npm run headless:wiki -- [wiki の URL] [保存先ディレクトリ]
 // 全ページを開いてコンソールのエラーが出ないかも確かめる（撮るのは主なページだけ）
 import { mkdirSync } from "node:fs";
-import { launchHeadless } from "./headless";
+import { isSoftwareRenderer, launchHeadless, rendererOf } from "./headless";
 
 const url = process.argv[2] ?? "http://localhost:5173/wiki/";
 const out = process.argv[3] ?? "shots-wiki";
@@ -29,6 +29,9 @@ const browser = await launchHeadless();
 const errors: string[] = [];
 try {
   const page = await browser.newPage({ viewport: { width: 420, height: 860 }, deviceScaleFactor: 1 });
+  const renderer = await rendererOf(page);
+  console.log(`renderer: ${renderer}`);
+  if (isSoftwareRenderer(renderer)) console.log("注意: CPU で描いている。演出の速さや fps は当てにならない（docs/handoff.md の「確かめ方」）");
   page.on("console", (m) => m.type() === "error" && errors.push(`[console] ${page.url()} ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`[pageerror] ${page.url()} ${e.message}`));
   const open = async (name: string) => {
