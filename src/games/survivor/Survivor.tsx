@@ -114,7 +114,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
       <div class="grid grid-cols-4 gap-1.5">
         {STAGES.map((x) => (
           <button
-            class={`relative flex flex-col items-center rounded-field bg-surface py-2 ${x.id === stageId ? "inset-ring-2 inset-ring-selected" : ""} ${unlocked(x.id) ? "" : "opacity-35"}`}
+            class={`tile relative flex flex-col items-center py-2 ${x.id === stageId ? "tile-selected" : ""} ${unlocked(x.id) ? "" : "opacity-35"}`}
             disabled={!unlocked(x.id)}
             onClick={() => setStageId(x.id)}
           >
@@ -160,7 +160,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
             const w = WEAPONS.find((x) => x.id === c.weapon)!;
             return (
               <button
-                class={`flex w-26 flex-none flex-col items-center gap-0.5 rounded-box bg-surface px-1 py-2 text-[11px] ${st.char === c.id ? "inset-ring-2 inset-ring-selected" : ""} ${own ? "" : "opacity-60"}`}
+                class={`tile flex w-26 flex-none flex-col items-center gap-0.5 px-1 py-2 text-[11px] ${st.char === c.id ? "tile-selected" : ""} ${own ? "" : "opacity-60"}`}
                 onClick={() => (own ? ((st.char = c.id), commit()) : unlockChar(c))}
               >
                 <ShapeIcon shape={c.shape} hue={c.hue} size={44} />
@@ -181,7 +181,7 @@ function Lobby({ onStart, exit }: { onStart: (stage: SurvivorStage, hard: boolea
             const max = lv >= m.max;
             const cost = metaCost(m, lv);
             return (
-              <button class={`flex flex-col items-center text-xs ${max ? "opacity-50" : ""}`} onClick={() => openModal(() => <MetaSheet id={m.id} />)}>
+              <button class={`tile flex flex-col items-center py-2 text-xs ${max ? "opacity-50" : ""}`} onClick={() => openModal(() => <MetaSheet id={m.id} />)}>
                 <span class="text-2xl leading-tight">{m.icon}</span>
                 <b class="text-sm">{m.name}</b>
                 <span class="text-muted tabular-nums">

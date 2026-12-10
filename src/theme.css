@@ -289,7 +289,7 @@
 }
 
 /*
- * 質感。今はゲームの外の画面（.lobby）だけに当てる。
+ * 質感。ゲームの外の画面とゲームの画面の両方に当てる（.app の中）。色と角はそのときのテーマのもの。
  * 押せるものは平らな塗りに、同じ色相を暗くした縁と下の厚みを付ける。見出しと大きな数字は縁取り文字、まとまりは縁のある板。
  * 上半分を明るくする照り返しや黒い影は、古い web の部品に見えるので使わない。
  * 光り・動き・紙吹雪は今までどおり特別な場面だけ
@@ -301,7 +301,12 @@
   --ui-well: color-mix(in oklab, var(--color-base-100) 70%, #000);
   --mat-ledge: 4px;
 }
-.lobby .btn:not(.btn-ghost, .btn-link, :disabled) {
+/* ネオンは地がほぼ黒なので、縁を黒に寄せると見えない。縁と厚みは暗いシアンにする */
+[data-theme="neon"] {
+  --ui-edge: color-mix(in oklab, var(--color-primary) 28%, #000);
+}
+
+.app .btn:not(.btn-ghost, .btn-link, :disabled) {
   --mat-c: var(--btn-color, var(--color-base-300));
   --mat-dark: color-mix(in oklab, var(--mat-c) 58%, #000);
   border: 2px solid var(--mat-dark);
@@ -310,18 +315,33 @@
   font-weight: 900;
   transition: translate 0.06s, box-shadow 0.06s;
 }
-.lobby .btn:not(.btn-ghost, .btn-link, :disabled):active {
+.app .btn:not(.btn-ghost, .btn-link, :disabled):active {
   translate: 0 3px;
   box-shadow: 0 1px 0 var(--mat-dark);
 }
 /* 薄い塗りは、地の色の板に役割の色の文字 */
-.lobby .btn-soft:not(:disabled) {
+.app .btn-soft:not(:disabled) {
   --btn-bg: var(--color-base-300);
   --mat-dark: var(--ui-edge);
 }
 /* daisyUI はマウスを載せると文字を塗りの上の色にするが、ここでは地の色のままなので役割の色に戻す */
-.lobby .btn-soft:not(:disabled):hover {
+.app .btn-soft:not(:disabled):hover {
   color: var(--mat-c);
+}
+
+/* ネオンは角を切り落とす（src/style.css の clip-path）ので、下に出した厚みが切れる。厚みは下の縁を太くして出す */
+[data-theme="neon"] .btn:not(.btn-ghost, .btn-link, :disabled),
+[data-theme="neon"] .btn:not(.btn-ghost, .btn-link, :disabled):active {
+  box-shadow: none;
+  margin-bottom: 0;
+  border-bottom-width: calc(2px + var(--mat-ledge));
+}
+[data-theme="neon"] .btn:not(.btn-ghost, .btn-link, :disabled):active {
+  border-bottom-width: 3px;
+}
+[data-theme="neon"] .sheet {
+  box-shadow: none;
+  border-bottom-width: 8px;
 }
 
 /* 縁取り文字。見出し・ゲーム名・商品名・大きな数字に使う */
@@ -360,6 +380,36 @@ button.panel:active,
   border-radius: var(--radius-field);
 }
 
+/* 押して選ぶ板（ステージ・キャラ・強化など）。選んでいるものは縁を選択中の色にする */
+.tile {
+  background: var(--color-base-200);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+  box-shadow: 0 3px 0 var(--ui-edge);
+  margin-bottom: 3px;
+  transition: translate 0.06s, box-shadow 0.06s;
+}
+.tile:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+.tile-selected {
+  border-color: var(--ui-selected);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--ui-selected) 50%, #000);
+}
+[data-theme="neon"] .tile,
+[data-theme="neon"] .tile:active {
+  box-shadow: none;
+  margin-bottom: 0;
+  border-bottom-width: 5px;
+}
+[data-theme="neon"] .tile:active {
+  border-bottom-width: 3px;
+}
+[data-theme="neon"] .tile-selected {
+  border-bottom-color: color-mix(in oklab, var(--ui-selected) 50%, #000);
+}
+
 /* アイコンの台座。絵文字や図形をそのまま置かず、丸い板に載せる */
 .plate {
   display: grid;
@@ -378,7 +428,7 @@ button.panel:active,
   border: 2px solid var(--ui-edge);
   border-radius: var(--radius-box);
 }
-.lobby .row-icon {
+.app .row-icon {
   width: 42px;
   height: 42px;
   font-size: 24px;
@@ -386,13 +436,13 @@ button.panel:active,
   border: 2px solid var(--ui-edge);
   border-radius: 999px;
 }
-.lobby .sheet .row-icon {
+.app .sheet .row-icon {
   width: 34px;
   height: 34px;
   font-size: 19px;
 }
 /* 見出しはくぼんだ札 */
-.lobby .sec-title {
+.app .sec-title {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -405,10 +455,10 @@ button.panel:active,
   font-weight: 900;
 }
 /* 名前と値の組は、1組ずつくぼみに入れる */
-.lobby .stats {
+.app .stats {
   gap: 8px;
 }
-.lobby .stats > div {
+.app .stats > div {
   padding: 6px 10px;
   background: var(--ui-well);
   border: 2px solid var(--ui-edge);
@@ -416,52 +466,52 @@ button.panel:active,
 }
 
 /* シート。縁と下の厚みのある板にし、見出しの帯を付ける */
-.lobby .sheet {
+.app .sheet {
   border: 2px solid var(--ui-edge);
   box-shadow: 0 6px 0 var(--ui-edge);
 }
-.lobby .sheet-head {
+.app .sheet-head {
   margin-bottom: 8px;
   padding-bottom: 10px;
   background: var(--color-base-300);
   border-bottom: 2px solid var(--ui-edge);
 }
-.lobby .sheet-title {
+.app .sheet-title {
   -webkit-text-stroke: 0.22em var(--ui-edge);
   paint-order: stroke fill;
   text-shadow: 0 0.1em 0 var(--ui-edge);
 }
-.lobby .sheet .x {
+.app .sheet .x {
   background: var(--color-base-200);
   border: 2px solid var(--ui-edge);
   box-shadow: 0 3px 0 var(--ui-edge);
 }
-.lobby .sheet .x:active {
+.app .sheet .x:active {
   translate: 0 2px;
   box-shadow: 0 1px 0 var(--ui-edge);
 }
 
 /* ゲージ。太さと縁で、遊びの進み具合に見せる */
-.lobby .gauge-track {
+.app .gauge-track {
   height: 10px;
   background: var(--ui-edge);
   border: 2px solid var(--ui-edge);
 }
 
 /* タブ。押せる板を並べ、選択中は役割の色で塗る */
-.lobby .tabs-box {
+.app .tabs-box {
   gap: 6px;
   padding: 4px;
   background: var(--ui-edge);
 }
-.lobby .tabs-box > .tab {
+.app .tabs-box > .tab {
   font-weight: 900;
 }
-.lobby .tabs-border {
+.app .tabs-border {
   gap: 6px;
   padding-bottom: 6px;
 }
-.lobby .tabs-border > .tab {
+.app .tabs-border > .tab {
   --tab-border-color: transparent;
   height: 2.1rem;
   padding-inline: 0.9rem;
@@ -473,10 +523,10 @@ button.panel:active,
   color: var(--ui-muted);
   flex: none;
 }
-.lobby .tabs-border > .tab::before {
+.app .tabs-border > .tab::before {
   display: none;
 }
-.lobby .tabs-border > .tab-active {
+.app .tabs-border > .tab-active {
   background: var(--ui-selected);
   color: var(--ui-selected-fg);
   border-color: color-mix(in oklab, var(--ui-selected) 58%, #000);

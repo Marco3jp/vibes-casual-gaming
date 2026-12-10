@@ -127,13 +127,13 @@ function PreStage({ def, onStart }: { def: StageDef; onStart: (boosts: string[])
           <b>{def.moves}手</b>
         </div>
       </div>
-      <div class="ps-label">開始ブースター</div>
+      <div class="sec-title self-start">開始ブースター</div>
       <div class="ps-boosts">
         {START_BOOSTERS.map((b) => {
           const on = sel.includes(b.item);
           const n = count(b.item);
           return (
-            <button class={`ps-boost ${on ? "on" : ""}`} onClick={() => toggle(b.item, b.coins)}>
+            <button class={`ps-boost tile ${on ? "tile-selected" : ""}`} onClick={() => toggle(b.item, b.coins)}>
               <Icon icon={b.item === PZ.startLine ? "geo:line:200" : b.item === PZ.startBomb ? "💣" : "geo:prism:300"} size={36} />
               <small>{n > 0 ? `×${n}` : `🪙${b.coins}`}</small>
             </button>
@@ -363,13 +363,13 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
         )}
       </div>
       <div class="pz-tools">
-        <button class={`tool ${v?.hammer ? "on" : ""}`} onClick={useHammer}>
+        <button class={`tool tile ${v?.hammer ? "tile-selected" : ""}`} onClick={useHammer}>
           🔨<small>{count(PZ.hammer) > 0 ? `×${count(PZ.hammer)}` : "💎30"}</small>
         </button>
-        <button class="tool" onClick={useShuffle}>
+        <button class="tool tile" onClick={useShuffle}>
           🔀<small>{count(PZ.shuffle) > 0 ? `×${count(PZ.shuffle)}` : "💎20"}</small>
         </button>
-        <button class="tool" onClick={useMoves}>
+        <button class="tool tile" onClick={useMoves}>
           ➕<small>{count(PZ.moves5) > 0 ? `×${count(PZ.moves5)}` : "💎40"}</small>
         </button>
         <span class="text-muted text-xs">💎{(s.inv[GEM] ?? 0).toLocaleString("ja-JP")}</span>
