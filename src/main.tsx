@@ -2,6 +2,7 @@ import { render } from "preact";
 import "./games/puzzle";
 import "./games/survivor";
 import "./games/rpg";
+import "./games/merge";
 import "./games/slots";
 import "./core/progress";
 import { App } from "./ui/App";

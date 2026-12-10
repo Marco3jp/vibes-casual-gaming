@@ -1,4 +1,4 @@
-export type GameId = "puzzle" | "survivor" | "rpg" | "slots";
+export type GameId = "puzzle" | "survivor" | "rpg" | "merge" | "slots";
 export type Owner = GameId | "acct";
 export type ItemKind = "money" | "currency" | "consumable" | "ticket" | "material" | "cosmetic";
 
