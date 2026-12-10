@@ -5,7 +5,7 @@ import { GEM, YEN, type Reward } from "../core/items";
 import { badgeCounts, rollover, vip } from "../core/progress";
 import { gameById } from "../core/registry";
 import { claimMonthly, shopBadge } from "../core/shop";
-import { S, useSave } from "../core/store";
+import { S, flush, useSave } from "../core/store";
 import { dayKey } from "../core/time";
 import { acctXpNeed } from "../content/common";
 import { Catalog } from "./Catalog";
@@ -45,6 +45,13 @@ function AccountMenu({ close }: { close: () => void }) {
             </button>
           </li>
         ))}
+        <li>
+          {/* 攻略wikiはゲームとは別のページ（wiki/index.html）なので、ルートではなくリンクで開く */}
+          <a class="gap-3 py-2.5 font-bold" href={`${import.meta.env.BASE_URL}wiki/`} onClick={() => (play("tap"), flush())}>
+            <span>📚</span>
+            攻略wiki
+          </a>
+        </li>
       </ul>
     </div>
   );

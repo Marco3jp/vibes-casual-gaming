@@ -6,9 +6,11 @@
 
 - 3つのゲーム（パズル・サバイバー・ガチャRPG）と、共通のホーム・ミッション・パス・ショップ・もちものと、左上のアイコンから開くプロフィール・設定・図鑑・セーブデータが遊べる
 - 見た目は、ゲームの外の画面もゲームの画面も、スマホゲームの質感（「質感」）にしてある。ホームはゲームセンターに筐体が並ぶ形
+- 攻略wiki（`/wiki/`）がゲームとは別のページとしてある。左上のメニューの「攻略wiki」から開く（「攻略wiki」）
 - 設定の「フォント（ベータ）」で、共通の画面とゲームごとのメニュー・遊んでいる最中のフォントを Google Fonts から選べる（「フォント」）
 - `npm run headless` で、はじめましてギフト → ログボ → ショップ → パス → ミッション → ルーレット → 3つのゲームのプレイと結果 → 左上のメニュー → プロフィール・設定・セーブデータ・図鑑まで通り、コンソールのエラーは出ない
-- `npm run build` が通る。出力は JS 349KB（gzip で 101KB）、CSS 114KB（gzip で 21KB）
+- `npm run headless:wiki` で、攻略wikiの主なページをスマホと PC の幅で撮り、全166ページを開いてもコンソールのエラーは出ない
+- `npm run build` が通る。出力はゲームが JS 352KB（gzip で 102KB）、CSS 114KB（gzip で 21KB）、攻略wikiが JS 83KB（gzip で 27KB）、CSS 6KB
 - GitHub の `Marco3jp/vibes-casual-gaming` で管理している。main に入ると `.github/workflows/pages.yml` が GitHub Pages（https://marco3jp.github.io/vibes-casual-gaming/）に公開する
 - スマホ実機では遊んでいない。ヘッドレスの Chromium（幅420px。パズルのマップなど一部は幅360px・390px）で確かめた
 
@@ -32,7 +34,8 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 | `src/theme.css` | テーマ（共通と各ゲーム）、色の役割の変数、daisyUI で使う部品の指定。`src/style.css`（画面ごとの CSS）もここから読み込む |
 | `src/games/<id>/` | ゲームごと。`items.ts`・`missions.ts`・`index.ts`（登録）と、ロジックと画面 |
 | `src/data/*.json` | 生成した表。手で直さない |
-| `tools/` | 生成（`gen.ts`）、バランス確認（`balance.ts`）、画面の撮影（`screenshot.ts`） |
+| `src/wiki/` | 攻略wiki。外枠・共通のページ・部品。ゲームごとのページは `src/games/<id>/wiki.tsx` |
+| `tools/` | 生成（`gen.ts`）、バランス確認（`balance.ts`）、画面の撮影（`screenshot.ts`・`wiki-screenshot.ts`） |
 
 起動すると `src/main.tsx` が3つのゲームを読み込み、各ゲームの `index.ts` が `registerGame()` する。ホームの筐体・ミッションの抽選・もちもののタブ・設定のフォントの選び先・図鑑は、登録されたゲームから組み立てる。
 
@@ -165,6 +168,18 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 - daisyUI の部品は `src/theme.css` の `include` に並べたものだけを出す。並べないと JS の関数名（`hero`・`filter` など）を部品の名前と取り違えて出力し、画面のクラスともぶつかる。新しい部品を使うときは `include` に足す。名前は `node_modules/daisyui/imports.js` の `import` の名前（ボタンは `btn` ではなく `button`）。名前を1つでも間違えると、ほかの部品まで出力されなくなる
 - ゲームの中だけで使う色は `[data-theme="<テーマ>"]` に置く。`.game-shell` に置くと、ゲームの画面の外に描くモーダルや、サバイバーの遊んでいる最中の画面から見えない
 - 撮影のスクリプト（`tools/screenshot.ts`）は、見た目のクラスではなく `data-game`・`data-product`・`aria-label`・`role="tab"` で要素を探す。見た目のクラスを変えても撮影が止まらないように、画面を足すときも同じ形で目印を付ける
+
+## 攻略wiki（`src/wiki/`）
+
+ゲームとは別の入口（`wiki/index.html`。`vite.config.ts` の `build.rollupOptions.input`）で、昔の個人運営の攻略wikiの見た目にしてある。白地に水色の見出し、灰色の地の表、左のメニュー、目次・注釈・見出しの「†」、ページの下のコメント欄とカウンター。スマホの幅ではメニューを本文の下に回す。ゲームの質感の部品と `src/theme.css` は読み込まず、色は `src/wiki/wiki.css` の `--wk-*` で持つ。
+
+- ページは `?ページ名`（例 `?星紋のアルカナ/第3章`）で開く。リンクはふつうのページ移動で、開くたびに読み込み直す。`?cmd=list`（一覧）・`?cmd=search&word=`（単語検索）・`?cmd=recent`（最近の書き込み）は特別なページ
+- 数字はすべて生成した表（`src/data/*.json`）と各ゲームの定義から、開いたときに組み立てる。表を作り直してビルドすれば wiki も変わる。「最終更新」はビルドした日時（`__BUILD_TIME__`）
+- ゲームの画面のファイルとセーブ（`store.ts`）は読み込まない。wiki から読む定数は、画面を読み込まずに読めるファイルに置く（パズルの `rules.ts`、サバイバーの `data.ts`、アルカナの `data.ts`・`battle.ts` の `BATTLE`・`pickup.ts`、各ゲームの `info.ts`）
+- コメントとカウンターは localStorage の `pocket-arcade-wiki-v1` に置く。ゲームのセーブとは別のキー
+- 単語検索は、はじめて検索したときに全ページを画面の外で描いて文字を集める
+- ページの一覧は `src/wiki/pages.ts`。ゲームを足したら `GAME_WIKIS` にそのゲームの wiki を足す（`docs/add-game.md`）
+- アイテムの入手先は、ログボ・ルーレット・ミッション・実績・パス・ショップ（`src/wiki/common.tsx` の `commonSources()`）と、各ゲームの wiki の `sources` から集める
 
 ## 経済
 
@@ -305,7 +320,9 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 10. **daisyUI のボタンは、使っていない色（`btn-primary`・`btn-info` など）や大きさまでまとめて出力する**。daisyUI と Tailwind を入れて、CSS が gzip で 13KB から 19KB になった
 11. **GitHub Pages への公開が、続けてマージしたときに1回失敗した**（#10 のマージ）。ビルドと成果物のアップロードは通り、公開の手順だけが「成果物が見つからない」で落ちた。1つ前の実行は同じワークフローで成功している。ワークフローに実行を1つずつ流す設定（`concurrency`）が無い
 12. **フォントのベータは、ヘッドレスの Chromium で、共通の画面とパズルの遊んでいる最中を切り替えたところまでしか確かめていない**。iOS の Safari、通信できないとき、サバイバーとアルカナの遊んでいる最中、キャンバスの文字では見ていない
-13. **ゲームが4つ以上になると、筐体が2段目に並ぶ**。床の帯が筐体の列の下に1本しかないので、2段目は床に立たず、1台の高さも半分近くになる。4つ目のゲームを足すときに、横に流す形に作り替える。ゲームが3つまでは今のまま、4つ以上で1台の幅を「2台と半分が見える」くらいにして `scroll-snap` で止め、画面の外の筐体に通知の数があれば列の右端に印を出す
+13. **攻略wikiの文章の一部は手で書いている**。期間限定オファーの出る条件（`src/wiki/common.tsx` の `OFFER_TRIGGERS`）、スペシャルタイルの効果と組み合わせ技（パズルの `wiki.tsx` の `SPECIALS`・`COMBOS`）、アルカナの狙われやすさ、サバイバーの武器とパッシブの最大の数、ボスの攻撃の型の説明。`engine.ts`・`battle.ts`・`sim.ts` の動きを変えたら、wiki の文章も見直す
+14. **`vite preview` では `/wiki/` がゲームの入口を返す**。GitHub Pages や `python3 -m http.server` のような静的配信では `wiki/index.html` が返る。本番ビルドの wiki を確かめるときは、`dist` を `vibes-casual-gaming/` の下に置いて静的配信で開く
+15. **ゲームが4つ以上になると、筐体が2段目に並ぶ**。床の帯が筐体の列の下に1本しかないので、2段目は床に立たず、1台の高さも半分近くになる。4つ目のゲームを足すときに、横に流す形に作り替える。ゲームが3つまでは今のまま、4つ以上で1台の幅を「2台と半分が見える」くらいにして `scroll-snap` で止め、画面の外の筐体に通知の数があれば列の右端に印を出す
 
 ## Issue にしてあること
 
@@ -314,7 +331,6 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 | Issue | 中身 |
 |---|---|
 | #2 | リセットの間隔を1日・半日・1/4日から選べるようにする（5・11・17・23時） |
-| #3 | 攻略wikiを作る |
 | #7 | 常に動いている CSS のアニメーションを軽くする |
 | #14 | マージゲームを作る |
 | #15 | サバイバー：バフと武器の組み合わせで進化させる |
