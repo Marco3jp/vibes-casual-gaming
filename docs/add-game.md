@@ -65,3 +65,15 @@
 - 武器・敵・永続強化：`src/games/survivor/data.ts`。敵の `resist` が攻撃の種類ごとのダメージ倍率
 
 武器や敵を変えたら `npm run balance -- survivor` で、永続強化の段階ごとのクリア率と、弱点を突いたときの差を確かめる。
+
+## スロットの台を足す・変える
+
+1. `src/games/slots/machines.ts` に台の仕様を書く。`id` は `MachineId` に足し、`MACHINE_SPECS` の末尾に並べる
+2. 絵柄の `pays` は1ラインのBETの倍率、`weight` は生成ツールが動かし始める割合。配当が高い絵柄ほど `tier` を上げ、`weight` を下げる。代わりの絵柄・🦪・✉️のような特別な絵柄は `fixed` でリールごとの数を決める（生成ツールは動かさない）
+3. `target` に払い戻し率（フリースピン・宝箱を含む全体）と、ふつうの回転で何か当たる確率を書く
+4. `npm run gen -- slots` でリールの並びを作り、狙いとの差を見る。届かないときは、配当の表か `weight` か `fixed` を直す。生成ツールは配当の高い絵柄ほど数を少なく保つので、配当が低すぎると狙いの払い戻し率に届かない
+5. `npm run balance -- slots` で実測を確かめる。名前を付けずに回してレポートを残す
+6. 台の色は `hue`（看板・枠・地）、効果音は `src/games/slots/sound.ts` の `VOICES` に足す
+7. 攻略wikiの台のページは、`MACHINES` から自動で増える
+
+毎日の配布・ジェムとの交換・BET・遊んだ回数の区切りは `src/games/slots/rules.ts` にある。配布や区切りを変えたら `npm run balance -- economy slots` で、1日の稼ぎと、配布だけで遊べる量を測り直す。
