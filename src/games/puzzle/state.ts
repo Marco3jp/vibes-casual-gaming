@@ -2,9 +2,9 @@ import stages from "../../data/puzzle-stages.json";
 import { vipLevel, vipPerks } from "../../content/common";
 import { S, commit, gameState } from "../../core/store";
 import type { StageDef } from "./engine";
+import { BASE_LIVES, LIFE_MS } from "./rules";
 
 export const STAGES = stages as StageDef[];
-export const LIFE_MS = 20 * 60_000;
 
 export interface PuzzleState {
   stars: Record<number, number>;
@@ -17,11 +17,11 @@ export interface PuzzleState {
 }
 
 export function pz(): PuzzleState {
-  return gameState<PuzzleState>("puzzle", () => ({ stars: {}, lives: 5, lifeAt: Date.now(), infUntil: 0, fails: {}, continues: 0 }));
+  return gameState<PuzzleState>("puzzle", () => ({ stars: {}, lives: BASE_LIVES, lifeAt: Date.now(), infUntil: 0, fails: {}, continues: 0 }));
 }
 
 export function maxLives(): number {
-  return 5 + vipPerks(vipLevel(S().spent)).puzzleLives;
+  return BASE_LIVES + vipPerks(vipLevel(S().spent)).puzzleLives;
 }
 
 /** 時間で回復したライフを反映する */

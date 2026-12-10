@@ -1,0 +1,499 @@
+/* 攻略wikiの見た目。昔の個人運営の攻略wiki（白地・水色の見出し・灰色の地の表・左のメニュー）に寄せる。
+   ゲームの画面の質感（浮かせる・くぼませる）は使わず、ゲームの theme.css も読み込まない */
+
+:root {
+  /* 役割ごとの色。ページの CSS にはここの変数だけを書く */
+  --wk-text: #222;
+  --wk-bg: #fff;
+  --wk-link: #215dc6;
+  --wk-visited: #a63d21;
+  --wk-hover-bg: #cde;
+  --wk-head: #ddeeff;
+  --wk-line: #ccd5dd;
+  --wk-th: #eee;
+  --wk-td: #eef5ff;
+  --wk-foot: #d0d8e0;
+  --wk-muted: #666;
+  --wk-note: #d33;
+  --wk-good: #1a8a3a;
+  --wk-bad: #c33;
+  --wk-yen: #b07800;
+  --wk-caution-bg: #fff8e0;
+  --wk-caution-line: #e8c060;
+  --wk-tag-bg: #f04;
+  --wk-tag-text: #fff;
+  --wk-menu-bg: #f6f9fc;
+  --wk-dark: #111;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--wk-text);
+  background: var(--wk-bg);
+  font-family: Verdana, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, "MS PGothic", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a:link {
+  color: var(--wk-link);
+  text-decoration: none;
+}
+a:visited {
+  color: var(--wk-visited);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--wk-link);
+  background: var(--wk-hover-bg);
+  text-decoration: underline;
+}
+
+.wk {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5%;
+}
+
+/* ---- ヘッダー ---- */
+
+#header {
+  padding: 8px 0 4px;
+}
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--wk-text) !important;
+}
+.site-logo:hover {
+  background: none;
+  text-decoration: none;
+}
+.logo-mark {
+  font-size: 32px;
+}
+.logo-text small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--wk-muted);
+}
+h1.title {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 10px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  word-break: break-all;
+}
+.topicpath {
+  font-size: 12px;
+}
+#navigator {
+  font-size: 13px;
+  padding: 4px 0;
+}
+.nav-menu-jump {
+  display: none;
+}
+hr.full_hr {
+  border-style: ridge;
+  border-color: #333;
+  border-width: 1px 0;
+  margin: 4px 0;
+}
+
+/* ---- 2段組み ---- */
+
+.wk-cols {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  gap: 0 16px;
+}
+#menubar {
+  grid-column: 1;
+  grid-row: 1;
+}
+.wk-body {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+/* ---- 本文 ---- */
+
+.wk-body h2 {
+  background: var(--wk-head);
+  padding: 0.3em 0.4em;
+  margin: 1.2em 0 0.5em;
+  font-size: 18px;
+}
+.wk-body h3 {
+  border-bottom: 3px solid var(--wk-head);
+  border-top: 1px solid var(--wk-head);
+  border-left: 10px solid var(--wk-head);
+  border-right: 5px solid var(--wk-head);
+  padding: 0.3em;
+  margin: 1em 0 0.5em;
+  font-size: 16px;
+}
+.wk-body h4 {
+  border-left: 18px solid var(--wk-head);
+  padding: 0.2em 0.4em;
+  margin: 0.8em 0 0.4em;
+}
+.anchor_super {
+  font-size: 10px;
+  vertical-align: super;
+  margin-left: 4px;
+}
+.wk-body p {
+  margin: 0.5em 0 0.8em 1em;
+}
+ul.list1,
+ol.list1 {
+  margin: 0.3em 0 0.8em;
+  padding-left: 2.2em;
+}
+ul.list1 li,
+ol.list1 li {
+  margin: 2px 0;
+}
+ul.list1.tight {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.contents {
+  display: inline-block;
+  min-width: 12em;
+  margin: 0.5em 0 0.5em 1em;
+  padding: 4px 12px 4px 0;
+  border: 1px solid var(--wk-line);
+  background: var(--wk-menu-bg);
+}
+.contents-title {
+  margin: 0 0 0 1em !important;
+  font-weight: bold;
+}
+.contents li.sub {
+  margin-left: 1.2em;
+  list-style: circle;
+}
+
+/* ---- 表 ---- */
+
+.ie5 {
+  overflow-x: auto;
+  margin: 0.5em 0 0.8em 1em;
+}
+table.style_table {
+  border-spacing: 1px;
+  background: var(--wk-line);
+  text-align: left;
+}
+th.style_th {
+  padding: 4px 6px;
+  background: var(--wk-th);
+  text-align: center;
+  white-space: nowrap;
+}
+th.style_th.l {
+  text-align: left;
+}
+td.style_td {
+  padding: 4px 6px;
+  background: var(--wk-td);
+  vertical-align: middle;
+}
+td.style_td.r {
+  text-align: right;
+  white-space: nowrap;
+}
+td.style_td.c {
+  text-align: center;
+  white-space: nowrap;
+}
+.nw {
+  white-space: nowrap;
+}
+table.style_table tfoot td {
+  background: var(--wk-foot);
+  font-weight: bold;
+}
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.sort-mark {
+  font-size: 9px;
+  margin-left: 3px;
+  color: var(--wk-muted);
+}
+table.infobox {
+  min-width: 260px;
+}
+table.infobox thead th {
+  background: var(--wk-foot);
+  font-size: 15px;
+}
+
+/* ---- 文字の飾り ---- */
+
+.small {
+  font-size: 80%;
+}
+.wk-red {
+  color: var(--wk-note);
+  font-weight: bold;
+}
+.wk-good {
+  color: var(--wk-good);
+  font-weight: bold;
+}
+.wk-bad {
+  color: var(--wk-bad);
+  font-weight: bold;
+}
+.wk-yen {
+  color: var(--wk-yen);
+  font-weight: bold;
+}
+.wk-caution {
+  margin: 0.6em 0 0.8em 1em;
+  padding: 6px 10px;
+  background: var(--wk-caution-bg);
+  border: 1px solid var(--wk-caution-line);
+}
+.wk-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--wk-tag-text);
+  background: var(--wk-tag-bg);
+  vertical-align: 1px;
+}
+.wk-formula {
+  font-family: Consolas, monospace;
+  background: var(--wk-menu-bg);
+  border: 1px dashed var(--wk-line);
+  padding: 6px 10px;
+  display: inline-block;
+}
+.note_super {
+  color: var(--wk-note) !important;
+  font-weight: bold;
+  font-size: 60%;
+  vertical-align: super;
+}
+#note {
+  font-size: 85%;
+}
+.note_hr {
+  width: 90%;
+  border-style: ridge;
+  border-color: var(--wk-line);
+  border-width: 1px 0;
+}
+.footnote {
+  margin: 2px 0 2px 1em !important;
+}
+
+/* ---- アイテム・図形 ---- */
+
+.wk-item {
+  white-space: nowrap;
+}
+.wk-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -3px;
+  margin-right: 2px;
+}
+.wk-dark {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--wk-dark);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.wk-emoji {
+  font-size: 22px;
+}
+.wk-elem {
+  white-space: nowrap;
+  font-weight: bold;
+  color: hsl(var(--hue) 70% 35%);
+  margin-right: 4px;
+}
+.wk-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 16px;
+}
+.wk-flex .ie5 {
+  margin-left: 1em;
+}
+.wk-portrait {
+  margin-left: 1em;
+  padding: 6px;
+  background: var(--wk-dark);
+  line-height: 0;
+}
+.wk-board {
+  margin-left: 1em;
+  border: 1px solid var(--wk-line);
+}
+.emblem {
+  display: inline-block;
+  vertical-align: middle;
+}
+.stage-nav {
+  text-align: center;
+  font-size: 13px;
+  margin-left: 0 !important;
+}
+
+/* ---- メニューバー ---- */
+
+.menubar {
+  font-size: 13px;
+  word-break: break-all;
+}
+.menubar h4 {
+  margin: 10px 0 2px;
+  padding: 2px 4px;
+  background: var(--wk-head);
+  font-size: 13px;
+}
+.menu-list {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.menu-search {
+  display: flex;
+  gap: 2px;
+  margin: 4px 0 8px;
+}
+.menu-search input {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+.menu-counter {
+  margin-top: 12px;
+  font-size: 12px;
+}
+.menu-counter h4 {
+  margin: 0 0 2px;
+  padding: 2px 4px;
+  background: var(--wk-head);
+}
+.menu-counter p {
+  margin: 0 0 0 0.6em;
+}
+
+/* ---- コメント・検索 ---- */
+
+.wk-comments {
+  margin-left: 1em;
+}
+.comment-name {
+  font-weight: bold;
+}
+.comment_date {
+  font-size: 85%;
+  color: var(--wk-muted);
+}
+.comment-del {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 11px;
+  color: var(--wk-link);
+  cursor: pointer;
+}
+.comment-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.comment-text {
+  flex: 1;
+  min-width: 12em;
+}
+.comment-note {
+  color: var(--wk-muted);
+  margin-left: 0 !important;
+}
+.search-form {
+  margin: 0.5em 0 1em 1em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.search-around {
+  color: var(--wk-muted);
+}
+
+/* ---- フッター ---- */
+
+#footer {
+  margin-top: 24px;
+  padding-bottom: 24px;
+}
+#lastmodified {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+#footer address {
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* ---- スマホの縦画面：メニューは本文の下に回す ---- */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 14px;
+  }
+  .wk-cols {
+    display: block;
+  }
+  #menubar {
+    margin-top: 24px;
+    padding: 8px;
+    background: var(--wk-menu-bg);
+    border: 1px solid var(--wk-line);
+  }
+  .nav-menu-jump {
+    display: inline;
+  }
+  h1.title {
+    font-size: 20px;
+  }
+  .wk-body p,
+  .ie5,
+  .wk-caution,
+  .wk-comments {
+    margin-left: 0;
+  }
+  ul.list1,
+  ol.list1 {
+    padding-left: 1.5em;
+  }
+}

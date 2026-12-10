@@ -1,6 +1,6 @@
 # ポケットアーケード
 
-スマホの基本無料ゲームを、持ち主がひとりでローカルで遊ぶためのブラウザゲーム集。作りの説明・バランスの実測・分かっている問題は `docs/handoff.md`、ゲームや商品の足し方は `docs/add-game.md` にある。作業の前にこのファイルと `docs/handoff.md` を読むこと。
+スマホの基本無料ゲームを、持ち主がひとりでローカルで遊ぶためのブラウザゲーム集。攻略wiki（`/wiki/`）も同じリポジトリにある。作りの説明・バランスの実測・分かっている問題は `docs/handoff.md`、ゲームや商品の足し方は `docs/add-game.md` にある。作業の前にこのファイルと `docs/handoff.md` を読むこと。
 
 ## コンセプト
 
@@ -29,7 +29,7 @@
 1. **`src/data/*.json` を手で直さない**。仕様（`src/content/`、各ゲームの `gen.ts`・`data.ts`）を直して `npm run gen` で作り直す。手で直すと、次に作り直したときに消える
 2. **生成ツールから読むファイルに、DOM・画面の部品・`store.ts` を持ち込まない**。`tools/` は Node で動くので、ブラウザでしか動かないものを読み込むと止まる。対象は次のファイル
    - 共通：`src/core/rng.ts`・`items.ts`・`registry.ts`（型だけ）・`shop.ts`（型だけ）、`src/content/*`、`src/gen/*`
-   - ゲーム：各ゲームの `items.ts`・`missions.ts`、パズルの `engine.ts`・`bot.ts`・`gen.ts`、サバイバーの `data.ts`・`sim.ts`・`bot.ts`・`gen.ts`、アルカナの `data.ts`・`battle.ts`・`gen.ts`
+   - ゲーム：各ゲームの `items.ts`・`missions.ts`・`info.ts`、パズルの `engine.ts`・`bot.ts`・`gen.ts`・`rules.ts`、サバイバーの `data.ts`・`sim.ts`・`bot.ts`・`gen.ts`、アルカナの `data.ts`・`battle.ts`・`gen.ts`・`pickup.ts`
 3. **ゲームの中と生成ツールで同じロジックを使う**。パズルの盤面は `engine.ts`、サバイバーの進行は `sim.ts`、アルカナの戦闘は `battle.ts`、アルカナの敵チームの組み立ては `gen.ts` の `enemyTeam()` を両方から呼ぶ。ゲーム側に別の計算を書くと、生成時に測った勝率・クリア率が当てにならなくなる
 4. **セーブに入る ID と生成の種を変えない**。変えると、今あるセーブの持ち物・キャラ・進み具合が消えたり別物になったりする
    - アイテム ID（`acct:yen` など）、商品 ID、ミッション ID、実績 ID、ステージ番号
@@ -72,3 +72,4 @@
     3. 数値に関わる変更なら `npm run balance`
     4. 画面に関わる変更なら `npm run dev` を立てて `npm run headless -- http://localhost:5173/ <保存先>` を回す。撮った画像を見て、最後に `[console]`・`[pageerror]` が出ていないことを確かめる
     5. 画面に関わる変更なら、撮った画像を `docs/handoff.md` の「撮った画像で見直すこと」に沿って見る
+    6. 表・定数・攻略wikiに関わる変更なら `npm run headless:wiki -- http://localhost:5173/wiki/ <保存先>` を回し、最後に `[console]`・`[pageerror]` が出ていないことを確かめる

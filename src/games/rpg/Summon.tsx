@@ -9,7 +9,7 @@ import { msToNextWeek } from "../../core/time";
 import { confetti } from "../../ui/fx";
 import { Btn, Tabs } from "../../ui/kit";
 import { Countdown } from "../../ui/widgets";
-import { ROLE_INFO } from "./data";
+import { ROLE_INFO, gachaRuleLines } from "./data";
 import { ElemBadge, HeroCard, Stars, heroSpec } from "./HeroCard";
 import { HARD_PITY, PULL_GEMS, SOFT_PITY, pickupFours, pickupHero, pull, rpg, type PullResult } from "./logic";
 import { ELEMENT_INFO, RP } from "./items";
@@ -183,9 +183,9 @@ export function Summon() {
       </div>
       <details class="rates">
         <summary>提供割合</summary>
-        <p>★5 3%（74回目から1回ごとに+6%、90回目で必ず★5）／★4 15%／★3 82%。10連の10回目は★4以上が確定。</p>
-        <p>ピックアップ：★5が出たとき50%でピックアップ。外れたら次の★5はピックアップ確定。★4は50%でピックアップの3人から。</p>
-        <p>同じキャラが出たら凸（最大5）。凸が最大なら星屑に変わる（★5:50／★4:10／★3:2）。</p>
+        {gachaRuleLines().map((l) => (
+          <p>{l}</p>
+        ))}
       </details>
     </div>
   );

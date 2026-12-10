@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "gen": "rolldown tools/gen.ts -p node -o node_modules/.cache/gen.mjs --log-level silent && node node_modules/.cache/gen.mjs",
     "balance": "rolldown tools/balance.ts -p node -o node_modules/.cache/balance.mjs --log-level silent && node node_modules/.cache/balance.mjs",
-    "headless": "rolldown tools/screenshot.ts -p node -o node_modules/.cache/screenshot.mjs --external playwright-core --log-level silent && node node_modules/.cache/screenshot.mjs"
+    "headless": "rolldown tools/screenshot.ts -p node -o node_modules/.cache/screenshot.mjs --external playwright-core --log-level silent && node node_modules/.cache/screenshot.mjs",
+    "headless:wiki": "rolldown tools/wiki-screenshot.ts -p node -o node_modules/.cache/wiki-screenshot.mjs --external playwright-core --log-level silent && node node_modules/.cache/wiki-screenshot.mjs"
   },
   "dependencies": {
     "preact": "^11.1.1"

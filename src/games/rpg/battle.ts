@@ -4,6 +4,26 @@ import { Rng } from "../../core/rng";
 import { elemMul, type PassiveId, type Role, type SkillDef, type Stats } from "./data";
 import type { Element } from "./items";
 
+/** 戦闘の決まり。攻略wikiの「戦闘の仕組み」もここから読む */
+export const BATTLE = {
+  /** 必殺技に要るエネルギー */
+  energyFull: 100,
+  /** ふつうの攻撃1回で増えるエネルギー */
+  energyAct: 25,
+  /** 攻撃を受けたときに増えるエネルギー */
+  energyHit: 10,
+  critRate: 0.08,
+  critMul: 1.5,
+  /** ダメージのぶれ（±） */
+  spread: 0.05,
+  /** 防御無視（★5アタッカーの必殺技）で残る防御の割合 */
+  pierceDef: 0.65,
+  /** 防御ダウンの重ねがけの上限 */
+  defDownCap: 0.6,
+  /** この行動数で決着しなければ負け */
+  maxActions: 240,
+};
+
 export interface CombatantInit {
   key: string;
   name: string;
@@ -64,7 +84,7 @@ function make(c: CombatantInit, side: "ally" | "enemy", idx: number): Combatant 
     side,
     idx,
     hp: c.stats.hp,
-    energy: c.passives.includes("first") ? 50 : 0,
+    energy: c.passives.includes("first") ? BATTLE.energyFull / 2 : 0,
     shield: 0,
     gauge: 0,
     buffs: [],
@@ -75,7 +95,7 @@ function make(c: CombatantInit, side: "ally" | "enemy", idx: number): Combatant 
 
 const sum = (c: Combatant, k: Buff["kind"]) => c.buffs.filter((b) => b.kind === k).reduce((a, b) => a + b.value, 0);
 
-export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], seed: number, maxActions = 240): BattleResult {
+export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], seed: number, maxActions = BATTLE.maxActions): BattleResult {
   const rng = new Rng(seed);
   const allies = allyInit.map((c, i) => make(c, "ally", i));
   const enemies = enemyInit.map((c, i) => make(c, "enemy", i));
@@ -97,10 +117,10 @@ export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], 
 
   const damage = (src: Combatant, dst: Combatant, mult: number, pierce = false): Hit => {
     const A = atkOf(src);
-    const D = dst.stats.def * (1 - Math.min(0.6, sum(dst, "defDown"))) * (pierce ? 0.65 : 1);
+    const D = dst.stats.def * (1 - Math.min(BATTLE.defDownCap, sum(dst, "defDown"))) * (pierce ? BATTLE.pierceDef : 1);
     const eff = elemMul(src.element, dst.element);
-    const crit = rng.chance(0.08 + (src.passives.includes("crit") ? 0.2 : 0));
-    let dmg = A * mult * (A / (A + D)) * eff * (crit ? 1.5 : 1) * rng.range(0.95, 1.05);
+    const crit = rng.chance(BATTLE.critRate + (src.passives.includes("crit") ? 0.2 : 0));
+    let dmg = A * mult * (A / (A + D)) * eff * (crit ? BATTLE.critMul : 1) * rng.range(1 - BATTLE.spread, 1 + BATTLE.spread);
     if (eff > 1 && src.passives.includes("weakhit")) dmg *= 1.3;
     dmg = Math.max(1, Math.round(dmg));
     const hit: Hit = { target: dst.key, dmg, crit, eff };
@@ -111,7 +131,7 @@ export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], 
       rest -= absorbed;
     }
     dst.hp -= rest;
-    dst.energy = Math.min(100, dst.energy + 10);
+    dst.energy = Math.min(BATTLE.energyFull, dst.energy + BATTLE.energyHit);
     if (dst.hp <= 0 && dst.passives.includes("endure") && !dst.endured) {
       dst.endured = true;
       dst.hp = 1;
@@ -151,7 +171,7 @@ export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], 
     }
     c.buffs = c.buffs.filter((b) => b.turns > 0);
     if (!c.alive) return;
-    const ult = c.energy >= 100;
+    const ult = c.energy >= BATTLE.energyFull;
     const hits: Hit[] = [];
     let note: string | undefined;
     if (ult) {
@@ -192,7 +212,7 @@ export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], 
           for (const t of friends(c)) {
             t.buffs.push({ kind: "atk", value: p, turns: 2 });
             if (c.rarity >= 4) t.buffs.push({ kind: "spd", value: 15, turns: 2 });
-            t.energy = Math.min(100, t.energy + 15);
+            t.energy = Math.min(BATTLE.energyFull, t.energy + 15);
           }
           if (c.skill.extra === "defDown") for (const t of foes(c)) t.buffs.push({ kind: "defDown", value: 0.3, turns: 2 });
           note = `攻撃力+${Math.round(p * 100)}%`;
@@ -205,7 +225,7 @@ export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], 
         const low = [...friends(c)].sort((a, b) => a.hp / a.stats.hp - b.hp / b.stats.hp)[0];
         if (low && low.hp < low.stats.hp) hits.push(heal(low, atkOf(c) * 0.6));
       }
-      c.energy = Math.min(100, c.energy + 25);
+      c.energy = Math.min(BATTLE.energyFull, c.energy + BATTLE.energyAct);
     }
     events.push({ t: "act", actor: c.key, ult, name: ult ? c.skill.name : "攻撃", hits, note });
   };

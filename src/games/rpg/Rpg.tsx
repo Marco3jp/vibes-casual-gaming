@@ -12,7 +12,7 @@ import { RewardRow } from "../../ui/widgets";
 import { confetti } from "../../ui/fx";
 import { simulate, type BattleResult } from "./battle";
 import { BattleView } from "./BattleView";
-import { CHAPTER_CLEAR_GEMS, FARM_PER_HOUR, SWEEP_FARM_MIN, elemMul, strongAgainst, type StageDef } from "./data";
+import { CHAPTER_CLEAR_GEMS, DUNGEON_PER_DAY, DUST_SHOP, FARM_PER_HOUR, SWEEP_FARM_MIN, elemMul, strongAgainst, type StageDef } from "./data";
 import { DUNGEONS } from "./gen";
 import { ElemBadge, HeroCard, heroSpec } from "./HeroCard";
 import { HeroPage, Heroes, seeHero } from "./Heroes";
@@ -326,7 +326,7 @@ function Dungeon({ onBattle }: { onBattle: (s: StageDef, dungeon: string) => voi
   const st = rpg();
   return (
     <div class="dungeon">
-      <p class="text-muted text-xs">各ダンジョンは1日3回まで。勝つと育成の素材がまとめて手に入る</p>
+      <p class="text-muted text-xs">各ダンジョンは1日{DUNGEON_PER_DAY}回まで。勝つと育成の素材がまとめて手に入る</p>
       {DUNGEONS.map((d, k) => {
         const used = dungeonUsed(d.id);
         return (
@@ -335,14 +335,14 @@ function Dungeon({ onBattle }: { onBattle: (s: StageDef, dungeon: string) => voi
               <span class="dg-icon">{d.icon}</span>
               <b>{d.name}</b>
               <ElemBadge el={d.element} />
-              <span class="dg-left">残り {3 - used}/3</span>
+              <span class="dg-left">残り {DUNGEON_PER_DAY - used}/{DUNGEON_PER_DAY}</span>
             </div>
             <div class="dg-levels">
               {DUNGEON_STAGES.filter((s) => Math.floor((s.id - 1000) / 10) === k).map((s, l) => {
                 const cleared = st.cleared[s.id];
                 const open = l === 0 || !!st.cleared[s.id - 1];
                 return (
-                  <button class={`dg-lv ${cleared ? "done" : ""}`} disabled={!open || used >= 3} onClick={() => onBattle(s, d.id)}>
+                  <button class={`dg-lv ${cleared ? "done" : ""}`} disabled={!open || used >= DUNGEON_PER_DAY} onClick={() => onBattle(s, d.id)}>
                     <b>Lv{l + 1}</b>
                     <small>推奨{(s.power / 1000).toFixed(1)}k</small>
                   </button>
@@ -355,13 +355,6 @@ function Dungeon({ onBattle }: { onBattle: (s: StageDef, dungeon: string) => voi
     </div>
   );
 }
-
-const DUST_SHOP: { id: string; reward: Reward; cost: number; limit: number }[] = [
-  { id: "ssr", reward: { item: RP.ssr, n: 1 }, cost: 400, limit: 1 },
-  { id: "pticket", reward: { item: RP.pticket, n: 1 }, cost: 25, limit: 5 },
-  { id: "exp3", reward: { item: RP.exp3, n: 5 }, cost: 12, limit: 10 },
-  { id: "sweep", reward: { item: RP.sweep, n: 10 }, cost: 8, limit: 5 },
-];
 
 function Exchange() {
   useSave();
@@ -502,7 +495,7 @@ export function RpgScreen({ exit }: { exit: () => void }) {
       toast("パーティにキャラを入れよう", "⚠️");
       return;
     }
-    if (dungeonUsed(dungeon) >= 3) return;
+    if (dungeonUsed(dungeon) >= DUNGEON_PER_DAY) return;
     const result = simulate(allyTeam(), enemyTeamOf(stage), Date.now() & 0xffffff);
     setBattle({ stage, result, dungeon });
     setPhase("fight");

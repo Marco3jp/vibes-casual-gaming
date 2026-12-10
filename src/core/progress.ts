@@ -1,10 +1,10 @@
 import passData from "../data/pass.json";
 import {
-  COMMON_ACHIEVEMENTS, COMMON_MISSIONS, DAILY_ALL_BONUS, DAILY_PICKS, LOGIN_BONUS, ROULETTE, WEEKLY_ALL_BONUS, WEEKLY_PICKS,
+  COMMON_ACHIEVEMENTS, COMMON_MISSIONS, DAILY_ALL_BONUS, DAILY_PICKS, LOGIN_BONUS, PLAY_CASHBACK, PLAY_PASS_XP, ROULETTE, WEEKLY_ALL_BONUS, WEEKLY_PICKS,
   acctLevelRewards, acctXpNeed, vipLevel, vipPerks,
 } from "../content/common";
 import { grant, sfx, toast, ui } from "./economy";
-import { GEM, YEN, type GameId, type Reward } from "./items";
+import { GEM, type GameId, type Reward } from "./items";
 import { allAchievements, allGames, allMissions, registerCommon, type MissionDef, type Period } from "./registry";
 import { Rng } from "./rng";
 import { S, commit, type PeriodProgress } from "./store";
@@ -130,14 +130,16 @@ export function reportPlay(game: GameId, opt: { win: boolean; xp?: number }) {
       p.counters["games.kinds"] = (p.counters["games.kinds"] ?? 0) + 1;
     }
   }
-  addPassXp(15);
+  addPassXp(PLAY_PASS_XP);
   addAcctXp(opt.xp ?? 20);
   // たまに当たるキャッシュバック。遊ぶたびに小さな期待を持たせる
-  const rng = Math.random();
-  if (rng < 0.02) {
-    setTimeout(() => grant([{ item: YEN, n: 100 }], { title: "ラッキーボーナス！", sub: "プレイのお礼に ¥100 キャッシュバック" }), 900);
-  } else if (rng < 0.09) {
-    setTimeout(() => grant([{ item: GEM, n: 20 }], { title: "ラッキーボーナス！", sub: "ジェムのおまけ" }), 900);
+  let roll = Math.random();
+  for (const c of PLAY_CASHBACK) {
+    if (roll < c.chance) {
+      setTimeout(() => grant(c.rewards, { title: c.title, sub: c.sub }), 900);
+      break;
+    }
+    roll -= c.chance;
   }
 }
 

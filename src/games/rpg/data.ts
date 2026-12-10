@@ -11,6 +11,45 @@ export const ROLE_INFO: Record<Role, { name: string; icon: string; desc: string 
   support: { name: "サポーター", icon: "🎵", desc: "味方の強化と敵の弱体" },
 };
 
+/** 召喚1回のジェム */
+export const PULL_GEMS = 160;
+/** 1回ごとの★5・★4の確率。残りは★3 */
+export const RATES = { 5: 0.03, 4: 0.15 };
+/** この回数目から★5の確率が1回ごとに SOFT_PITY_STEP ずつ上がり、HARD_PITY 回目で必ず★5になる */
+export const SOFT_PITY = 74;
+export const SOFT_PITY_STEP = 0.06;
+export const HARD_PITY = 90;
+/** ピックアップ召喚で★5が出たとき、ピックアップのキャラになる確率。外れたら次の★5はピックアップで確定 */
+export const PICKUP_SHARE = 0.5;
+/** ピックアップ召喚で★4が出たとき、ピックアップの★4（3人）になる確率 */
+export const PICKUP4_SHARE = 0.5;
+/** 重なり（凸）の上限。これを超えて重なると星屑に変わる */
+export const MAX_DUPES = 5;
+export const DUPE_BONUS = 0.06;
+export const DUST_BY_RARITY: Record<number, number> = { 3: 2, 4: 10, 5: 50 };
+
+const pc = (x: number) => `${Math.round(x * 100)}%`;
+
+/** 提供割合の説明。召喚の画面と攻略wikiに出す */
+export function gachaRuleLines(): string[] {
+  return [
+    `★5 ${pc(RATES[5])}（${SOFT_PITY}回目から1回ごとに+${pc(SOFT_PITY_STEP)}、${HARD_PITY}回目で必ず★5）／★4 ${pc(RATES[4])}／★3 ${pc(1 - RATES[5] - RATES[4])}。10連の10回目は★4以上が確定。`,
+    `ピックアップ：★5が出たとき${pc(PICKUP_SHARE)}でピックアップ。外れたら次の★5はピックアップ確定。★4は${pc(PICKUP4_SHARE)}でピックアップの3人から。`,
+    `同じキャラが出たら凸（最大${MAX_DUPES}）。凸が最大なら星屑に変わる（★5:${DUST_BY_RARITY[5]}／★4:${DUST_BY_RARITY[4]}／★3:${DUST_BY_RARITY[3]}）。`,
+  ];
+}
+
+/** 星屑の交換所。limit は1週間に交換できる回数 */
+export const DUST_SHOP: { id: string; reward: { item: string; n: number }; cost: number; limit: number }[] = [
+  { id: "ssr", reward: { item: "rpg:ssr_ticket", n: 1 }, cost: 400, limit: 1 },
+  { id: "pticket", reward: { item: "rpg:pticket", n: 1 }, cost: 25, limit: 5 },
+  { id: "exp3", reward: { item: "rpg:exp3", n: 5 }, cost: 12, limit: 10 },
+  { id: "sweep", reward: { item: "rpg:sweep", n: 10 }, cost: 8, limit: 5 },
+];
+
+/** ダンジョンに挑める回数（1日）。負けたときは減らない */
+export const DUNGEON_PER_DAY = 3;
+
 /** 章の最後（ボス）の面を初めて倒したときに足すジェム */
 export const CHAPTER_CLEAR_GEMS = 120;
 
@@ -159,7 +198,7 @@ export interface Unit {
 export function heroStats(def: HeroDef, level: number, rank: number, dupes: number): Stats {
   const grow = 1 + 0.05 * (level - 1);
   const r = 1 + 0.05 * rank;
-  const d = 1 + 0.06 * dupes;
+  const d = 1 + DUPE_BONUS * dupes;
   const m = RARITY_MUL[def.rarity] * grow * r * d;
   const fort = def.passives.includes("fortress") ? 1.25 : 1;
   return {

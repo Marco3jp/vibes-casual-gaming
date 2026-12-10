@@ -3,7 +3,7 @@
 //         npm run balance -- survivor     名前を指定したものだけ（survivor / rpg / economy）
 //         npm run balance -- survivor --runs=20
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { COMMON_MISSIONS, DAILY_ALL_BONUS, DAILY_PICKS, LOGIN_BONUS, ROULETTE, WEEKLY_ALL_BONUS, WEEKLY_PICKS } from "../src/content/common";
+import { COMMON_MISSIONS, DAILY_ALL_BONUS, DAILY_PICKS, LOGIN_BONUS, PLAY_CASHBACK, ROULETTE, WEEKLY_ALL_BONUS, WEEKLY_PICKS } from "../src/content/common";
 import { GEM, YEN, type Reward } from "../src/core/items";
 import type { MissionDef } from "../src/core/registry";
 import { missions as puzzleMissions } from "../src/games/puzzle/missions";
@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { CHARS, type SurvivorStage } from "../src/games/survivor/data";
 import { BOT_BOSS_LIMIT, botRun, type BotResult } from "../src/games/survivor/bot";
-import { advantage, genSurvivorStages } from "../src/games/survivor/gen";
+import { META_PROFILES, advantage, genSurvivorStages } from "../src/games/survivor/gen";
 import { DTYPE_NAME, WEAPONS } from "../src/games/survivor/data";
 
 const args = process.argv.slice(2);
@@ -35,14 +35,6 @@ const PRODUCTS = shopData.products as Product[];
 function allMissionsForReport(): MissionDef[] {
   return [...COMMON_MISSIONS, ...puzzleMissions, ...survivorMissions, ...rpgMissions];
 }
-
-export const META_PROFILES: Record<string, Record<string, number>> = {
-  なし: {},
-  少し: { power: 2, hp: 2, armor: 1, haste: 1 },
-  中: { power: 5, hp: 5, armor: 2, haste: 2, speed: 2, magnet: 2, growth: 2 },
-  多め: { power: 8, hp: 8, armor: 4, haste: 4, speed: 3, magnet: 3, growth: 4 },
-  最大: { power: 10, hp: 10, armor: 5, haste: 5, speed: 5, magnet: 5, growth: 5, revival: 1 },
-};
 
 interface Job {
   stage: number;
@@ -172,7 +164,7 @@ function economy(): string {
     ["デイリー（全部達成）", yenOf(DAILY_ALL_BONUS) + avg(daily, yenOf) * dailyCount, gemOf(DAILY_ALL_BONUS) + avg(daily, gemOf) * dailyCount],
     ["ウィークリー（全部達成÷7）", (yenOf(WEEKLY_ALL_BONUS) + avg(weekly, yenOf) * weeklyCount) / 7, (gemOf(WEEKLY_ALL_BONUS) + avg(weekly, gemOf) * weeklyCount) / 7],
     ["ルーレット無料1回", spinYen, spinGem],
-    [`ラッキーボーナス（1日${plays}回遊ぶ）`, plays * 0.02 * 100, plays * 0.07 * 20],
+    [`ラッキーボーナス（1日${plays}回遊ぶ）`, plays * PLAY_CASHBACK.reduce((a, c) => a + c.chance * yenOf(c.rewards), 0), plays * PLAY_CASHBACK.reduce((a, c) => a + c.chance * gemOf(c.rewards), 0)],
     ["パス無料側（シーズン÷28日）", yenOf(PASS.free.flat()) / 28, gemOf(PASS.free.flat()) / 28],
   ];
   const ty = rows.reduce((a, r) => a + r[1], 0);

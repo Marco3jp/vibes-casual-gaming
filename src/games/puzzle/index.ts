@@ -1,5 +1,6 @@
 import { achievements, missions } from "./missions";
 import { addRaw, pay, toast } from "../../core/economy";
+import { GAME_INFO } from "./info";
 import { registerGame, registerUse } from "../../core/registry";
 import { commit } from "../../core/store";
 import { PUZZLE_ITEMS, PZ } from "./items";
@@ -8,13 +9,7 @@ import { PuzzleCatalog } from "./PuzzleCatalog";
 import { currentStage, infinite, maxLives, pz, syncLives } from "./state";
 
 registerGame({
-  id: "puzzle",
-  name: "プリズムポップ",
-  tagline: "3つそろえて消すパズル。氷と箱を壊して進もう",
-  genre: "ライト",
-  icon: "💠",
-  hue: 320,
-  theme: "prism",
+  ...GAME_INFO,
   items: PUZZLE_ITEMS,
   missions,
   achievements,

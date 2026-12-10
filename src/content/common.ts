@@ -75,6 +75,15 @@ export function acctLevelRewards(level: number): Reward[] {
   return out;
 }
 
+/** 1回遊び終えるたびに増えるパス経験値 */
+export const PLAY_PASS_XP = 15;
+
+/** 遊び終えたときに、たまに当たるおまけ。chance は1回ごとの確率で、上から順に当たりを決める */
+export const PLAY_CASHBACK: { chance: number; rewards: Reward[]; title: string; sub: string }[] = [
+  { chance: 0.02, rewards: [r(YEN, 100)], title: "ラッキーボーナス！", sub: "プレイのお礼に ¥100 キャッシュバック" },
+  { chance: 0.07, rewards: [r(GEM, 20)], title: "ラッキーボーナス！", sub: "ジェムのおまけ" },
+];
+
 export const DAILY_ALL_BONUS: Reward[] = [r(YEN, 80), r(GEM, 50)];
 export const WEEKLY_ALL_BONUS: Reward[] = [r(YEN, 300), r(GEM, 260)];
 export const DAILY_PICKS = { common: 2, perGame: 1 };

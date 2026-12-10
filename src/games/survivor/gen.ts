@@ -26,13 +26,25 @@ function cost(id: string): number {
   return (Math.sqrt(e.hp) * Math.sqrt(e.dmg) * group) / 14;
 }
 
+/** 永続強化の育ち具合の段階。バランス確認でボットに持たせる強化のレベル */
+export const META_PROFILES: Record<string, Record<string, number>> = {
+  なし: {},
+  少し: { power: 2, hp: 2, armor: 1, haste: 1 },
+  中: { power: 5, hp: 5, armor: 2, haste: 2, speed: 2, magnet: 2, growth: 2 },
+  多め: { power: 8, hp: 8, armor: 4, haste: 4, speed: 3, magnet: 3, growth: 4 },
+  最大: { power: 10, hp: 10, armor: 5, haste: 5, speed: 5, magnet: 5, growth: 5, revival: 1 },
+};
+
+/** ステージごとに、越えられるはずの永続強化の段階（META_PROFILES の名前）。ボスの HP はこの段階に合わせて決める */
+export const STAGE_PROFILE = ["なし", "なし", "少し", "中", "中", "多め", "多め", "最大"];
+
 export interface SurvivorTuning {
   /** ステージごとの敵の HP 倍率 */
   hpMul: number[];
   hpGrowth: number[];
   dmgMul: number[];
   /**
-   * ボスの HP。そのステージを越えられるはずの永続強化の段階（1〜2面はなし、3面は少し、4〜5面は中、6〜7面は多め、8面は最大）で、
+   * ボスの HP。そのステージを越えられるはずの永続強化の段階（STAGE_PROFILE）で、
    * ボスが出た時点の火力から30秒ほどで倒せる量にする
    */
   bossHp: number[];

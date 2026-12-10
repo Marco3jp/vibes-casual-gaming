@@ -1,4 +1,5 @@
 import { achievements, missions } from "./missions";
+import { GAME_INFO } from "./info";
 import { registerGame } from "../../core/registry";
 import { META, metaCost } from "./data";
 import { SURVIVOR_ITEMS, SV } from "./items";
@@ -8,13 +9,7 @@ import { SurvivorScreen } from "./Survivor";
 import { S } from "../../core/store";
 
 registerGame({
-  id: "survivor",
-  name: "ネオンサバイバー",
-  tagline: "押し寄せる図形の群れを5分しのげ。弱点を突く武器選びがカギ",
-  genre: "ミドル",
-  icon: "🔺",
-  hue: 185,
-  theme: "neon",
+  ...GAME_INFO,
   items: SURVIVOR_ITEMS,
   missions,
   achievements,

@@ -1,7 +1,7 @@
 // サバイバーの1回分の進行。描画と入力から切り離してあるので、ボットでも同じものを回せる
 import { Rng } from "../../core/rng";
 import {
-  BOSS_BASE, CHARS, ENEMIES, PASSIVES, WEAPONS,
+  BOSS_BASE, CHARS, ENEMIES, HARD, PASSIVES, WEAPONS,
   type CharDef, type DType, type EnemyDef, type SurvivorStage, type WeaponDef, type WeaponLv,
 } from "./data";
 
@@ -104,7 +104,7 @@ export interface RunConfig {
 const VIEW_R = 520;
 const MAX_ENEMIES = 420;
 /** 精鋭が出る間隔（秒） */
-const ELITE_EVERY = 30;
+export const ELITE_EVERY = 30;
 
 export function xpNeed(level: number): number {
   return Math.floor(3 + (level - 1) * 2.5 + Math.pow(level, 1.6) / 2);
@@ -233,7 +233,7 @@ export class World {
   private spawnAt(def: EnemyDef, opt: { elite?: boolean; boss?: boolean } = {}): Enemy {
     const st = this.cfg.stage;
     const a = this.rng.next() * Math.PI * 2;
-    const hard = this.cfg.hard ? 2.2 : 1;
+    const hard = this.cfg.hard ? HARD.hp : 1;
     const timeMul = 1 + (this.t / 60) * st.hpGrowth;
     let hp = def.hp * st.hpMul * timeMul * hard;
     let r = def.r;
@@ -243,7 +243,7 @@ export class World {
     }
     const e: Enemy = {
       id: this.nextId++, def, x: this.px + Math.cos(a) * VIEW_R, y: this.py + Math.sin(a) * VIEW_R,
-      hp, maxHp: hp, r, speed: def.speed * (opt.elite ? 0.85 : 1), dmg: def.dmg * st.dmgMul * (this.cfg.hard ? 1.5 : 1),
+      hp, maxHp: hp, r, speed: def.speed * (opt.elite ? 0.85 : 1), dmg: def.dmg * st.dmgMul * (this.cfg.hard ? HARD.dmg : 1),
       slowUntil: 0, slowMul: 1, lastHit: {}, boss: !!opt.boss, elite: !!opt.elite, t: this.rng.next() * 3, dash: 0, flash: 0,
       resist: def.resist, hue: def.hue,
     };
@@ -276,13 +276,13 @@ export class World {
     if (!this.bossSpawned && this.t >= st.bossAt) {
       this.bossSpawned = true;
       const b = st.boss;
-      const hard = this.cfg.hard ? 2.2 : 1;
+      const hard = this.cfg.hard ? HARD.hp : 1;
       const hp = st.bossHp * hard;
       const a = this.rng.next() * Math.PI * 2;
       this.boss = {
         id: this.nextId++, def: { ...ENEMIES[1], id: "boss", name: b.name, hp, r: BOSS_BASE.r, speed: BOSS_BASE.speed, dmg: BOSS_BASE.dmg, xp: BOSS_BASE.xp, trait: "none" },
         x: this.px + Math.cos(a) * 380, y: this.py + Math.sin(a) * 380, hp, maxHp: hp, r: BOSS_BASE.r, speed: BOSS_BASE.speed,
-        dmg: BOSS_BASE.dmg * st.dmgMul * (this.cfg.hard ? 1.5 : 1), slowUntil: 0, slowMul: 1, lastHit: {}, boss: true, elite: false, t: 0, dash: 0, flash: 0, resist: b.resist, hue: b.hue,
+        dmg: BOSS_BASE.dmg * st.dmgMul * (this.cfg.hard ? HARD.dmg : 1), slowUntil: 0, slowMul: 1, lastHit: {}, boss: true, elite: false, t: 0, dash: 0, flash: 0, resist: b.resist, hue: b.hue,
       };
       this.enemies.push(this.boss);
       this.sfxQueue.push("boom");

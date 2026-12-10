@@ -14,22 +14,14 @@ import { RewardRow } from "../../ui/widgets";
 import { Board, goalProgress, goalsDone, type Goal, type StageDef } from "./engine";
 import { PZ } from "./items";
 import { STAGES, currentStage, infinite, maxLives, nextLifeMs, pz, syncLives, totalStars } from "./state";
+import { CONTINUE_GEMS, CONTINUE_MOVES, LEFT_MOVE_SCORE, LIFE_REFILL_GEMS, MILESTONE_EVERY, MILESTONE_GEMS, START_BOOSTERS, TOOL_GEMS, stageRewards, starsOf } from "./rules";
 import { TILE_HUES, tileSprite } from "./tiles";
 import { PuzzleView } from "./view";
 
-const START_BOOSTERS = [
-  { item: PZ.startLine, special: "lineH" as const, n: 2, coins: 300 },
-  { item: PZ.startBomb, special: "bomb" as const, n: 1, coins: 400 },
-  { item: PZ.startPrism, special: "prism" as const, n: 1, coins: 700 },
-];
-const CONTINUE_GEMS = [40, 80, 120];
 /** ショップでパズルの商品を並べている区分 */
 const GAME_SECTION = "パズル";
-/** 10ステージごとの初回クリアのご褒美 */
-const MILESTONE_GEMS = 60;
 /** 連鎖数ごとの文字の色相。2連鎖の水色から始めて、続くほど暖色に寄せる */
 const COMBO_HUES = [190, 190, 190, 140, 55, 25, 330];
-const LIFE_REFILL_GEMS = 60;
 
 function GoalIcon({ g, size = 28 }: { g: Goal; size?: number }) {
   if (g.kind === "color") {
@@ -37,14 +29,6 @@ function GoalIcon({ g, size = 28 }: { g: Goal; size?: number }) {
     return <img src={url} width={size} height={size} />;
   }
   return <span style={{ fontSize: `${size * 0.8}px` }}>{g.kind === "ice" ? "🧊" : g.kind === "crate" ? "📦" : "⭐"}</span>;
-}
-
-function stageRewards(def: StageDef, stars: number, first: boolean, prevStars: number): Reward[] {
-  const out: Reward[] = [{ item: PZ.coin, n: 40 + stars * 25 + def.id * 2 }];
-  if (first) out.push({ item: GEM, n: def.tier === "super" ? 50 : def.tier === "hard" ? 20 : 10 });
-  if (first && def.id % 10 === 0) out.push({ item: GEM, n: MILESTONE_GEMS });
-  if (stars === 3 && prevStars < 3) out.push({ item: GEM, n: 10 }, { item: PZ.hammer, n: 1 });
-  return out;
 }
 
 function LivesBar() {
@@ -195,7 +179,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     const tick = () => {
       if (left <= 0) {
         const score = v.board.score;
-        const stars = score >= def.stars[2] ? 3 : score >= def.stars[1] ? 2 : 1;
+        const stars = starsOf(def, score);
         const st = pz();
         const prev = st.stars[def.id] ?? 0;
         const rewards = stageRewards(def, stars, prev === 0, prev);
@@ -207,12 +191,12 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
         if (stars > prev) track("puzzle.stars", stars - prev);
         trackMax("puzzle.stage", def.id);
         reportPlay("puzzle", { win: true, xp: 20 + stars * 5 });
-        onEnd({ win: true, stars, score, rewards, milestone: prev === 0 && def.id % 10 === 0 });
+        onEnd({ win: true, stars, score, rewards, milestone: prev === 0 && def.id % MILESTONE_EVERY === 0 });
         return;
       }
       left--;
       v.movesLeft = left;
-      v.board.score += 300;
+      v.board.score += LEFT_MOVE_SCORE;
       v.bonusSparkle();
       play("match");
       setN((x) => x + 1);
@@ -253,7 +237,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     const close = restSum <= Math.max(5, total * 0.15);
     const add5 = () => {
       continues.current++;
-      v.movesLeft += 5;
+      v.movesLeft += CONTINUE_MOVES;
       setN((x) => x + 1);
       closeModal();
     };
@@ -272,11 +256,11 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
           <div class="flex flex-col gap-2">
             {count(PZ.moves5) > 0 ? (
               <Btn tone="main" onClick={() => pay([{ item: PZ.moves5, n: 1 }]) && add5()}>
-                ➕ +5手を使う（{count(PZ.moves5)}）
+                ➕ +{CONTINUE_MOVES}手を使う（{count(PZ.moves5)}）
               </Btn>
             ) : (
               <Btn act="buyGem" tone="main" onClick={() => pay([{ item: GEM, n: price }]) && add5()}>
-                💎{price} で +5手
+                💎{price} で +{CONTINUE_MOVES}手
               </Btn>
             )}
             <Btn
@@ -302,12 +286,12 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
   const starPct = Math.min(100, (score / def.stars[2]) * 100);
   const useShuffle = () => {
     if (!v || v.busy) return;
-    if (count(PZ.shuffle) > 0 ? pay([{ item: PZ.shuffle, n: 1 }]) : pay([{ item: GEM, n: 20 }])) v.doShuffle();
+    if (count(PZ.shuffle) > 0 ? pay([{ item: PZ.shuffle, n: 1 }]) : pay([{ item: GEM, n: TOOL_GEMS[PZ.shuffle] }])) v.doShuffle();
   };
   const useHammer = () => {
     if (!v || v.busy) return;
     if (count(PZ.hammer) <= 0) {
-      if (!pay([{ item: GEM, n: 30 }])) return;
+      if (!pay([{ item: GEM, n: TOOL_GEMS[PZ.hammer] }])) return;
       addRaw(PZ.hammer, 1);
       commit();
     }
@@ -317,8 +301,8 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
   };
   const useMoves = () => {
     if (!v || v.busy) return;
-    if (count(PZ.moves5) > 0 ? pay([{ item: PZ.moves5, n: 1 }]) : pay([{ item: GEM, n: 40 }])) {
-      v.movesLeft += 5;
+    if (count(PZ.moves5) > 0 ? pay([{ item: PZ.moves5, n: 1 }]) : pay([{ item: GEM, n: TOOL_GEMS[PZ.moves5] }])) {
+      v.movesLeft += CONTINUE_MOVES;
       setN((x) => x + 1);
     }
   };
@@ -364,13 +348,13 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
       </div>
       <div class="pz-tools">
         <button class={`tool tile ${v?.hammer ? "tile-selected" : ""}`} onClick={useHammer}>
-          🔨<small>{count(PZ.hammer) > 0 ? `×${count(PZ.hammer)}` : "💎30"}</small>
+          🔨<small>{count(PZ.hammer) > 0 ? `×${count(PZ.hammer)}` : `💎${TOOL_GEMS[PZ.hammer]}`}</small>
         </button>
         <button class="tool tile" onClick={useShuffle}>
-          🔀<small>{count(PZ.shuffle) > 0 ? `×${count(PZ.shuffle)}` : "💎20"}</small>
+          🔀<small>{count(PZ.shuffle) > 0 ? `×${count(PZ.shuffle)}` : `💎${TOOL_GEMS[PZ.shuffle]}`}</small>
         </button>
         <button class="tool tile" onClick={useMoves}>
-          ➕<small>{count(PZ.moves5) > 0 ? `×${count(PZ.moves5)}` : "💎40"}</small>
+          ➕<small>{count(PZ.moves5) > 0 ? `×${count(PZ.moves5)}` : `💎${TOOL_GEMS[PZ.moves5]}`}</small>
         </button>
         <span class="text-muted text-xs">💎{(s.inv[GEM] ?? 0).toLocaleString("ja-JP")}</span>
       </div>
@@ -442,7 +426,7 @@ function StageMap({ onPick }: { onPick: (def: StageDef) => void }) {
                   <i class={k <= stars ? "on" : ""}>★</i>
                 ))}
               </span>
-              {d.id % 10 === 0 && !stars && <span class="pn-bonus">💎{MILESTONE_GEMS}</span>}
+              {d.id % MILESTONE_EVERY === 0 && !stars && <span class="pn-bonus">💎{MILESTONE_GEMS}</span>}
             </button>
           </div>
         );
