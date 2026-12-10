@@ -50,12 +50,14 @@
 
 `tools/gen.ts` の `PUZZLE_STAGES` を増やして `npm run gen -- puzzle` を回す。種（`PUZZLE_SEED`）が同じなら、既存のステージは変わらない。狙いのクリア率は `src/games/puzzle/gen.ts` の `targetRate`。
 
-## アルカナのキャラ・章を増やす
+## アルカナのキャラ・章・強化を増やす
 
 - キャラの人数：`src/games/rpg/gen.ts` の `genHeroes` の `counts`。ID は `h_属性_レア度_番号` なので、増やしても既存のキャラの ID は変わらない
-- 章：`CHAPTERS` に足す。想定レベルは `refLevel`、勝率の狙いは `genStage` の `target`
+- 章の景色：`CHAPTERS` に足す。ステージは番号から作るので、章を足すと11章より後の景色の並びが変わる（ステージ番号と倒した記録は変わらない）。勝率の狙いは `STAGE_TARGET`
+- 敵の伸び方・ゴールド・レベルの値段：`src/games/rpg/data.ts` の `LEVEL`・`LEVEL_COST`・`stageScale`・`KILL_GOLD`
+- 転生の強化：`ASC_UPGRADES` に足し、効き目を `logic.ts` と `bot.ts` に書く
 
-作り直したら `npm run balance -- rpg` で勝率の表を確かめる。
+作り直したら `npm run gen -- rpg` で敵の強さの調整を測り直し、`npm run balance -- rpg` で、開きっぱなしと1日4回遊んだときの進み方、転生の時期、属性の得を確かめる。
 
 ## サバイバーのステージ・武器
 
