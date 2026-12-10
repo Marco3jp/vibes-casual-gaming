@@ -35,7 +35,7 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 | `src/games/<id>/` | ゲームごと。`items.ts`・`missions.ts`・`index.ts`（登録）と、ロジックと画面 |
 | `src/data/*.json` | 生成した表。手で直さない |
 | `src/wiki/` | 攻略wiki。外枠・共通のページ・部品。ゲームごとのページは `src/games/<id>/wiki.tsx` |
-| `tools/` | 生成（`gen.ts`）、バランス確認（`balance.ts`）、画面の撮影（`screenshot.ts`・`wiki-screenshot.ts`） |
+| `tools/` | 生成（`gen.ts`）、バランス確認（`balance.ts`）、画面の撮影（`screenshot.ts`・`wiki-screenshot.ts`）、撮影用の Chromium を GPU で起動する `headless.ts` |
 
 起動すると `src/main.tsx` が3つのゲームを読み込み、各ゲームの `index.ts` が `registerGame()` する。ホームの筐体・ミッションの抽選・もちもののタブ・設定のフォントの選び先・図鑑は、登録されたゲームから組み立てる。
 
@@ -322,6 +322,8 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 ## 確かめ方
 
 - `npm run dev` を立てて `npm run headless -- http://localhost:5173/ <保存先>` を回すと、主な画面を39枚撮る。途中で止まったら「止まった:」と出る。最後に `[console]`・`[pageerror]` の行があればエラー
+- ヘッドレスの Chromium は GPU で描かせる（headless-gpu スキル）。Playwright の既定のままだと SwiftShader（CPU）で描き、キャンバスの演出が 1fps 前後になって、動きや速さを確かめられない。撮影のスクリプトは `tools/headless.ts` の `launchHeadless()` で起動していて、WSL では Windows 側の GPU に描かせる。最初に `renderer:` の行を出し、`SwiftShader` か `llvmpipe` なら CPU で描いていると注意を出す。WSL（RTX 3080）では `D3D12 (NVIDIA GeForce RTX 3080)` と出る
+- 検証用のスクリプトを新しく書くときも、`chromium.launch()` を直接呼ばずに `launchHeadless()` で起動し、ページを開いたら最初に `rendererOf(page)` を出力する。描き方が CPU に落ちていたときの直し方は headless-gpu スキルにある
 - 撮影のスクリプトは、遊んだあとにランダムで出るキャッシュバックやオファーを閉じてから次へ進む
 - 開発サーバーのときだけ、左上のメニューの「開発用」から ¥・ジェム・各ゲームの通貨を足す、次の日にする、オファーを出す、ができる。細かく足すときはブラウザのコンソールで `__pa.grant([{ item: "acct:gem", n: 5000 }], {})`
 - 左上のメニュー → 図鑑 で、図形のレア度ごとの見本、全アイテムの値打ち、パズルの各面のクリア率、サバイバーの敵の耐性と武器、アルカナの全キャラとステージの強さを見られる
