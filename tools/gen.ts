@@ -1,6 +1,6 @@
 // ゲームの表を作り直して src/data/*.json に書く。
 // 使い方: npm run gen                  全部
-//         npm run gen -- puzzle shop   名前を指定したものだけ（economy / puzzle / rpg / survivor）
+//         npm run gen -- puzzle shop   名前を指定したものだけ（economy / puzzle / rpg / survivor / merge）
 //         npm run gen -- puzzle --runs=60   ボットの試行回数を変える（既定 40）
 import { mkdirSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
@@ -15,8 +15,10 @@ import { SURVIVOR_ITEMS } from "../src/games/survivor/items";
 import type { StageDef } from "../src/games/puzzle/engine";
 import { genSurvivorStages } from "../src/games/survivor/gen";
 import { CHAPTERS, MONSTERS, genHeroes, tuneOne, tuneTargets } from "../src/games/rpg/gen";
+import { MERGE_ITEMS } from "../src/games/merge/items";
+import { genMergeTables } from "../src/games/merge/gen";
 
-registerItems([...PUZZLE_ITEMS, ...SURVIVOR_ITEMS, ...RPG_ITEMS]);
+registerItems([...PUZZLE_ITEMS, ...SURVIVOR_ITEMS, ...RPG_ITEMS, ...MERGE_ITEMS]);
 
 const OUT = "src/data";
 const PUZZLE_STAGES = 60;
@@ -105,6 +107,15 @@ async function main() {
   if (want("puzzle")) await puzzle();
   if (want("survivor")) write("survivor-stages.json", genSurvivorStages());
   if (want("rpg")) await rpg();
+  if (want("merge")) merge();
+}
+
+function merge() {
+  const t0 = performance.now();
+  const { tables, finals } = genMergeTables(runs);
+  write("merge.json", tables);
+  console.log(`ほしくず菓子店: ${((performance.now() - t0) / 1000).toFixed(1)}秒（各${runs}回）`);
+  for (const f of finals) console.log(`  イベント ${f.id} の最後の節目 ${f.pts}pt`);
 }
 
 if (isMainThread) {

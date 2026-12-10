@@ -1,0 +1,1289 @@
+{
+ "chains": {
+  "fruit": {
+   "id": "fruit",
+   "name": "くだもの",
+   "hue": 350,
+   "tiers": [
+    {
+     "name": "ブルーベリー",
+     "glyph": "🫐",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "さくらんぼ",
+     "glyph": "🍒",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "いちご",
+     "glyph": "🍓",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "みかん",
+     "glyph": "🍊",
+     "rarity": 2,
+     "sell": 8
+    },
+    {
+     "name": "もも",
+     "glyph": "🍑",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "パイナップル",
+     "glyph": "🍍",
+     "rarity": 3,
+     "sell": 32
+    },
+    {
+     "name": "メロン",
+     "glyph": "🍈",
+     "rarity": 4,
+     "sell": 64
+    },
+    {
+     "name": "ほしの実",
+     "glyph": "🌟",
+     "rarity": 5,
+     "sell": 128
+    }
+   ]
+  },
+  "bake": {
+   "id": "bake",
+   "name": "焼き菓子",
+   "hue": 35,
+   "tiers": [
+    {
+     "name": "小麦",
+     "glyph": "🌾",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "食パン",
+     "glyph": "🍞",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "クロワッサン",
+     "glyph": "🥐",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "クッキー",
+     "glyph": "🍪",
+     "rarity": 2,
+     "sell": 8
+    },
+    {
+     "name": "カップケーキ",
+     "glyph": "🧁",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "パイ",
+     "glyph": "🥧",
+     "rarity": 3,
+     "sell": 32
+    },
+    {
+     "name": "ショートケーキ",
+     "glyph": "🍰",
+     "rarity": 4,
+     "sell": 64
+    },
+    {
+     "name": "ホールケーキ",
+     "glyph": "🎂",
+     "rarity": 5,
+     "sell": 128
+    }
+   ]
+  },
+  "drink": {
+   "id": "drink",
+   "name": "飲みもの",
+   "hue": 200,
+   "tiers": [
+    {
+     "name": "しずく",
+     "glyph": "💧",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "おちゃ",
+     "glyph": "🍵",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "コーヒー",
+     "glyph": "☕",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "ミルク",
+     "glyph": "🥛",
+     "rarity": 2,
+     "sell": 8
+    },
+    {
+     "name": "ミルクティー",
+     "glyph": "🧋",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "シェイク",
+     "glyph": "🥤",
+     "rarity": 3,
+     "sell": 32
+    },
+    {
+     "name": "トロピカルドリンク",
+     "glyph": "🍹",
+     "rarity": 4,
+     "sell": 64
+    },
+    {
+     "name": "にじいろソーダ",
+     "glyph": "🌈",
+     "rarity": 5,
+     "sell": 128
+    }
+   ]
+  },
+  "ev_toy": {
+   "id": "ev_toy",
+   "name": "夜店のおもちゃ",
+   "hue": 15,
+   "tiers": [
+    {
+     "name": "ふうせん",
+     "glyph": "🎈",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "ヨーヨー",
+     "glyph": "🪀",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "たこ",
+     "glyph": "🪁",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "こいのぼり",
+     "glyph": "🎏",
+     "rarity": 3,
+     "sell": 8
+    },
+    {
+     "name": "ふうりん",
+     "glyph": "🎐",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "ちょうちん",
+     "glyph": "🏮",
+     "rarity": 4,
+     "sell": 32
+    },
+    {
+     "name": "うちあげ花火",
+     "glyph": "🎆",
+     "rarity": 5,
+     "sell": 64
+    }
+   ]
+  },
+  "ev_snack": {
+   "id": "ev_snack",
+   "name": "夜店のおやつ",
+   "hue": 330,
+   "tiers": [
+    {
+     "name": "だんご",
+     "glyph": "🍡",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "せんべい",
+     "glyph": "🍘",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "おでん",
+     "glyph": "🍢",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "かき氷",
+     "glyph": "🍧",
+     "rarity": 3,
+     "sell": 8
+    },
+    {
+     "name": "ソフトクリーム",
+     "glyph": "🍦",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "アイスパフェ",
+     "glyph": "🍨",
+     "rarity": 4,
+     "sell": 32
+    },
+    {
+     "name": "おつきみセット",
+     "glyph": "🎑",
+     "rarity": 5,
+     "sell": 64
+    }
+   ]
+  },
+  "ev_snow": {
+   "id": "ev_snow",
+   "name": "ゆきあそび",
+   "hue": 200,
+   "tiers": [
+    {
+     "name": "ゆきのつぶ",
+     "glyph": "❄️",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "ゆきだるま",
+     "glyph": "⛄",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "てぶくろ",
+     "glyph": "🧤",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "マフラー",
+     "glyph": "🧣",
+     "rarity": 3,
+     "sell": 8
+    },
+    {
+     "name": "スキー",
+     "glyph": "🎿",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "そり",
+     "glyph": "🛷",
+     "rarity": 4,
+     "sell": 32
+    },
+    {
+     "name": "ゆきやま",
+     "glyph": "🏔️",
+     "rarity": 5,
+     "sell": 64
+    }
+   ]
+  },
+  "ev_warm": {
+   "id": "ev_warm",
+   "name": "あったかスイーツ",
+   "hue": 25,
+   "tiers": [
+    {
+     "name": "チョコ",
+     "glyph": "🍫",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "パンケーキ",
+     "glyph": "🥞",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "はちみつ",
+     "glyph": "🍯",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "ワッフル",
+     "glyph": "🧇",
+     "rarity": 3,
+     "sell": 8
+    },
+    {
+     "name": "プリン",
+     "glyph": "🍮",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "ドーナツタワー",
+     "glyph": "🍩",
+     "rarity": 4,
+     "sell": 32
+    },
+    {
+     "name": "ツリーケーキ",
+     "glyph": "🎄",
+     "rarity": 5,
+     "sell": 64
+    }
+   ]
+  },
+  "ev_sea": {
+   "id": "ev_sea",
+   "name": "うみのいきもの",
+   "hue": 190,
+   "tiers": [
+    {
+     "name": "かいがら",
+     "glyph": "🐚",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "かに",
+     "glyph": "🦀",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "ねったいぎょ",
+     "glyph": "🐠",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "うみがめ",
+     "glyph": "🐢",
+     "rarity": 3,
+     "sell": 8
+    },
+    {
+     "name": "イルカ",
+     "glyph": "🐬",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "クジラ",
+     "glyph": "🐳",
+     "rarity": 4,
+     "sell": 32
+    },
+    {
+     "name": "ひみつの島",
+     "glyph": "🏝️",
+     "rarity": 5,
+     "sell": 64
+    }
+   ]
+  },
+  "ev_shack": {
+   "id": "ev_shack",
+   "name": "海の家",
+   "hue": 120,
+   "tiers": [
+    {
+     "name": "すいか",
+     "glyph": "🍉",
+     "rarity": 1,
+     "sell": 1
+    },
+    {
+     "name": "やきとうもろこし",
+     "glyph": "🌽",
+     "rarity": 1,
+     "sell": 2
+    },
+    {
+     "name": "ソフトクリーム",
+     "glyph": "🍦",
+     "rarity": 2,
+     "sell": 4
+    },
+    {
+     "name": "ジュース",
+     "glyph": "🍹",
+     "rarity": 3,
+     "sell": 8
+    },
+    {
+     "name": "ココナッツ",
+     "glyph": "🥥",
+     "rarity": 3,
+     "sell": 16
+    },
+    {
+     "name": "パイナップル",
+     "glyph": "🍍",
+     "rarity": 4,
+     "sell": 32
+    },
+    {
+     "name": "ビーチパラソル",
+     "glyph": "⛱️",
+     "rarity": 5,
+     "sell": 64
+    }
+   ]
+  }
+ },
+ "core": {
+  "id": "core",
+  "chains": [
+   "fruit",
+   "bake",
+   "drink"
+  ],
+  "gens": [
+   {
+    "id": "basket",
+    "name": "果樹のかご",
+    "glyph": "🧺",
+    "chain": "fruit",
+    "unlock": 1,
+    "at": 50
+   },
+   {
+    "id": "oven",
+    "name": "石窯",
+    "glyph": "🔥",
+    "chain": "bake",
+    "unlock": 1,
+    "at": 52
+   },
+   {
+    "id": "pot",
+    "name": "ティーポット",
+    "glyph": "🫖",
+    "chain": "drink",
+    "unlock": 4,
+    "at": 54
+   }
+  ],
+  "start": [
+   {
+    "c": "fruit",
+    "t": 1,
+    "at": 43
+   },
+   {
+    "c": "fruit",
+    "t": 1,
+    "at": 44
+   },
+   {
+    "c": "bake",
+    "t": 1,
+    "at": 45
+   },
+   {
+    "c": "bake",
+    "t": 2,
+    "at": 46
+   }
+  ],
+  "bands": [
+   {
+    "from": 1,
+    "tiers": [
+     {
+      "t": 2,
+      "w": 2
+     },
+     {
+      "t": 3,
+      "w": 3
+     },
+     {
+      "t": 4,
+      "w": 2
+     }
+    ],
+    "two": 0
+   },
+   {
+    "from": 3,
+    "tiers": [
+     {
+      "t": 2,
+      "w": 1
+     },
+     {
+      "t": 3,
+      "w": 3
+     },
+     {
+      "t": 4,
+      "w": 3
+     },
+     {
+      "t": 5,
+      "w": 1
+     }
+    ],
+    "two": 0.25
+   },
+   {
+    "from": 6,
+    "tiers": [
+     {
+      "t": 3,
+      "w": 2
+     },
+     {
+      "t": 4,
+      "w": 4
+     },
+     {
+      "t": 5,
+      "w": 3
+     },
+     {
+      "t": 6,
+      "w": 0.6
+     }
+    ],
+    "two": 0.3
+   },
+   {
+    "from": 10,
+    "tiers": [
+     {
+      "t": 3,
+      "w": 1
+     },
+     {
+      "t": 4,
+      "w": 3
+     },
+     {
+      "t": 5,
+      "w": 4
+     },
+     {
+      "t": 6,
+      "w": 1.5
+     },
+     {
+      "t": 7,
+      "w": 0.3
+     }
+    ],
+    "two": 0.35
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "festival",
+   "chains": [
+    "ev_toy",
+    "ev_snack"
+   ],
+   "gens": [
+    {
+     "id": "ev_lottery",
+     "name": "くじびき箱",
+     "glyph": "🎁",
+     "chain": "ev_toy",
+     "unlock": 1,
+     "at": 51
+    },
+    {
+     "id": "ev_stall",
+     "name": "屋台",
+     "glyph": "🏪",
+     "chain": "ev_snack",
+     "unlock": 1,
+     "at": 53
+    }
+   ],
+   "start": [
+    {
+     "c": "ev_toy",
+     "t": 1,
+     "at": 44
+    },
+    {
+     "c": "ev_snack",
+     "t": 1,
+     "at": 46
+    }
+   ],
+   "bands": [
+    {
+     "from": 0,
+     "tiers": [
+      {
+       "t": 2,
+       "w": 2
+      },
+      {
+       "t": 3,
+       "w": 3
+      },
+      {
+       "t": 4,
+       "w": 2
+      }
+     ],
+     "two": 0
+    },
+    {
+     "from": 6,
+     "tiers": [
+      {
+       "t": 2,
+       "w": 1
+      },
+      {
+       "t": 3,
+       "w": 3
+      },
+      {
+       "t": 4,
+       "w": 3
+      },
+      {
+       "t": 5,
+       "w": 1
+      }
+     ],
+     "two": 0.3
+    },
+    {
+     "from": 20,
+     "tiers": [
+      {
+       "t": 3,
+       "w": 2
+      },
+      {
+       "t": 4,
+       "w": 4
+      },
+      {
+       "t": 5,
+       "w": 3
+      },
+      {
+       "t": 6,
+       "w": 0.6
+      }
+     ],
+     "two": 0.35
+    }
+   ],
+   "name": "ほたる夏祭り",
+   "icon": "🏮",
+   "hue": 20,
+   "milestones": [
+    {
+     "pts": 450,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 30
+      }
+     ]
+    },
+    {
+     "pts": 1100,
+     "rewards": [
+      {
+       "item": "merge:stamina",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 1850,
+     "rewards": [
+      {
+       "item": "merge:coin",
+       "n": 500
+      }
+     ]
+    },
+    {
+     "pts": 2700,
+     "rewards": [
+      {
+       "item": "merge:dust",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 3600,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 50
+      }
+     ]
+    },
+    {
+     "pts": 4600,
+     "rewards": [
+      {
+       "item": "acct:lucky",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 5600,
+     "rewards": [
+      {
+       "item": "merge:stamina",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "pts": 6700,
+     "rewards": [
+      {
+       "item": "merge:coin",
+       "n": 1500
+      }
+     ]
+    },
+    {
+     "pts": 7800,
+     "rewards": [
+      {
+       "item": "acct:drink",
+       "n": 1
+      },
+      {
+       "item": "merge:dust",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 8900,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 80
+      }
+     ]
+    },
+    {
+     "pts": 10100,
+     "rewards": [
+      {
+       "item": "acct:xpboost",
+       "n": 1
+      },
+      {
+       "item": "merge:stamina",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "pts": 11300,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 200
+      },
+      {
+       "item": "merge:dust",
+       "n": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "chains": [
+    "ev_snow",
+    "ev_warm"
+   ],
+   "gens": [
+    {
+     "id": "ev_cloud",
+     "name": "ゆきぐも",
+     "glyph": "☁️",
+     "chain": "ev_snow",
+     "unlock": 1,
+     "at": 51
+    },
+    {
+     "id": "ev_stove",
+     "name": "だんろ",
+     "glyph": "🪵",
+     "chain": "ev_warm",
+     "unlock": 1,
+     "at": 53
+    }
+   ],
+   "start": [
+    {
+     "c": "ev_snow",
+     "t": 1,
+     "at": 44
+    },
+    {
+     "c": "ev_warm",
+     "t": 1,
+     "at": 46
+    }
+   ],
+   "bands": [
+    {
+     "from": 0,
+     "tiers": [
+      {
+       "t": 2,
+       "w": 2
+      },
+      {
+       "t": 3,
+       "w": 3
+      },
+      {
+       "t": 4,
+       "w": 2
+      }
+     ],
+     "two": 0
+    },
+    {
+     "from": 6,
+     "tiers": [
+      {
+       "t": 2,
+       "w": 1
+      },
+      {
+       "t": 3,
+       "w": 3
+      },
+      {
+       "t": 4,
+       "w": 3
+      },
+      {
+       "t": 5,
+       "w": 1
+      }
+     ],
+     "two": 0.3
+    },
+    {
+     "from": 20,
+     "tiers": [
+      {
+       "t": 3,
+       "w": 2
+      },
+      {
+       "t": 4,
+       "w": 4
+      },
+      {
+       "t": 5,
+       "w": 3
+      },
+      {
+       "t": 6,
+       "w": 0.6
+      }
+     ],
+     "two": 0.35
+    }
+   ],
+   "name": "雪の舞踏会",
+   "icon": "❄️",
+   "hue": 210,
+   "milestones": [
+    {
+     "pts": 450,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 30
+      }
+     ]
+    },
+    {
+     "pts": 1100,
+     "rewards": [
+      {
+       "item": "merge:stamina",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 1900,
+     "rewards": [
+      {
+       "item": "merge:coin",
+       "n": 500
+      }
+     ]
+    },
+    {
+     "pts": 2700,
+     "rewards": [
+      {
+       "item": "merge:dust",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 3700,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 50
+      }
+     ]
+    },
+    {
+     "pts": 4600,
+     "rewards": [
+      {
+       "item": "acct:lucky",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 5700,
+     "rewards": [
+      {
+       "item": "merge:stamina",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "pts": 6700,
+     "rewards": [
+      {
+       "item": "merge:coin",
+       "n": 1500
+      }
+     ]
+    },
+    {
+     "pts": 7800,
+     "rewards": [
+      {
+       "item": "acct:drink",
+       "n": 1
+      },
+      {
+       "item": "merge:dust",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 9000,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 80
+      }
+     ]
+    },
+    {
+     "pts": 10200,
+     "rewards": [
+      {
+       "item": "acct:xpboost",
+       "n": 1
+      },
+      {
+       "item": "merge:stamina",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "pts": 11400,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 200
+      },
+      {
+       "item": "merge:dust",
+       "n": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beach",
+   "chains": [
+    "ev_sea",
+    "ev_shack"
+   ],
+   "gens": [
+    {
+     "id": "ev_net",
+     "name": "たも網",
+     "glyph": "🥅",
+     "chain": "ev_sea",
+     "unlock": 1,
+     "at": 51
+    },
+    {
+     "id": "ev_cooler",
+     "name": "クーラーボックス",
+     "glyph": "🧊",
+     "chain": "ev_shack",
+     "unlock": 1,
+     "at": 53
+    }
+   ],
+   "start": [
+    {
+     "c": "ev_sea",
+     "t": 1,
+     "at": 44
+    },
+    {
+     "c": "ev_shack",
+     "t": 1,
+     "at": 46
+    }
+   ],
+   "bands": [
+    {
+     "from": 0,
+     "tiers": [
+      {
+       "t": 2,
+       "w": 2
+      },
+      {
+       "t": 3,
+       "w": 3
+      },
+      {
+       "t": 4,
+       "w": 2
+      }
+     ],
+     "two": 0
+    },
+    {
+     "from": 6,
+     "tiers": [
+      {
+       "t": 2,
+       "w": 1
+      },
+      {
+       "t": 3,
+       "w": 3
+      },
+      {
+       "t": 4,
+       "w": 3
+      },
+      {
+       "t": 5,
+       "w": 1
+      }
+     ],
+     "two": 0.3
+    },
+    {
+     "from": 20,
+     "tiers": [
+      {
+       "t": 3,
+       "w": 2
+      },
+      {
+       "t": 4,
+       "w": 4
+      },
+      {
+       "t": 5,
+       "w": 3
+      },
+      {
+       "t": 6,
+       "w": 0.6
+      }
+     ],
+     "two": 0.35
+    }
+   ],
+   "name": "波うちぎわのバカンス",
+   "icon": "🏖️",
+   "hue": 185,
+   "milestones": [
+    {
+     "pts": 450,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 30
+      }
+     ]
+    },
+    {
+     "pts": 1100,
+     "rewards": [
+      {
+       "item": "merge:stamina",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 1900,
+     "rewards": [
+      {
+       "item": "merge:coin",
+       "n": 500
+      }
+     ]
+    },
+    {
+     "pts": 2700,
+     "rewards": [
+      {
+       "item": "merge:dust",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 3700,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 50
+      }
+     ]
+    },
+    {
+     "pts": 4600,
+     "rewards": [
+      {
+       "item": "acct:lucky",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 5700,
+     "rewards": [
+      {
+       "item": "merge:stamina",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "pts": 6700,
+     "rewards": [
+      {
+       "item": "merge:coin",
+       "n": 1500
+      }
+     ]
+    },
+    {
+     "pts": 7800,
+     "rewards": [
+      {
+       "item": "acct:drink",
+       "n": 1
+      },
+      {
+       "item": "merge:dust",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "pts": 9000,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 80
+      }
+     ]
+    },
+    {
+     "pts": 10200,
+     "rewards": [
+      {
+       "item": "acct:xpboost",
+       "n": 1
+      },
+      {
+       "item": "merge:stamina",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "pts": 11400,
+     "rewards": [
+      {
+       "item": "acct:gem",
+       "n": 200
+      },
+      {
+       "item": "merge:dust",
+       "n": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
