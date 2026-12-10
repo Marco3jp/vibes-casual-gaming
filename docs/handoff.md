@@ -29,7 +29,7 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 | `src/core/time.ts` | 日付の切り替えは朝5時、週は月曜始まり、シーズンは 2026-01-05 から28日ごと |
 | `src/content/` | 手で書く仕様。共通ミッション・ログボ・ルーレット・VIP（`common.ts`）、商品とパスの仕様（`shop.ts`） |
 | `src/gen/economy.ts` | 商品の中身の自動詰めとパスの報酬を作る |
-| `src/art/` | 図形（アルカナのキャラの絵）の生成と描画、幾何アイコン、表示部品。★4・★5 の動く図形は部品ごとに1度だけ描いて重ね、回転と色相は CSS で動かす（`Art.tsx` の `LiveEmblem`） |
+| `src/art/` | 図形（アルカナのキャラの絵）の生成と描画、幾何アイコン、表示部品。★4・★5 の動く図形は部品ごとに1度だけ描いて重ね、回転と色相は CSS で動かし、画面の外にある間は止める（`Art.tsx` の `LiveEmblem`） |
 | `src/ui/` | 共通の画面、モーダル、報酬やオファーの演出、紙吹雪とお札の雨（`fx.ts`）。画面を組む部品は `kit.tsx`、¥・報酬・お得度など経済の表示は `widgets.tsx`、フォントの切り替えは `fonts.ts`（選べるフォントの一覧は `fontList.ts`） |
 | `src/theme.css` | テーマ（共通と各ゲーム）、色の役割の変数、daisyUI で使う部品の指定。`src/style.css`（画面ごとの CSS）もここから読み込む |
 | `src/games/<id>/` | ゲームごと。`items.ts`・`missions.ts`・`index.ts`（登録）と、ロジックと画面 |
@@ -167,6 +167,7 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 - 部品にならない画面ごとの見た目（盤面・闘技場・召喚の演出など）は `src/style.css` に書く。`components` のレイヤーに入れてあるので、JSX のクラスで上書きできる
 - daisyUI の部品は `src/theme.css` の `include` に並べたものだけを出す。並べないと JS の関数名（`hero`・`filter` など）を部品の名前と取り違えて出力し、画面のクラスともぶつかる。新しい部品を使うときは `include` に足す。名前は `node_modules/daisyui/imports.js` の `import` の名前（ボタンは `btn` ではなく `button`）。名前を1つでも間違えると、ほかの部品まで出力されなくなる
 - ゲームの中だけで使う色は `[data-theme="<テーマ>"]` に置く。`.game-shell` に置くと、ゲームの画面の外に描くモーダルや、サバイバーの遊んでいる最中の画面から見えない
+- canvas に描いたものを `<img>` で出すときは、CPU で描く canvas（`willReadFrequently`）から画像の URL を作る。GPU で描いた canvas を `toDataURL` すると読み戻しで1枚 3〜14ms かかる。アイコンと図形は `Art.tsx` の `renderToUrl`、パズルのタイルは `tileSpriteUrl()`、サバイバーの光る図形は `glowSpriteUrl()` を使う。盤面や闘技場に貼るほうの `tileSprite()`・`glowSprite()` は GPU の canvas のまま
 - 撮影のスクリプト（`tools/screenshot.ts`）は、見た目のクラスではなく `data-game`・`data-product`・`aria-label`・`role="tab"` で要素を探す。見た目のクラスを変えても撮影が止まらないように、画面を足すときも同じ形で目印を付ける
 
 ## 攻略wiki（`src/wiki/`）
@@ -350,5 +351,4 @@ Vite + TypeScript + Preact。見た目は Tailwind CSS 4 と daisyUI 5（「画�
 | #15 | サバイバー：バフと武器の組み合わせで進化させる |
 | #16 | サバイバー：レベルアップを減らして選択の時間を減らす |
 | #17 | サバイバー：出現する武器バフを決められるようにする |
-| #18 | 図鑑が重い |
 | #19 | ダークパターンを禁止する |

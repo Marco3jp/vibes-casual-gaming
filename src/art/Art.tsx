@@ -12,7 +12,8 @@ function renderToUrl(key: string, size: number, draw: (ctx: CanvasRenderingConte
   const c = document.createElement("canvas");
   const px = Math.round(size * DPR);
   c.width = c.height = px;
-  draw(c.getContext("2d")!, px);
+  // GPU で描いた canvas を toDataURL すると読み戻しで1枚 3〜14ms かかる。CPU で描けば 0.5ms で済む
+  draw(c.getContext("2d", { willReadFrequently: true })!, px);
   const url = c.toDataURL();
   urlCache.set(k, url);
   return url;
@@ -29,6 +30,16 @@ export function Icon({ icon, size = 24, class: cls }: { icon: string; size?: num
       {icon}
     </span>
   );
+}
+
+// 画面の外にある動く図形は止める。見えなくても回っているあいだは GPU が描き続ける
+let offscreen: IntersectionObserver | undefined;
+function watchOffscreen(el: HTMLElement): () => void {
+  offscreen ??= new IntersectionObserver((entries) => {
+    for (const e of entries) (e.target as HTMLElement).toggleAttribute("data-off", !e.isIntersecting);
+  });
+  offscreen.observe(el);
+  return () => offscreen!.unobserve(el);
 }
 
 // 動く図形は部品ごとに1度だけ canvas に描いて重ね、回転と色相は CSS で動かす。
@@ -59,6 +70,7 @@ function LiveEmblem({ spec, size, cls }: { spec: EmblemSpec; size: number; cls?:
       (part === "rim" || part === "glyph" ? root : hue).appendChild(c);
     }
   }, [spec, size]);
+  useEffect(() => watchOffscreen(ref.current!), []);
   return <div ref={ref} class={`emblem emblem-live ${cls ?? ""}`} style={{ width: `${size}px`, height: `${size}px` }} />;
 }
 

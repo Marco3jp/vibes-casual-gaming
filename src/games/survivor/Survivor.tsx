@@ -18,13 +18,12 @@ import {
 import { describeChoice } from "./describe";
 import { advantage } from "./gen";
 import { SV } from "./items";
-import { glowSprite, render } from "./render";
+import { glowSpriteUrl, render } from "./render";
 import { World, xpNeed, type Choice } from "./sim";
 import { STAGES, sv } from "./state";
 
 function ShapeIcon({ shape, hue, size = 40 }: { shape: string; hue: number; size?: number }) {
-  const spr = glowSprite(shape, hue, size * 0.28, 62);
-  return <img src={spr.toDataURL()} width={size} height={size} />;
+  return <img src={glowSpriteUrl(shape, hue, size * 0.28, 62)} width={size} height={size} />;
 }
 
 function ChoiceIcon({ c }: { c: Choice }) {

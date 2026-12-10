@@ -13,7 +13,7 @@ import {
   BASE_LIVES, CONTINUE_GEMS, CONTINUE_MOVES, FIRST_CLEAR_GEMS, LEFT_MOVE_SCORE, LIFE_MS, LIFE_REFILL_GEMS, MILESTONE_EVERY, MILESTONE_GEMS, START_BOOSTERS,
   THREE_STAR_REWARDS, TIER_NAME, TOOL_GEMS, stageCoins, stageRewards,
 } from "./rules";
-import { drawCrate, drawIce, tileSprite } from "./tiles";
+import { drawCrate, drawIce, tileSpriteUrl } from "./tiles";
 
 const STAGES = stagesData as StageDef[];
 const PRODUCTS = (shopData.products as Product[]).filter((p) => p.game === "puzzle");
@@ -30,15 +30,8 @@ const P = {
 /** タイルの色の呼び名。tiles.ts の TILE_HUES と形の並び（丸・四角・星・三角・六角・ひし形）に合わせる */
 const COLOR_NAMES = ["赤の丸", "橙の四角", "黄の星", "緑の三角", "青の六角", "紫のひし形"];
 
-const spriteCache = new Map<string, string>();
 function TileImg({ color, special = "none", size = 22 }: { color: number; special?: Special; size?: number }) {
-  const k = `${color}:${special}:${size}`;
-  let url = spriteCache.get(k);
-  if (!url) {
-    url = tileSprite(color, special, size * 2).toDataURL();
-    spriteCache.set(k, url);
-  }
-  return <img class="wk-icon" src={url} width={size} height={size} alt={COLOR_NAMES[color]} />;
+  return <img class="wk-icon" src={tileSpriteUrl(color, special, size * 2)} width={size} height={size} alt={COLOR_NAMES[color]} />;
 }
 
 function GoalText({ g }: { g: Goal }) {

@@ -15,7 +15,7 @@ import { Board, goalProgress, goalsDone, type Goal, type StageDef } from "./engi
 import { PZ } from "./items";
 import { STAGES, currentStage, infinite, maxLives, nextLifeMs, pz, syncLives, totalStars } from "./state";
 import { CONTINUE_GEMS, CONTINUE_MOVES, LEFT_MOVE_SCORE, LIFE_REFILL_GEMS, MILESTONE_EVERY, MILESTONE_GEMS, START_BOOSTERS, TOOL_GEMS, stageRewards, starsOf } from "./rules";
-import { TILE_HUES, tileSprite } from "./tiles";
+import { TILE_HUES, tileSpriteUrl } from "./tiles";
 import { PuzzleView } from "./view";
 
 /** ショップでパズルの商品を並べている区分 */
@@ -25,8 +25,7 @@ const COMBO_HUES = [190, 190, 190, 140, 55, 25, 330];
 
 function GoalIcon({ g, size = 28 }: { g: Goal; size?: number }) {
   if (g.kind === "color") {
-    const url = tileSprite(g.color!, "none", size * 2).toDataURL();
-    return <img src={url} width={size} height={size} />;
+    return <img src={tileSpriteUrl(g.color!, "none", size * 2)} width={size} height={size} />;
   }
   return <span style={{ fontSize: `${size * 0.8}px` }}>{g.kind === "ice" ? "🧊" : g.kind === "crate" ? "📦" : "⭐"}</span>;
 }

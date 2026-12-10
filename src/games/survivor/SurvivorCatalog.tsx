@@ -1,5 +1,5 @@
 import { CHARS, DTYPE_NAME, ENEMIES, WEAPONS } from "./data";
-import { glowSprite } from "./render";
+import { glowSpriteUrl } from "./render";
 import { STAGES } from "./state";
 
 export function SurvivorCatalog() {
@@ -8,7 +8,7 @@ export function SurvivorCatalog() {
       <div class="cat-row flex-wrap">
         {ENEMIES.map((e) => (
           <div class="cat-item">
-            <img src={glowSprite(e.shape, e.hue, 14, 60, e.trait === "ghost").toDataURL()} width={48} height={48} />
+            <img src={glowSpriteUrl(e.shape, e.hue, 14, 60, e.trait === "ghost")} width={48} height={48} />
             <small>{e.name}</small>
             <small class="text-muted">
               {Object.entries(e.resist)
@@ -21,7 +21,7 @@ export function SurvivorCatalog() {
       <div class="cat-row flex-wrap">
         {CHARS.map((c) => (
           <div class="cat-item">
-            <img src={glowSprite(c.shape, c.hue, 14, 65).toDataURL()} width={48} height={48} />
+            <img src={glowSpriteUrl(c.shape, c.hue, 14, 65)} width={48} height={48} />
             <small>{c.name}</small>
           </div>
         ))}

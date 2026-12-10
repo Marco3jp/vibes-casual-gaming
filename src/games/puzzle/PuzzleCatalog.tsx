@@ -1,5 +1,5 @@
 import { STAGES } from "./state";
-import { tileSprite } from "./tiles";
+import { tileSpriteUrl } from "./tiles";
 
 export function PuzzleCatalog() {
   const specials = ["none", "lineH", "lineV", "bomb"] as const;
@@ -11,11 +11,11 @@ export function PuzzleCatalog() {
         {specials.map((sp) => (
           <div class="flex flex-col">
             {[0, 1, 2, 3, 4, 5].map((c) => (
-              <img src={tileSprite(c, sp, 80).toDataURL()} width={40} height={40} />
+              <img src={tileSpriteUrl(c, sp, 80)} width={40} height={40} />
             ))}
           </div>
         ))}
-        <img src={tileSprite(0, "prism", 80).toDataURL()} width={40} height={40} />
+        <img src={tileSpriteUrl(0, "prism", 80)} width={40} height={40} />
       </div>
       <p class="text-muted text-xs">
         ステージ {STAGES.length}（通常 {byTier.normal}・高難度 {byTier.hard}・超高難度 {byTier.super}）
