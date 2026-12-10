@@ -487,7 +487,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
           <Btn tone="main" onClick={() => ((pausedRef.current = false), setPaused(false))}>
             再開
           </Btn>
-          <Btn act="cancel" tone="ghost" onClick={() => ((ended.current = true), finish(false))}>
+          <Btn act="cancel" tone="soft" onClick={() => ((ended.current = true), finish(false))}>
             あきらめる
           </Btn>
         </div>
@@ -505,7 +505,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
             <Btn act="buyGem" tone={count(SV.revive) > 0 ? "soft" : "main"} onClick={() => revive(false)}>
               💎{REVIVE_GEMS * (revives.current + 1)} で復活
             </Btn>
-            <Btn act="cancel" tone="ghost" onClick={() => ((ended.current = true), finish(false))}>
+            <Btn act="cancel" tone="soft" onClick={() => ((ended.current = true), finish(false))}>
               結果を見る
             </Btn>
           </div>

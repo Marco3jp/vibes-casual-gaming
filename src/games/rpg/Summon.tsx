@@ -97,7 +97,7 @@ function Reveal({ results, onDone, again }: { results: PullResult[]; onDone: () 
           <Btn act="buyGem" tone="main" onClick={again}>
             もう一度{results.length === 10 ? "10連" : "1回"}
           </Btn>
-          <Btn act="cancel" tone="ghost" onClick={onDone}>
+          <Btn act="cancel" tone="soft" onClick={onDone}>
             閉じる
           </Btn>
         </div>

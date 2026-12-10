@@ -243,6 +243,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
     const total = def.goals.reduce((a, g) => a + g.n, 0);
     const restSum = left.reduce((a, x) => a + (x.g.kind === "score" ? (x.rest / x.g.n) * 10 : x.rest), 0);
     const close = restSum <= Math.max(5, total * 0.15);
+    const donePct = Math.floor((def.goals.reduce((a, g) => a + Math.min(1, goalProgress(v.board, g) / g.n), 0) / def.goals.length) * 100);
     const add5 = () => {
       continues.current++;
       v.movesLeft += CONTINUE_MOVES;
@@ -260,7 +261,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
               </div>
             ))}
           </div>
-          {close && <div class="cont-hype">ここでやめるのはもったいない！</div>}
+          {close && <div class="cont-hype">目標の {donePct}% まで来た！</div>}
           <div class="flex flex-col gap-2">
             {count(PZ.moves5) > 0 ? (
               <Btn tone="main" onClick={() => pay([{ item: PZ.moves5, n: 1 }]) && add5()}>
@@ -273,7 +274,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
             )}
             <Btn
               act="cancel"
-              tone="ghost"
+              tone="soft"
               onClick={() => {
                 closeModal();
                 ended.current = true;

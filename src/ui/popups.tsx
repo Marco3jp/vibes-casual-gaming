@@ -148,7 +148,7 @@ export function showOffer(id: string) {
   const mid = openModal(() => (
     <Sheet title={<span class="offer-title">⚡ あなただけの特別オファー ⚡</span>} onClose={() => closeModal(mid)}>
       <ProductBig p={p} onBought={() => closeModal(mid)} />
-      <Btn act="cancel" tone="ghost" class="mt-2" onClick={() => closeModal(mid)}>
+      <Btn act="cancel" tone="soft" class="mt-2" onClick={() => closeModal(mid)}>
         今はいい
       </Btn>
     </Sheet>
