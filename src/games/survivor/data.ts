@@ -23,10 +23,13 @@ export interface WeaponDef {
   evo?: { passive: string; name: string; desc: string; mul: Partial<Record<keyof WeaponLv, number>> };
 }
 
-/** lv1 と lv7 の間を補間する。count は区切りの良いところで増やす */
+/** 武器の最大レベル。ここまで上げて、対のパッシブを持っていると進化を選べる */
+export const WEAPON_MAX = 5;
+
+/** lv1 と最大レベルの間を補間する。count は countSteps に挙げたレベルで1つずつ増やす */
 function lerpLevels(a: WeaponLv, b: WeaponLv, countSteps: number[] = []): WeaponLv[] {
-  return Array.from({ length: 7 }, (_, i) => {
-    const t = i / 6;
+  return Array.from({ length: WEAPON_MAX }, (_, i) => {
+    const t = i / (WEAPON_MAX - 1);
     const L = (k: keyof WeaponLv) => a[k] + (b[k] - a[k]) * t;
     return {
       dmg: Math.round(L("dmg")),
@@ -43,12 +46,12 @@ function lerpLevels(a: WeaponLv, b: WeaponLv, countSteps: number[] = []): Weapon
 export const WEAPONS: WeaponDef[] = [
   {
     id: "bolt", name: "マジックボルト", hue: 195, dtype: "proj", desc: "近くの敵へ光弾を撃つ",
-    levels: lerpLevels({ dmg: 13, cd: 0.85, count: 1, area: 6, speed: 520, pierce: 1, duration: 1.2 }, { dmg: 34, cd: 0.5, count: 1, area: 8, speed: 620, pierce: 3, duration: 1.2 }, [3, 5, 7]),
+    levels: lerpLevels({ dmg: 13, cd: 0.85, count: 1, area: 6, speed: 520, pierce: 1, duration: 1.2 }, { dmg: 34, cd: 0.5, count: 1, area: 8, speed: 620, pierce: 3, duration: 1.2 }, [2, 4, 5]),
     evo: { passive: "haste", name: "ボルトストーム", desc: "弾数+3、間隔半分", mul: { count: 1.8, cd: 0.5, dmg: 1.2 } },
   },
   {
     id: "orbit", name: "オービット", hue: 280, dtype: "area", desc: "まわりを回る刃。近づく敵を切る",
-    levels: lerpLevels({ dmg: 13, cd: 0.45, count: 2, area: 62, speed: 3.2, pierce: 99, duration: 0 }, { dmg: 32, cd: 0.35, count: 2, area: 88, speed: 4.2, pierce: 99, duration: 0 }, [2, 4, 6, 7]),
+    levels: lerpLevels({ dmg: 13, cd: 0.45, count: 2, area: 62, speed: 3.2, pierce: 99, duration: 0 }, { dmg: 32, cd: 0.35, count: 2, area: 88, speed: 4.2, pierce: 99, duration: 0 }, [2, 3, 4, 5]),
     evo: { passive: "vigor", name: "ギャラクシー", desc: "刃が倍に、範囲と威力アップ", mul: { count: 1.6, dmg: 1.6, area: 1.3 } },
   },
   {
@@ -58,26 +61,28 @@ export const WEAPONS: WeaponDef[] = [
   },
   {
     id: "laser", name: "プリズムレーザー", hue: 320, dtype: "beam", desc: "進む向きに貫通するビームを撃つ",
-    levels: lerpLevels({ dmg: 22, cd: 2.0, count: 1, area: 10, speed: 420, pierce: 99, duration: 0.25 }, { dmg: 56, cd: 1.2, count: 1, area: 22, speed: 520, pierce: 99, duration: 0.3 }, [5]),
+    levels: lerpLevels({ dmg: 22, cd: 2.0, count: 1, area: 10, speed: 420, pierce: 99, duration: 0.25 }, { dmg: 56, cd: 1.2, count: 1, area: 22, speed: 520, pierce: 99, duration: 0.3 }, [4]),
     evo: { passive: "might", name: "ハイパーレーザー", desc: "3方向に太いビーム、威力2倍", mul: { count: 1.5, dmg: 2, area: 1.6 } },
   },
   {
     id: "chain", name: "チェインボルト", hue: 55, dtype: "chain", desc: "稲妻が敵から敵へ跳ねる。群れに強い",
-    levels: lerpLevels({ dmg: 14, cd: 1.5, count: 1, area: 140, speed: 0, pierce: 3, duration: 0 }, { dmg: 36, cd: 0.9, count: 1, area: 170, speed: 0, pierce: 8, duration: 0 }, [6]),
+    levels: lerpLevels({ dmg: 14, cd: 1.5, count: 1, area: 140, speed: 0, pierce: 3, duration: 0 }, { dmg: 36, cd: 0.9, count: 1, area: 170, speed: 0, pierce: 8, duration: 0 }, [5]),
     evo: { passive: "multi", name: "サンダーストーム", desc: "跳ねる回数2倍、威力1.5倍", mul: { pierce: 2, dmg: 1.5, count: 1.5 } },
   },
   {
     id: "missile", name: "ホーミングミサイル", hue: 0, dtype: "area", desc: "敵を追いかけて爆発する",
-    levels: lerpLevels({ dmg: 26, cd: 2.4, count: 1, area: 44, speed: 260, pierce: 1, duration: 3 }, { dmg: 58, cd: 1.5, count: 1, area: 70, speed: 320, pierce: 1, duration: 3 }, [4, 7]),
+    levels: lerpLevels({ dmg: 26, cd: 2.4, count: 1, area: 44, speed: 260, pierce: 1, duration: 3 }, { dmg: 58, cd: 1.5, count: 1, area: 70, speed: 320, pierce: 1, duration: 3 }, [3, 5]),
     evo: { passive: "magnet", name: "メテオスウォーム", desc: "ミサイル倍増、爆発範囲アップ", mul: { count: 2, area: 1.4 } },
   },
   {
     id: "nova", name: "フロストノヴァ", hue: 190, dtype: "area", desc: "周囲に冷気を放ち、敵を大きく遅くする",
     levels: lerpLevels({ dmg: 16, cd: 4, count: 1, area: 120, speed: 0, pierce: 99, duration: 2 }, { dmg: 40, cd: 2.6, count: 1, area: 190, speed: 0, pierce: 99, duration: 3 }),
+    evo: { passive: "regen", name: "アブソリュートゼロ", desc: "範囲1.3倍、威力2倍、間隔-30%", mul: { area: 1.3, dmg: 2, cd: 0.7 } },
   },
   {
     id: "boomerang", name: "ブーメラン", hue: 100, dtype: "proj", desc: "前に投げて戻ってくる。何体でも貫通",
-    levels: lerpLevels({ dmg: 16, cd: 1.6, count: 1, area: 12, speed: 380, pierce: 99, duration: 1.4 }, { dmg: 40, cd: 1.1, count: 1, area: 16, speed: 440, pierce: 99, duration: 1.4 }, [4, 7]),
+    levels: lerpLevels({ dmg: 16, cd: 1.6, count: 1, area: 12, speed: 380, pierce: 99, duration: 1.4 }, { dmg: 40, cd: 1.1, count: 1, area: 16, speed: 440, pierce: 99, duration: 1.4 }, [3, 5]),
+    evo: { passive: "swift", name: "ソニックリング", desc: "本数2倍、威力1.5倍", mul: { count: 2, dmg: 1.5 } },
   },
 ];
 
@@ -85,20 +90,84 @@ export interface PassiveDef {
   id: string;
   name: string;
   icon: string;
-  desc: string;
   max: number;
+  /** 1レベルあたりの効果。熟練度で増える */
+  per: number;
+  /** 効果を整数に切り捨てる（弾数） */
+  whole?: boolean;
+  /** 効果 v（passiveEffect の値）の説明 */
+  text: (v: number) => string;
 }
 
+const pctText = (v: number) => `${Math.round(v * 100)}%`;
+
 export const PASSIVES: PassiveDef[] = [
-  { id: "might", name: "パワー", icon: "💪", desc: "与えるダメージ+10%", max: 5 },
-  { id: "haste", name: "ヘイスト", icon: "⏱️", desc: "攻撃の間隔-8%", max: 5 },
-  { id: "area", name: "エリア", icon: "⭕", desc: "攻撃範囲+10%", max: 5 },
-  { id: "swift", name: "スピード", icon: "👟", desc: "移動速度+8%", max: 5 },
-  { id: "vigor", name: "バイタル", icon: "❤️", desc: "最大HP+20", max: 5 },
-  { id: "magnet", name: "マグネット", icon: "🧲", desc: "経験値を引き寄せる範囲+30%", max: 5 },
-  { id: "multi", name: "マルチ", icon: "✳️", desc: "2レベルごとに弾数+1", max: 4 },
-  { id: "regen", name: "リジェネ", icon: "💚", desc: "毎秒HP+0.5回復", max: 5 },
+  { id: "might", name: "パワー", icon: "💪", max: 3, per: 0.15, text: (v) => `与えるダメージ+${pctText(v)}` },
+  { id: "haste", name: "ヘイスト", icon: "⏱️", max: 3, per: 0.1, text: (v) => `攻撃の間隔-${pctText(v)}` },
+  { id: "area", name: "エリア", icon: "⭕", max: 3, per: 0.15, text: (v) => `攻撃範囲+${pctText(v)}` },
+  { id: "swift", name: "スピード", icon: "👟", max: 3, per: 0.12, text: (v) => `移動速度+${pctText(v)}` },
+  { id: "vigor", name: "バイタル", icon: "❤️", max: 3, per: 30, text: (v) => `最大HP+${Math.round(v)}` },
+  { id: "magnet", name: "マグネット", icon: "🧲", max: 3, per: 0.5, text: (v) => `経験値を引き寄せる範囲+${pctText(v)}` },
+  { id: "multi", name: "マルチ", icon: "✳️", max: 2, per: 1, whole: true, text: (v) => `弾・ミサイル・ブーメラン・稲妻の数+${v}` },
+  { id: "regen", name: "リジェネ", icon: "💚", max: 3, per: 0.8, text: (v) => `毎秒HP+${Math.round(v * 10) / 10}回復` },
 ];
+
+/** 武器とパッシブの熟練度。ロビーでネオンコインを払って上げ、1段階ごとに武器の威力・パッシブの効果が per ずつ増える */
+export const MASTERY = { max: 5, per: 0.1, base: 200, growth: 1.6 };
+
+export function masteryCost(lv: number): number {
+  return Math.round((MASTERY.base * Math.pow(MASTERY.growth, lv)) / 10) * 10;
+}
+
+/** 熟練度 m の倍率 */
+export function masteryMul(m: number): number {
+  return 1 + m * MASTERY.per;
+}
+
+/** パッシブがレベル lv・熟練度 m のときの効果 */
+export function passiveEffect(p: PassiveDef, lv: number, m: number): number {
+  const v = lv * p.per * masteryMul(m);
+  return p.whole ? Math.floor(v + 1e-9) : Math.round(v * 1000) / 1000;
+}
+
+/** 持ち込める武器とパッシブの数。1回のプレイで持てる数も同じ */
+export const LOADOUT = { weapons: 4, passives: 4 };
+
+export interface Loadout {
+  weapons: string[];
+  passives: string[];
+}
+
+/** 武器を進化させるパッシブ */
+export function evoPassive(weaponId: string): PassiveDef | undefined {
+  const id = WEAPONS.find((w) => w.id === weaponId)?.evo?.passive;
+  return PASSIVES.find((p) => p.id === id);
+}
+
+/** そのパッシブで進化する武器 */
+export function evoWeapon(passiveId: string): WeaponDef | undefined {
+  return WEAPONS.find((w) => w.evo?.passive === passiveId);
+}
+
+/**
+ * キャラの武器を先頭に、favor の武器・残りの武器の順で詰める。パッシブは先頭2つの武器の進化の相方と、パワー・ヘイストを入れる。
+ * 1回のプレイで進化まで届くのは武器2つほどなので、残りの枠は火力に回す。ロビーの「おまかせ」とボットが使う
+ */
+export function autoLoadout(charWeapon: string, favor: string[] = []): Loadout {
+  const weapons = [...new Set([charWeapon, ...favor, ...WEAPONS.map((w) => w.id)])].slice(0, LOADOUT.weapons);
+  const partners = weapons.map((id) => evoPassive(id)?.id).filter((x): x is string => !!x);
+  const passives = [...new Set([...partners.slice(0, 2), "might", "haste", ...partners, ...PASSIVES.map((p) => p.id)])].slice(0, LOADOUT.passives);
+  return { weapons, passives };
+}
+
+/** 保存してある持ち込みを、キャラの武器を先頭にした数どおりのものに直す */
+export function fixLoadout(l: Loadout | undefined, charWeapon: string): Loadout {
+  const auto = autoLoadout(charWeapon);
+  const valid = (ids: string[] | undefined, all: { id: string }[]) => (ids ?? []).filter((id) => all.some((x) => x.id === id));
+  const weapons = [...new Set([charWeapon, ...valid(l?.weapons, WEAPONS), ...auto.weapons])].slice(0, LOADOUT.weapons);
+  const passives = [...new Set([...valid(l?.passives, PASSIVES), ...auto.passives])].slice(0, LOADOUT.passives);
+  return { weapons, passives };
+}
 
 export type Trait = "none" | "armor" | "ghost" | "split" | "shooter" | "dasher" | "swarm";
 

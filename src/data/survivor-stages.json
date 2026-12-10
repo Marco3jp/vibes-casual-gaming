@@ -7,7 +7,7 @@
   "hpGrowth": 0.6,
   "dmgMul": 1,
   "bossAt": 120,
-  "bossHp": 4300,
+  "bossHp": 3600,
   "boss": {
    "name": "グリーンコア",
    "hue": 140,
@@ -174,7 +174,7 @@
   "hpGrowth": 0.72,
   "dmgMul": 1.1,
   "bossAt": 120,
-  "bossHp": 5000,
+  "bossHp": 4000,
   "boss": {
    "name": "ハイブマザー",
    "hue": 55,
@@ -355,7 +355,7 @@
   "hpGrowth": 0.84,
   "dmgMul": 1.2,
   "bossAt": 120,
-  "bossHp": 3000,
+  "bossHp": 2600,
   "boss": {
    "name": "アイアンフォート",
    "hue": 30,
@@ -540,7 +540,7 @@
   "hpGrowth": 1,
   "dmgMul": 1.3,
   "bossAt": 120,
-  "bossHp": 10400,
+  "bossHp": 12000,
   "boss": {
    "name": "ファントムクイーン",
    "hue": 275,
@@ -726,7 +726,7 @@
   "hpGrowth": 1.16,
   "dmgMul": 1.45,
   "bossAt": 120,
-  "bossHp": 6300,
+  "bossHp": 6500,
   "boss": {
    "name": "バスティオン",
    "hue": 0,
@@ -910,7 +910,7 @@
   "hpGrowth": 1.32,
   "dmgMul": 1.6,
   "bossAt": 120,
-  "bossHp": 14000,
+  "bossHp": 15000,
   "boss": {
    "name": "アビス",
    "hue": 300,
@@ -1170,7 +1170,7 @@
   "hpGrowth": 1.5,
   "dmgMul": 1.75,
   "bossAt": 120,
-  "bossHp": 9000,
+  "bossHp": 12000,
   "boss": {
    "name": "プリズムロード",
    "hue": 200,
@@ -1363,11 +1363,11 @@
   "id": 8,
   "name": "特異点",
   "hue": 330,
-  "hpMul": 3.6,
+  "hpMul": 4.2,
   "hpGrowth": 1.7,
   "dmgMul": 2,
   "bossAt": 120,
-  "bossHp": 8000,
+  "bossHp": 13000,
   "boss": {
    "name": "シンギュラリティ",
    "hue": 330,

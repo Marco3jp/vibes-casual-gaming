@@ -1529,6 +1529,34 @@ h3 {
   color: var(--frame);
 }
 
+/* 進化の相方。相方がそろっていれば進化の色で光らせる */
+.lu-syn {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ui-muted);
+}
+
+.lu-syn.ready {
+  color: var(--sv-evo);
+  text-shadow: 0 0 8px color-mix(in oklab, var(--sv-evo) 60%, transparent);
+}
+
+/* ロビーの持ち込みの枠の右上の印。相方も持ち込んでいれば光る */
+.sv-pair {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 11px;
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+.sv-pair.ready {
+  opacity: 1;
+  filter: none;
+  text-shadow: 0 0 6px var(--sv-evo);
+}
+
 .lu-reroll {
   color: var(--ui-muted);
   padding: 8px;

@@ -1,5 +1,5 @@
 // レベルアップの選択肢に出す説明。いまの能力値（パッシブ・永続強化・キャラ）を掛けた実際の数字で書く
-import { DTYPE_NAME, PASSIVES, WEAPONS, type WeaponLv } from "./data";
+import { DTYPE_NAME, WEAPONS, WEAPON_MAX, evoPassive, evoWeapon, masteryMul, type WeaponLv } from "./data";
 import type { Choice, World } from "./sim";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -14,7 +14,7 @@ function scaled(final: number, base: number, label: string, mul: number): string
 
 function baseStat(id: string, lv: number, evo: boolean): WeaponLv {
   const def = WEAPONS.find((d) => d.id === id)!;
-  const s = { ...def.levels[Math.min(lv, 7) - 1] };
+  const s = { ...def.levels[Math.min(lv, WEAPON_MAX) - 1] };
   if (evo && def.evo) {
     for (const [k, m] of Object.entries(def.evo.mul)) s[k as keyof WeaponLv] *= m!;
     s.count = Math.round(s.count);
@@ -23,7 +23,7 @@ function baseStat(id: string, lv: number, evo: boolean): WeaponLv {
 }
 
 function weaponText(w: World, id: string, s: WeaponLv, b: WeaponLv): string {
-  const dmg = `${scaled(s.dmg, b.dmg, "攻撃力", w.dmgMul())}ダメージ`;
+  const dmg = `${scaled(s.dmg, b.dmg, "攻撃力", w.dmgMul() * masteryMul(w.mastery(id)))}ダメージ`;
   const cd = sec(s.cd);
   const r = n0(s.area);
   switch (id) {
@@ -66,10 +66,10 @@ const PASSIVE_STAT: Record<string, { label: string; value: (w: World, lv: number
   haste: { label: "攻撃間隔", value: (w) => pct(w.cdMul()) },
   area: { label: "範囲", value: (w) => pct(w.areaMul()) },
   swift: { label: "移動速度", value: (w) => n0(w.speed()) },
-  vigor: { label: "最大HP", value: (w, lv) => n0(w.maxHp + (lv - (w.passives.vigor ?? 0)) * 20) },
+  vigor: { label: "最大HP", value: (w, lv) => n0(w.maxHp + w.pe("vigor", lv) - w.pe("vigor")) },
   magnet: { label: "拾う範囲", value: (w) => n0(w.pickupR()) },
-  multi: { label: "弾・ミサイル・ブーメラン・稲妻の数", value: (_, lv) => `+${Math.floor(lv / 2)}` },
-  regen: { label: "毎秒の回復", value: (_, lv) => `${lv * 0.5}` },
+  multi: { label: "弾・ミサイル・ブーメラン・稲妻の数", value: (w, lv) => `+${w.pe("multi", lv)}` },
+  regen: { label: "毎秒の回復", value: (w, lv) => `${w.pe("regen", lv)}` },
 };
 
 /** パッシブがレベル lv のときの値。World の能力値の計算をそのまま使うため、一時的にレベルを差し替えて測る */
@@ -89,6 +89,28 @@ export interface ChoiceText {
   main: string;
   /** 強化で変わる数字 */
   change?: string;
+  /** 進化の組み合わせ。ready は相方がもうそろっているか */
+  syn?: { text: string; ready: boolean };
+}
+
+/** 武器とパッシブのどちらの選択肢にも、進化の相方を書く */
+function synergy(w: World, c: Choice): ChoiceText["syn"] {
+  if (c.kind === "weapon") {
+    const def = WEAPONS.find((d) => d.id === c.id)!;
+    const p = evoPassive(c.id);
+    if (!def.evo || !p) return undefined;
+    const has = (w.passives[p.id] ?? 0) > 0;
+    return { text: `Lv${WEAPON_MAX}＋${p.icon}${p.name}で「${def.evo.name}」に進化${has ? "（パッシブあり）" : ""}`, ready: has };
+  }
+  if (c.kind === "passive") {
+    const def = evoWeapon(c.id);
+    if (!def?.evo) return undefined;
+    const owned = w.weapons.find((x) => x.id === def.id);
+    const inLoadout = !w.cfg.loadout || w.cfg.loadout.weapons.includes(def.id);
+    if (!owned && !inLoadout) return undefined;
+    return { text: `${def.name}を「${def.evo.name}」に進化させる${owned ? `（いまLv${owned.lv}/${WEAPON_MAX}）` : ""}`, ready: !!owned };
+  }
+  return undefined;
 }
 
 export function describeChoice(w: World, c: Choice): ChoiceText {
@@ -100,15 +122,15 @@ export function describeChoice(w: World, c: Choice): ChoiceText {
     const next = w.stat({ id: c.id, lv, cdT: 0, evo });
     const main = weaponText(w, c.id, next, baseStat(c.id, lv, evo));
     const change = owned ? diff(w.stat(owned), next) : undefined;
-    return { dtype: DTYPE_NAME[def.dtype], main: evo ? `${def.evo!.desc}。${main}` : main, change };
+    return { dtype: DTYPE_NAME[def.dtype], main: evo ? `${def.evo!.desc}。${main}` : main, change, syn: evo ? undefined : synergy(w, c) };
   }
   if (c.kind === "passive") {
-    const p = PASSIVES.find((x) => x.id === c.id)!;
     const stat = PASSIVE_STAT[c.id];
-    if (!stat) return { main: p.desc };
+    const syn = synergy(w, c);
+    if (!stat) return { main: c.desc, syn };
     const before = passiveValue(w, c.id, c.lv - 1);
     const after = passiveValue(w, c.id, c.lv);
-    return { main: p.desc, change: before === after ? undefined : `${stat.label} ${before}→${after}` };
+    return { main: c.desc, change: before === after ? undefined : `${stat.label} ${before}→${after}`, syn };
   }
   return { main: c.desc };
 }

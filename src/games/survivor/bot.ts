@@ -1,5 +1,5 @@
 // サバイバーを自動で遊ぶボット。逃げながら経験値を拾い、決まった方針で強化を選ぶ
-import { WEAPONS } from "./data";
+import { LOADOUT, WEAPONS, autoLoadout } from "./data";
 import { World, type Choice, type RunConfig } from "./sim";
 
 export interface BotResult {
@@ -16,6 +16,8 @@ export interface BotResult {
   bossTime: number;
   /** ボスに与えた秒間ダメージ */
   bossDps: number;
+  /** 終わったときの武器とパッシブのレベル。進化した武器は ✦ */
+  build: string;
 }
 
 /** ボスが出てからこの秒数で倒しきれなければ、ボットは時間切れで終える */
@@ -27,7 +29,7 @@ function choose(w: World, cs: Choice[], favor: string[]): Choice {
     if (c.kind === "weapon") {
       const owned = w.weapons.some((x) => x.id === c.id);
       if (owned) return 40 + (favor.includes(c.id) ? 15 : 0);
-      if (w.weapons.length < 4) return 30 + (favor.includes(c.id) ? 20 : 0);
+      if (w.weapons.length < LOADOUT.weapons) return 30 + (favor.includes(c.id) ? 20 : 0);
       return 5;
     }
     if (c.kind === "passive") {
@@ -39,8 +41,9 @@ function choose(w: World, cs: Choice[], favor: string[]): Choice {
   return [...cs].sort((a, b) => score(b) - score(a))[0];
 }
 
+/** favor は優先する武器。持ち込みを省くと、favor の武器と進化の相方を持ち込む */
 export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
-  const w = new World(cfg);
+  const w = new World({ ...cfg, loadout: cfg.loadout ?? autoLoadout(cfg.char.weapon, favor) });
   const dt = 1 / 30;
   let wander = 0;
   let levelAtBoss = 0;
@@ -75,12 +78,14 @@ export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
       mx = (mx / danger) * 3;
       my = (my / danger) * 3;
     }
-    // ボスとは距離を保って周りを回る。逃げ続けると攻撃が届かない
+    // ボスとは距離を保って周りを回る。逃げ続けると攻撃が届かない。初期武器が身のまわりを攻撃する武器なら、その届く距離まで寄る
     if (w.boss && !w.boss.dead) {
       const bx = w.boss.x - w.px;
       const by = w.boss.y - w.py;
       const d = Math.max(1, Math.hypot(bx, by));
-      const want = d > 130 ? 1 : d < 75 ? -1 : 0;
+      const main = w.weapons[0];
+      const far = main.id === "orbit" || main.id === "aura" ? Math.min(130, w.stat(main).area + 25) : 130;
+      const want = d > far ? 1 : d < Math.min(75, far - 40) ? -1 : 0;
       mx += (bx / d) * want * 1.4 + (-by / d) * 0.9;
       my += (by / d) * want * 1.4 + (bx / d) * 0.9;
     }
@@ -119,6 +124,7 @@ export function botRun(cfg: RunConfig, favor: string[] = []): BotResult {
     levelAtBoss,
     bossTime: w.state === "clear" ? Math.round(w.t - bossT0) : -1,
     bossDps: w.boss && w.t > bossT0 ? Math.round((w.boss.maxHp - Math.max(0, w.boss.hp)) / (w.t - bossT0)) : 0,
+    build: [...w.weapons.map((x) => `${x.id}${x.evo ? "✦" : x.lv}`), "|", ...Object.entries(w.passives).map(([id, lv]) => `${id}${lv}`)].join(" "),
     dmgShare: Object.fromEntries(Object.entries(w.dmgByType).map(([k, v]) => [k, Math.round((v / total) * 100)])),
   };
 }
