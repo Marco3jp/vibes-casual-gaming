@@ -252,3 +252,28 @@ export function simulate(allyInit: CombatantInit[], enemyInit: CombatantInit[], 
   events.push({ t: "end", win });
   return { win, events, actions, deaths: allies.filter((x) => !x.alive).length, init: snapshot };
 }
+
+/**
+ * 戦闘を画面で流す速さ（ミリ秒）。闘技場の表示と、放置の稼ぎの見積もりの両方がこの値で時間を数える。
+ * 放置の稼ぎは「留守のあいだに画面で流していたら倒せた数」なので、ずれると見積もりが当てにならなくなる
+ */
+export const PACE = { act: 180, ult: 380, tick: 80, end: 150, done: 250, gap: 600 };
+
+export function eventMs(ev: BattleEvent): number {
+  return ev.t === "act" ? (ev.ult ? PACE.ult : PACE.act) : ev.t === "tick" ? PACE.tick : PACE.end;
+}
+
+/** 1戦を流し終えて次の戦闘が始まるまでの時間 */
+export function battleMs(r: BattleResult): number {
+  return r.events.reduce((a, ev) => a + eventMs(ev), 0) + PACE.done + PACE.gap;
+}
+
+/** 倒した敵の key */
+export function killsOf(r: BattleResult): string[] {
+  const out: string[] = [];
+  for (const ev of r.events) {
+    if (ev.t === "act") for (const h of ev.hits) if (h.kill && h.target.startsWith("e")) out.push(h.target);
+    if (ev.t === "tick" && ev.kill && ev.target.startsWith("e")) out.push(ev.target);
+  }
+  return out;
+}

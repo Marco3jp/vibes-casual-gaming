@@ -58,7 +58,7 @@ export function vipPerks(lv: number) {
 export function vipPerkLines(lv: number): string[] {
   const p = vipPerks(lv);
   const lines = [`毎日のVIPギフト 💎${p.dailyGems}`, `ルーレットの無料回数 ${p.rouletteSpins}回/日`];
-  if (p.idleCapH) lines.push(`アルカナの放置報酬を貯められる時間 +${p.idleCapH}時間`);
+  if (p.idleCapH) lines.push(`アルカナの留守の稼ぎを貯められる時間 +${p.idleCapH}時間`);
   if (p.puzzleLives) lines.push(`パズルのライフ上限 +${p.puzzleLives}`);
   if (p.coinBonus) lines.push(`ネオンコインの獲得 +${Math.round(p.coinBonus * 100)}%`);
   return lines;

@@ -115,67 +115,83 @@ try {
   await page.locator(".back").first().click();
 
   // アルカナ
+  type Pa = { grant: (r: unknown[], o: unknown) => void; S: () => { games: { rpg: { stage: number; best: number } } }; commit: () => void };
+  const dock = (n: number) => page.locator(".rpg-dock [role=tab]").nth(n).click();
   await dismiss();
   await page.locator("[data-game]").nth(2).click();
-  await shot("19-rpg-home", 800);
-  await page.waitForTimeout(1600);
+  await shot("19-rpg-home", 2500);
   await dismiss();
-  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(2).click();
-  await shot("20-rpg-summon", 800);
-  await page.evaluate(() => (window as unknown as { __pa: { grant: (r: unknown[], o: unknown) => void } }).__pa.grant([{ item: "acct:gem", n: 5000 }, { item: "rpg:exp3", n: 40 }, { item: "rpg:gold", n: 300000 }], { silent: true }));
+  await page.evaluate(() =>
+    (window as unknown as { __pa: Pa }).__pa.grant(
+      [{ item: "acct:gem", n: 5000 }, { item: "rpg:gold", n: 3000 }, { item: "rpg:ore", n: 400 }, { item: "rpg:book", n: 30 }, { item: "rpg:crys_fire", n: 40 }],
+      { silent: true },
+    ),
+  );
+  for (let k = 0; k < 6; k++) await page.locator(".lv-up.ok").first().click().catch(() => {});
+  await shot("20-rpg-levelup", 1500);
+  await dock(2);
+  await shot("21-rpg-summon", 800);
   await page.getByRole("button", { name: /^10連/ }).click();
   await page.waitForTimeout(2800);
-  await shot("21-rpg-reveal-cards", 100);
+  await shot("22-rpg-reveal-cards", 100);
   await page.waitForTimeout(4000);
-  await shot("22-rpg-reveal-done", 200);
+  await shot("23-rpg-reveal-done", 200);
   await click("閉じる");
-  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(1).click();
-  await shot("23-rpg-heroes", 600);
+  await dock(1);
+  await shot("24-rpg-heroes", 600);
   await page.locator(".hero-card").first().click();
-  await shot("24-rpg-hero-page", 600);
+  await shot("25-rpg-hero-page", 600);
+  await page.mouse.wheel(0, 900);
+  await shot("26-rpg-hero-page-lower", 400);
   await page.locator(".hero-page .back").click();
-  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(0).click();
-  await shot("25-rpg-adventure", 2500);
-  await page.locator(".bt-controls button", { hasText: "スキップ" }).click();
-  await shot("26-rpg-adventure-flash", 700);
-  // 第2章まで進んで第3章で足止めされた状態。闘技場は第2章（炎）の景色でファームする
+  await page.getByRole("tab", { name: "装備" }).click();
+  await page.locator(".forge-head > .btn").click();
+  await shot("27-rpg-craft", 900);
+  await closeTop();
+  await dismiss();
+  // 第6章の途中まで進んだ状態。転生と、ダンジョンのレベル4までが開く
   await page.evaluate(() => {
-    const pa = (window as unknown as { __pa: { S: () => { games: { rpg: { cleared: Record<number, number>; wall?: unknown } } }; commit: () => void } }).__pa;
+    const pa = (window as unknown as { __pa: Pa }).__pa;
     const st = pa.S().games.rpg;
-    for (let i = 1; i <= 16; i++) st.cleared[i] = 3;
-    st.wall = { stage: 17, power: 1e9 };
+    st.stage = 45;
+    st.best = 45;
     pa.commit();
   });
-  await dismiss();
-  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(1).click();
-  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(0).click();
-  await shot("27-rpg-wall", 2500);
-  await dismiss();
-  await page.locator("[role=tablist]").first().locator("[role=tab]").nth(3).click();
+  await dock(4);
+  await shot("28-rpg-ascend", 600);
+  await dock(3);
+  await shot("29-rpg-dungeon", 600);
   await page.locator(".dg-lv").first().click();
-  await shot("28-rpg-dungeon-prebattle", 500);
+  await shot("30-rpg-dungeon-prebattle", 500);
   await click("戦う");
-  await shot("29-rpg-dungeon-battle", 2500);
-  await click("スキップ");
-  await shot("30-rpg-dungeon-result", 1500);
-  await page.locator(".reward-pop").first().click().catch(() => {});
-  await click("もどる").catch(() => {});
+  await shot("31-rpg-dungeon-battle", 2500);
+  await page.locator(".pz-result").waitFor({ timeout: 90_000 });
+  await shot("32-rpg-dungeon-result", 1200);
+  await click("もどる");
+  await dock(0);
+  await shot("33-rpg-adventure-45", 3000);
   await page.locator(".back").first().click().catch(() => {});
   await page.waitForTimeout(500);
+  // ゲームから出たあとに、溜めておいたオファーや受け取り演出が出る
+  for (let k = 0; k < 4; k++) {
+    await dismiss();
+    await closeTop();
+    await page.waitForTimeout(300);
+  }
   const menu = async (label: string) => {
     await page.locator('[aria-label="メニュー"]').click();
     await page.locator(".acct-menu button", { hasText: label }).click();
   };
   await page.locator('[aria-label="メニュー"]').click();
-  await shot("31-menu", 300);
+  await shot("34-menu", 300);
   await page.locator(".acct-menu button", { hasText: "プロフィール" }).click();
-  await shot("32-profile", 600);
+  await shot("35-profile", 600);
   await menu("設定");
-  await shot("33-settings", 400);
+  await shot("36-settings", 400);
   await menu("セーブデータ");
-  await shot("34-savedata", 400);
+  await shot("37-savedata", 400);
   await menu("図鑑");
-  await shot("35-catalog", 1200);
+  await shot("38-catalog", 1200);
 } catch (e) {
   console.log(`止まった: ${(e as Error).message.split("\n")[0]}`);
 } finally {

@@ -1,12 +1,12 @@
 // アルカナのキャラ・モンスター・ステージを作る。
-// ステージの敵の強さは、その時点で想定する育成段階のチームに戦わせて、勝率が狙いに合うように決める
+// ステージの敵の強さは、レベルがステージの番号くらいのチームに戦わせて、勝率が狙いに合うように決める
 import { Rng } from "../../core/rng";
 import { simulate, type CombatantInit } from "./battle";
 import {
-  CHAPTER_CLEAR_GEMS, FARM_PER_HOUR, ROLE_BASE, elemMul, expNeed, farmHoursPerStage, goldNeed, heroStats, monsterStats, powerOf,
+  CHAPTER_CLEAR_GEMS, DUNGEON_STEP, ROLE_BASE, elemMul, heroStats, monsterStats, powerOf, stageScale,
   type HeroDef, type MonsterDef, type PassiveId, type Role, type SkillDef, type StageDef,
 } from "./data";
-import { ELEMENTS, ELEMENT_INFO, EXP_VALUE, RP, type Element } from "./items";
+import { ELEMENTS, ELEMENT_INFO, RP, type Element } from "./items";
 
 const ROLES: Role[] = ["attacker", "mage", "tank", "healer", "support"];
 
@@ -152,23 +152,85 @@ export const CHAPTERS: { name: string; element: Element }[] = [
 ];
 export const STAGES_PER_CHAPTER = 8;
 
-/** 想定の育成段階。ステージ番号（0始まり）から、その時点のチームのレベル */
-export function refLevel(i: number): number {
-  return Math.min(70, Math.round(1 + i * 0.88));
+/** 章の名前の後ろに付ける巡目。11章からは同じ景色を2巡目として回る */
+const LAPS = ["", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"];
+
+export function chapterOf(s: number): { n: number; name: string; element: Element } {
+  const c = Math.floor((s - 1) / STAGES_PER_CHAPTER);
+  const ch = CHAPTERS[c % CHAPTERS.length];
+  const lap = Math.floor(c / CHAPTERS.length);
+  return { n: c + 1, name: ch.name + (LAPS[lap] ?? ` ${lap + 1}`), element: ch.element };
 }
 
-function refRank(level: number): number {
-  return Math.min(5, Math.max(0, Math.ceil((level - 20) / 10)));
+export type StageKind = "early" | "normal" | "late" | "boss" | "dungeon";
+
+/** 勝率の狙い。early は最初にもらえる★3の5人、ほかは★5・★4・★4・★3・★3 のチームで測る */
+export const STAGE_TARGET: Record<StageKind, number> = { early: 0.92, normal: 0.72, late: 0.6, boss: 0.5, dungeon: 0.7 };
+
+/** 敵の強さの調整。「種類:敵の数」ごとの倍率。生成ツールが測って rpg-stages.json に書く */
+export type StageTune = Record<string, number>;
+
+function stageKind(i: number): StageKind {
+  const index = i % STAGES_PER_CHAPTER;
+  if (index === STAGES_PER_CHAPTER - 1) return "boss";
+  if (i < STAGES_PER_CHAPTER) return "early";
+  return index >= 5 ? "late" : "normal";
 }
 
-/** 想定チームのレア度。第1章は最初にもらえる★3だけで進められる強さにする */
-function refRarities(level: number): number[] {
-  return level < 8 ? [3, 3, 3, 3, 3] : [5, 4, 4, 3, 3];
+/** ステージ s（1から）の敵の顔ぶれ。調整の倍率は掛けない */
+export function stageLayout(s: number, seed = "arcana-v1"): { kind: StageKind; enemies: { monster: string }[]; element: Element } {
+  const i = s - 1;
+  const rng = new Rng(`${seed}:stage:${i}`);
+  const c = Math.floor(i / STAGES_PER_CHAPTER);
+  const index = i % STAGES_PER_CHAPTER;
+  const ch = chapterOf(s);
+  const kind = stageKind(i);
+  const boss = kind === "boss";
+  const pool = MONSTERS.filter((m) => !m.boss && m.element === ch.element);
+  // 第7章からは別の属性も少し混ぜて、編成を考える余地を残す
+  const mixPool = c >= 6 ? MONSTERS.filter((m) => !m.boss && m.element !== ch.element) : [];
+  const count = boss ? 3 : Math.min(5, 3 + Math.floor(i / 10) + (index >= 5 ? 1 : 0));
+  const enemies = Array.from({ length: count }, (_, k) => {
+    if (boss && k === 1) return { monster: MONSTERS.find((m) => m.boss && m.element === ch.element)!.id };
+    const src = mixPool.length && rng.chance(0.25) ? mixPool : pool;
+    return { monster: rng.pick(src).id };
+  });
+  return { kind, enemies, element: ch.element };
 }
 
-/** 想定チーム。属性は「有利・普通・不利」から選ぶ */
-export function refTeam(level: number, stageEl: Element, mode: "adv" | "neutral" | "disadv"): CombatantInit[] {
-  const REF_RARITIES = refRarities(level);
+export const tuneKey = (kind: StageKind, count: number) => `${kind}:${count}`;
+
+/** 想定のチームの戦力。ステージ s の強さに釣り合うレベルのとき */
+function refPower(s: number, kind: StageKind, el: Element): number {
+  return refTeam(stageScale(s), el, "neutral", kind === "early" ? EARLY_RARITIES : REF_RARITIES).reduce((a, c) => a + powerOf(c.stats, c.rarity), 0);
+}
+
+/** ステージ s（1から）。ゲームと生成ツールの両方から呼ぶ */
+export function stageAt(s: number, tune: StageTune): StageDef {
+  const i = s - 1;
+  const { kind, enemies, element } = stageLayout(s);
+  const ch = chapterOf(s);
+  const index = i % STAGES_PER_CHAPTER;
+  const boss = kind === "boss";
+  return {
+    id: s, chapter: ch.n, index: index + 1, name: `${ch.name} ${index + 1}`, element, enemies,
+    scale: stageScale(s) * (tune[tuneKey(kind, enemies.length)] ?? 1),
+    power: refPower(s, kind, element),
+    boss, firstRewards: firstRewards(boss, element),
+  };
+}
+
+function firstRewards(boss: boolean, el: Element) {
+  const r: { item: string; n: number }[] = [{ item: "acct:gem", n: boss ? 100 + CHAPTER_CLEAR_GEMS : 30 }, { item: RP.crystal(el), n: boss ? 8 : 2 }];
+  if (boss) r.push({ item: RP.ticket, n: 1 }, { item: RP.book, n: 2 }, { item: RP.ore, n: 30 });
+  return r;
+}
+
+const REF_RARITIES = [5, 4, 4, 3, 3];
+const EARLY_RARITIES = [3, 3, 3, 3, 3];
+
+/** 想定チーム。役割は1人ずつ、能力はレベル1の値に scale を掛けたもの。属性は「有利・普通・不利」から選ぶ */
+export function refTeam(scale: number, stageEl: Element, mode: "adv" | "neutral" | "disadv", rarities = REF_RARITIES): CombatantInit[] {
   const pickEl = (k: number): Element => {
     const cands = ELEMENTS.filter((e) => {
       const m = elemMul(e, stageEl);
@@ -180,166 +242,107 @@ export function refTeam(level: number, stageEl: Element, mode: "adv" | "neutral"
     return cands[k % cands.length] ?? stageEl;
   };
   return ROLES.map((role, k) => {
-    const rarity = REF_RARITIES[k] as 3 | 4 | 5;
+    const rarity = rarities[k] as 3 | 4 | 5;
     const def: HeroDef = {
       id: `ref${k}`, name: `想定${k}`, title: "", element: pickEl(k), role, rarity, base: ROLE_BASE[role],
       skill: { name: "必殺", power: POWER[role][rarity - 3], extra: rarity === 5 ? EXTRA[role] : undefined, desc: "" },
       passives: [], seed: "", glyph: "",
     };
-    return { key: `a${k}`, name: def.name, element: def.element, role, rarity, stats: heroStats(def, level, refRank(level), 0), skill: def.skill, passives: [], look: {} };
+    return { key: `a${k}`, name: def.name, element: def.element, role, rarity, stats: heroStats(def, 1, 0, 0, { hp: scale, atk: scale, def: scale }), skill: def.skill, passives: [], look: {} };
   });
 }
 
-export function enemyTeam(stage: Pick<StageDef, "enemies">): CombatantInit[] {
+export function enemyTeam(stage: Pick<StageDef, "enemies" | "scale">): CombatantInit[] {
   return stage.enemies.map((s, k) => {
     const m = MONSTERS.find((x) => x.id === s.monster)!;
     const rarity = m.boss ? 5 : 3;
     return {
-      key: `e${k}`, name: m.name, element: m.element, role: m.role, rarity, stats: monsterStats(m, s.level, s.mul),
+      key: `e${k}`, name: m.name, element: m.element, role: m.role, rarity, stats: monsterStats(m, stage.scale),
       skill: { name: m.boss ? "覇王の一撃" : "必殺", power: POWER[m.role][m.boss ? 2 : 0] * (m.boss ? 0.8 : 1), extra: undefined, desc: "" },
       passives: [], look: { emoji: m.emoji, boss: m.boss },
     };
   });
 }
 
-export function winRate(allies: CombatantInit[], stage: Pick<StageDef, "enemies">, runs: number, seed: number): number {
+export function winRate(allies: CombatantInit[], stage: Pick<StageDef, "enemies" | "scale">, runs: number, seed: number): number {
   let w = 0;
   const enemies = enemyTeam(stage);
   for (let k = 0; k < runs; k++) if (simulate(allies, enemies, seed + k).win) w++;
   return w / runs;
 }
 
-/** 想定チーム5人を、ステージ i（0始まり）の想定レベルから次の想定レベルへ上げるのに要る経験値とゴールド */
-function levelStepNeed(i: number): { exp: number; gold: number } {
-  const L0 = refLevel(i);
-  const L1 = refLevel(i + 1);
-  let exp = 0;
-  let gold = 0;
-  for (let l = L0; l < Math.max(L1, L0 + 1); l++) {
-    exp += expNeed(l) * 5;
-    gold += goldNeed(l) * 5;
+/** 調整の対象。種類と敵の数の組ごとに、その組になるステージを最大 SAMPLES 個（章をまたいで）集める */
+const SAMPLES = 10;
+const TUNE_SCALE = 1000;
+
+export function tuneTargets(): { key: string; kind: StageKind; stages: { enemies: { monster: string }[]; element: Element }[] }[] {
+  const groups = new Map<string, { key: string; kind: StageKind; stages: { enemies: { monster: string }[]; element: Element }[] }>();
+  for (let s = 1; s <= CHAPTERS.length * STAGES_PER_CHAPTER * 2; s++) {
+    const l = stageLayout(s);
+    const key = tuneKey(l.kind, l.enemies.length);
+    const g = groups.get(key) ?? { key, kind: l.kind, stages: [] };
+    groups.set(key, g);
+    if (g.stages.length < SAMPLES) g.stages.push(l);
   }
-  return { exp, gold };
-}
-
-/**
- * ファームの1戦ぶんの経験値（経験の雫の100単位）。このステージで止まったら、初回クリア報酬で足りない6割を farmHoursPerStage(i) 時間で稼げるようにする。
- * 想定レベルの四捨五入で隣のステージと同じレベルを目指すことがあり、そのままだと先へ進んだのに減るので、1つ前のステージを下回らないようにする
- */
-function farmExpPerBattle(i: number): number {
-  const raw = (levelStepNeed(i).exp * 0.6) / farmHoursPerStage(i) / FARM_PER_HOUR;
-  const exp = Math.max(EXP_VALUE[RP.exp1], Math.round(raw / EXP_VALUE[RP.exp1]) * EXP_VALUE[RP.exp1]);
-  return i > 0 ? Math.max(exp, farmExpPerBattle(i - 1)) : exp;
-}
-
-function stageRewards(i: number, boss: boolean, chapterEnd: boolean, el: Element) {
-  // 想定レベルを1段上げるのに要る経験値とゴールドの4割を初回クリアで渡す。残りはファーム（放置）とダンジョンから
-  const { exp, gold } = levelStepNeed(i);
-  const first: { item: string; n: number }[] = [];
-  const firstExp = exp * 0.4;
-  const exp3 = Math.floor(firstExp / 2000);
-  const exp2 = Math.round((firstExp - exp3 * 2000) / 500);
-  if (exp3) first.push({ item: RP.exp3, n: exp3 });
-  if (exp2) first.push({ item: RP.exp2, n: exp2 });
-  first.push({ item: RP.gold, n: Math.round((gold * 0.6) / 100) * 100 + 500 });
-  first.push({ item: "acct:gem", n: (boss ? 100 : 30) + (chapterEnd ? CHAPTER_CLEAR_GEMS : 0) });
-  first.push({ item: RP.crystal(el), n: boss ? 8 : 2 });
-  if (chapterEnd) first.push({ item: RP.ticket, n: 1 });
-  const repeat: { item: string; n: number }[] = [{ item: RP.gold, n: Math.round((1260 + 224 * i) / FARM_PER_HOUR / 10) * 10 }];
-  let left = farmExpPerBattle(i);
-  for (const id of [RP.exp3, RP.exp2, RP.exp1]) {
-    const n = Math.floor(left / EXP_VALUE[id]);
-    if (n) repeat.push({ item: id, n });
-    left -= n * EXP_VALUE[id];
+  for (const d of DUNGEONS) {
+    const key = tuneKey("dungeon", 4);
+    const g = groups.get(key) ?? { key, kind: "dungeon" as StageKind, stages: [] };
+    groups.set(key, g);
+    for (let lv = 1; lv <= 3; lv++) g.stages.push({ enemies: dungeonLayout(DUNGEONS.indexOf(d), lv), element: d.element });
   }
-  return { first, repeat };
+  return [...groups.values()];
 }
 
-export interface TuneLog {
-  id: number;
-  mul: number;
-  rates: NonNullable<StageDef["rates"]>;
-}
-
-/** 1ステージ分を作って調整する。ワーカーから呼べるよう、番号だけで作れるようにしてある */
-export function genStage(i: number, runs: number, seed = "arcana-v1"): StageDef {
-  const rng = new Rng(`${seed}:stage:${i}`);
-  const chapter = Math.floor(i / STAGES_PER_CHAPTER);
-  const index = i % STAGES_PER_CHAPTER;
-  const ch = CHAPTERS[chapter];
-  const boss = index === STAGES_PER_CHAPTER - 1;
-  const level = refLevel(i);
-  const pool = MONSTERS.filter((m) => !m.boss && m.element === ch.element);
-  // 後半の章は別の属性も少し混ぜて、編成を考える余地を残す
-  const mixPool = chapter >= 6 ? MONSTERS.filter((m) => !m.boss && m.element !== ch.element) : [];
-  const count = boss ? 3 : Math.min(5, 3 + Math.floor(i / 10) + (index >= 5 ? 1 : 0));
-  const enemies = Array.from({ length: count }, (_, k) => {
-    if (boss && k === 1) return { monster: MONSTERS.find((m) => m.boss && m.element === ch.element)!.id, level, mul: 1 };
-    const src = mixPool.length && rng.chance(0.25) ? mixPool : pool;
-    return { monster: rng.pick(src).id, level, mul: 1 };
-  });
-  const stage: StageDef = {
-    id: i + 1, chapter: chapter + 1, index: index + 1, name: `${ch.name} ${index + 1}`, element: ch.element, enemies, power: 0,
-    boss, firstRewards: [], rewards: [], refLevel: level,
-  };
-  // 普通の相性の想定チームで、勝率が狙いに合う強さを二分探索で探す
-  // 最初の3ステージは手持ちの★3でほぼ勝てるようにする
-  const target = i < 3 ? 0.95 : boss ? 0.5 : index >= 5 ? 0.6 : 0.72;
-  const neutral = refTeam(level, ch.element, "neutral");
-  let lo = 0.3;
-  let hi = 3;
-  for (let it = 0; it < 9; it++) {
+/** 1組ぶんの倍率を二分探索で決める。想定チームが普通の相性で、集めたステージの平均の勝率が狙いになる倍率 */
+export function tuneOne(t: ReturnType<typeof tuneTargets>[number], runs: number): { key: string; mul: number; rate: number } {
+  const rar = t.kind === "early" ? EARLY_RARITIES : REF_RARITIES;
+  const rate = (mul: number, seed: number) =>
+    t.stages.reduce((a, st, k) => a + winRate(refTeam(TUNE_SCALE, st.element, "neutral", rar), { enemies: st.enemies, scale: TUNE_SCALE * mul }, runs, seed + k * 977), 0) / t.stages.length;
+  let lo = 0.2;
+  let hi = 4;
+  for (let it = 0; it < 12; it++) {
     const mid = (lo + hi) / 2;
-    for (const e of stage.enemies) e.mul = mid;
-    const r = winRate(neutral, stage, runs, i * 7919 + it * 101);
-    if (r > target) lo = mid;
+    if (rate(mid, it * 101) > STAGE_TARGET[t.kind]) lo = mid;
     else hi = mid;
   }
   const mul = Math.round(((lo + hi) / 2) * 1000) / 1000;
-  for (const e of stage.enemies) e.mul = mul;
-  const check = runs * 2;
-  stage.rates = {
-    adv: winRate(refTeam(level, ch.element, "adv"), stage, check, 1),
-    neutral: winRate(neutral, stage, check, 2),
-    disadv: winRate(refTeam(level, ch.element, "disadv"), stage, check, 3),
-    over: winRate(refTeam(Math.min(80, level + 8), ch.element, "disadv"), stage, check, 4),
-  };
-  stage.power = neutral.reduce((a, c) => a + powerOf(c.stats, c.rarity), 0);
-  const rw = stageRewards(i, boss, boss, ch.element);
-  stage.firstRewards = rw.first;
-  stage.rewards = rw.repeat;
-  return stage;
+  return { key: t.key, mul, rate: rate(mul, 99991) };
 }
 
-export const DUNGEONS = [
-  { id: "gold", name: "黄金の洞窟", icon: "🪙", element: "earth" as Element, reward: (lv: number) => [{ item: RP.gold, n: 8000 * lv * lv }] },
-  { id: "exp", name: "経験の神殿", icon: "📘", element: "light" as Element, reward: (lv: number) => [{ item: RP.exp3, n: 2 + lv * 2 }, { item: RP.exp2, n: lv * 3 }] },
-  { id: "crystal", name: "結晶の祭壇", icon: "💠", element: "dark" as Element, reward: (lv: number) => ELEMENTS.map((e) => ({ item: RP.crystal(e), n: lv * 2 })) },
-];
-export const DUNGEON_LEVELS = [10, 20, 30, 42, 55, 68];
+// ---- ダンジョン ----
 
-export function genDungeonStage(kind: number, lvIdx: number, runs: number): StageDef {
+export interface DungeonDef {
+  id: string;
+  name: string;
+  icon: string;
+  element: Element;
+  /** 手に入るものと、その使い道 */
+  desc: string;
+  reward: (lv: number) => { item: string; n: number }[];
+}
+
+export const DUNGEONS: DungeonDef[] = [
+  { id: "crystal", name: "結晶の祭壇", icon: "💠", element: "dark", desc: "6属性の結晶。キャラの覚醒に使う", reward: (lv) => ELEMENTS.map((e) => ({ item: RP.crystal(e), n: lv + 1 })) },
+  { id: "book", name: "知恵の書庫", icon: "📘", element: "light", desc: "スキルの書。必殺技のレベル上げに使う", reward: (lv) => [{ item: RP.book, n: 1 + lv }] },
+  { id: "ore", name: "鉱石の坑道", icon: "⛏️", element: "earth", desc: "鉱石。装備を作る・強化するのに使う", reward: (lv) => [{ item: RP.ore, n: 20 + 15 * lv }] },
+];
+
+function dungeonLayout(kind: number, lv: number): { monster: string }[] {
   const d = DUNGEONS[kind];
-  const level = DUNGEON_LEVELS[lvIdx];
   const pool = MONSTERS.filter((m) => !m.boss && m.element === d.element);
-  const rng = new Rng(`dungeon:${kind}:${lvIdx}`);
-  const stage: StageDef = {
-    id: 1000 + kind * 10 + lvIdx, chapter: 0, index: lvIdx + 1, name: `${d.name} Lv${lvIdx + 1}`, element: d.element,
-    enemies: Array.from({ length: 4 }, () => ({ monster: rng.pick(pool).id, level, mul: 1 })), power: 0, boss: false,
-    firstRewards: [], rewards: d.reward(lvIdx + 1), refLevel: level,
+  const rng = new Rng(`dungeon:${kind}:${lv}`);
+  return Array.from({ length: 4 }, () => ({ monster: rng.pick(pool).id }));
+}
+
+/** ダンジョンのレベル lv（1から）。ステージ lv×DUNGEON_STEP の強さ */
+export function dungeonStage(kind: number, lv: number, tune: StageTune): StageDef {
+  const d = DUNGEONS[kind];
+  const s = lv * DUNGEON_STEP;
+  return {
+    id: 100000 + kind * 1000 + lv, chapter: 0, index: lv, name: `${d.name} Lv${lv}`, element: d.element,
+    enemies: dungeonLayout(kind, lv), scale: stageScale(s) * (tune[tuneKey("dungeon", 4)] ?? 1), power: refPower(s, "dungeon", d.element),
+    boss: false, firstRewards: [],
   };
-  const neutral = refTeam(level, d.element, "neutral");
-  let lo = 0.3;
-  let hi = 3;
-  for (let it = 0; it < 8; it++) {
-    const mid = (lo + hi) / 2;
-    for (const e of stage.enemies) e.mul = mid;
-    if (winRate(neutral, stage, runs, kind * 100 + lvIdx * 10 + it) > 0.7) lo = mid;
-    else hi = mid;
-  }
-  for (const e of stage.enemies) e.mul = Math.round(((lo + hi) / 2) * 1000) / 1000;
-  stage.power = neutral.reduce((a, c) => a + powerOf(c.stats, c.rarity), 0);
-  return stage;
 }
 
 export { ELEMENT_INFO };
