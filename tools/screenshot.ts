@@ -112,6 +112,7 @@ try {
   await page.getByRole("button", { name: "あきらめる", exact: true }).click();
   await shot("18-survivor-result", 1200);
   await click("ロビーへ");
+  await dismiss();
   await page.locator(".back").first().click();
 
   // アルカナ
@@ -131,6 +132,7 @@ try {
   await shot("20-rpg-levelup", 1500);
   await dock(2);
   await shot("21-rpg-summon", 800);
+  await dismiss();
   await page.getByRole("button", { name: /^10連/ }).click();
   await page.waitForTimeout(2800);
   await shot("22-rpg-reveal-cards", 100);
