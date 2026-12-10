@@ -16,6 +16,8 @@ import { GAME_INFO as RPG } from "../games/rpg/info";
 import { achievements as rpgAch, missions as rpgMissions } from "../games/rpg/missions";
 import { GAME_INFO as SURVIVOR } from "../games/survivor/info";
 import { achievements as survivorAch, missions as survivorMissions } from "../games/survivor/missions";
+import { GAME_INFO as MERGE } from "../games/merge/info";
+import { achievements as mergeAch, missions as mergeMissions } from "../games/merge/missions";
 import {
   Caution, Contents, FRONT, H2, H3, ItemIcon, ItemText, L, Note, Rewards, Small, Table, fmtDate, num, pct, yenValue,
   type GameWiki, type ItemSource, type WikiPage,
@@ -25,9 +27,9 @@ import { pickupNow } from "../games/rpg/wiki";
 const PASS = passData as { levels: number; xpPerLevel: number; free: Reward[][]; premium: Reward[][] };
 const PRODUCTS = shopData.products as Product[];
 const SECTIONS = shopData.sections as string[];
-const GAMES = [PUZZLE, SURVIVOR, RPG];
-const MISSIONS: MissionDef[] = [...COMMON_MISSIONS, ...puzzleMissions, ...survivorMissions, ...rpgMissions];
-const ACHIEVEMENTS: AchievementDef[] = [...COMMON_ACHIEVEMENTS, ...puzzleAch, ...survivorAch, ...rpgAch];
+const GAMES = [PUZZLE, SURVIVOR, RPG, MERGE];
+const MISSIONS: MissionDef[] = [...COMMON_MISSIONS, ...puzzleMissions, ...survivorMissions, ...rpgMissions, ...mergeMissions];
+const ACHIEVEMENTS: AchievementDef[] = [...COMMON_ACHIEVEMENTS, ...puzzleAch, ...survivorAch, ...rpgAch, ...mergeAch];
 
 const KIND_NAME: Record<ItemKind, string> = { money: "お金", currency: "通貨", consumable: "消費アイテム", ticket: "チケット", material: "素材", cosmetic: "見た目" };
 const LIMIT_TEXT = { ever: "1回限り", day: "1日", week: "1週", season: "シーズン" } as const;
@@ -39,6 +41,8 @@ const OFFER_TRIGGERS: Record<string, string> = {
   "offer.survivor": "サバイバーでクリアできずに終わったとき",
   "offer.rpg_lose": "アルカナの冒険で、まだ倒したことのないステージに初めて負けたとき",
   "offer.rpg_unlucky": "アルカナの10連で★5が出ず、天井のカウントが40回以上のとき",
+  "offer.merge": "菓子店で工房のスタミナが切れたまま生成器を押したとき",
+  "offer.merge_event": "菓子店でイベントのスタミナが切れたまま生成器を押し、次の節目まで残りが節目の間の25%以下のとき",
 };
 
 const ACHIEVEMENT_PAGE = "共通/実績";
@@ -115,7 +119,7 @@ function Front({ games }: { games: GameWiki[] }) {
         <b>ポケットアーケード攻略wiki</b>へようこそ！
       </p>
       <p>
-        このwikiは、スマホのブラウザで遊べるゲーム集「ポケットアーケード」に入っている3つのゲームの攻略情報をまとめた非公式wikiです。
+        このwikiは、スマホのブラウザで遊べるゲーム集「ポケットアーケード」に入っている{GAMES.length}つのゲームの攻略情報をまとめた非公式wikiです。
         <br />
         数字はゲームの中の表から自動で作っています。バランスが変わっても、このwikiの数字はいつも今の遊びと同じです。
       </p>
@@ -214,7 +218,7 @@ function Beginner() {
         <li>
           <L to="共通/ミッション">デイリーミッション</L>を全部終わらせて、全達成ボーナス（<Rewards list={DAILY_ALL_BONUS} />）をもらう
         </li>
-        <li>3つのゲームを1回ずつ遊ぶ（「2種類のゲームを遊ぶ」系のミッションが進む）</li>
+        <li>{GAMES.length}つのゲームを1回ずつ遊ぶ（「2種類のゲームを遊ぶ」系のミッションが進む）</li>
       </ol>
       <p>
         日付が切り替わるのは毎朝{RESET_HOUR}時です。<L to="共通/日付の切り替え" />も見てください。
