@@ -9,7 +9,8 @@ import { fmtMinSec } from "../../core/time";
 import { confetti } from "../../ui/fx";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
 import { go } from "../../ui/router";
-import { Btn, RewardRow } from "../../ui/widgets";
+import { Btn } from "../../ui/kit";
+import { RewardRow } from "../../ui/widgets";
 import { Board, goalProgress, goalsDone, type Goal, type StageDef } from "./engine";
 import { PZ } from "./items";
 import { STAGES, currentStage, infinite, maxLives, nextLifeMs, pz, syncLives, totalStars } from "./state";
@@ -59,7 +60,7 @@ function LivesBar() {
       ) : (
         <>
           <span class="hearts">❤️ {st.lives}/{max}</span>
-          {st.lives < max && <span class="muted small">次まで {fmtMinSec(nextLifeMs())}</span>}
+          {st.lives < max && <span class="text-muted text-xs">次まで {fmtMinSec(nextLifeMs())}</span>}
         </>
       )}
       <span class="pz-coin">
@@ -72,19 +73,19 @@ function LivesBar() {
 function openNoLives() {
   openModal(() => (
     <Sheet title="ライフがありません">
-      <p class="center">
+      <p class="text-center">
         次の回復まで <b>{fmtMinSec(nextLifeMs())}</b>
       </p>
-      <div class="col gap">
+      <div class="flex flex-col gap-2">
         {count("acct:drink") > 0 && (
-          <Btn kind="green" onClick={() => (pay([{ item: "acct:drink", n: 1 }]) && ((pz().lives = maxLives()), commit(), closeModal()))}>
+          <Btn tone="main" onClick={() => (pay([{ item: "acct:drink", n: 1 }]) && ((pz().lives = maxLives()), commit(), closeModal()))}>
             🥤 万能ドリンクで全回復（{count("acct:drink")}）
           </Btn>
         )}
-        <Btn kind="primary" onClick={() => pay([{ item: GEM, n: LIFE_REFILL_GEMS }]) && ((pz().lives = maxLives()), commit(), closeModal())}>
+        <Btn act="buyGem" tone={count("acct:drink") > 0 ? "soft" : "main"} onClick={() => pay([{ item: GEM, n: LIFE_REFILL_GEMS }]) && ((pz().lives = maxLives()), commit(), closeModal())}>
           💎{LIFE_REFILL_GEMS} で全回復
         </Btn>
-        <Btn kind="pink" onClick={() => (closeModal(), go({ name: "shop", section: GAME_SECTION }))}>
+        <Btn tone="ghost" onClick={() => (closeModal(), go({ name: "shop", section: GAME_SECTION }))}>
           💗 ショップでライフ無限を見る
         </Btn>
       </div>
@@ -139,10 +140,10 @@ function PreStage({ def, onStart }: { def: StageDef; onStart: (boosts: string[])
           );
         })}
       </div>
-      <Btn kind="green" onClick={() => onStart(sel)}>
+      <Btn tone="main" onClick={() => onStart(sel)}>
         スタート {infinite() ? "💗∞" : "❤️-1"}
       </Btn>
-      <div class="muted small center">クリアするとライフは戻ってくる</div>
+      <div class="text-muted text-xs text-center">クリアするとライフは戻ってくる</div>
     </Sheet>
   );
 }
@@ -268,18 +269,19 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
             ))}
           </div>
           {close && <div class="cont-hype">ここでやめるのはもったいない！</div>}
-          <div class="col gap">
+          <div class="flex flex-col gap-2">
             {count(PZ.moves5) > 0 ? (
-              <Btn kind="green" onClick={() => pay([{ item: PZ.moves5, n: 1 }]) && add5()}>
+              <Btn tone="main" onClick={() => pay([{ item: PZ.moves5, n: 1 }]) && add5()}>
                 ➕ +5手を使う（{count(PZ.moves5)}）
               </Btn>
             ) : (
-              <Btn kind="gold" onClick={() => pay([{ item: GEM, n: price }]) && add5()}>
+              <Btn act="buyGem" tone="main" onClick={() => pay([{ item: GEM, n: price }]) && add5()}>
                 💎{price} で +5手
               </Btn>
             )}
-            <button
-              class="link"
+            <Btn
+              act="cancel"
+              tone="ghost"
               onClick={() => {
                 closeModal();
                 ended.current = true;
@@ -287,7 +289,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
               }}
             >
               あきらめる（ライフを失う）
-            </button>
+            </Btn>
           </div>
         </Sheet>
       ),
@@ -370,7 +372,7 @@ function Play({ def, boosts, onEnd }: { def: StageDef; boosts: string[]; onEnd: 
         <button class="tool" onClick={useMoves}>
           ➕<small>{count(PZ.moves5) > 0 ? `×${count(PZ.moves5)}` : "💎40"}</small>
         </button>
-        <span class="muted small">💎{(s.inv[GEM] ?? 0).toLocaleString("ja-JP")}</span>
+        <span class="text-muted text-xs">💎{(s.inv[GEM] ?? 0).toLocaleString("ja-JP")}</span>
       </div>
     </div>
   );
@@ -398,18 +400,18 @@ function ResultView({ def, r, onNext, onMap, onRetry }: { def: StageDef; r: Resu
       )}
       <div class="res-score">スコア {r.score.toLocaleString("ja-JP")}</div>
       {r.win && <RewardRow rewards={r.rewards} size={30} />}
-      <div class="col gap">
+      <div class="flex w-full flex-col gap-2">
         {r.win && def.id < STAGES.length && (
-          <Btn kind="green" onClick={onNext}>
+          <Btn tone="main" onClick={onNext}>
             次のステージへ
           </Btn>
         )}
         {!r.win && (
-          <Btn kind="green" onClick={onRetry}>
+          <Btn tone="main" onClick={onRetry}>
             もう一度
           </Btn>
         )}
-        <Btn kind="ghost" onClick={onMap}>
+        <Btn act="cancel" tone="ghost" onClick={onMap}>
           マップへ
         </Btn>
       </div>
@@ -481,8 +483,8 @@ export function PuzzleScreen({ exit }: { exit: () => void }) {
         <div class="gs-top">
           <button class="back" onClick={() => openModal(() => (
             <Sheet title="やめますか？">
-              <p>途中でやめるとライフを1つ失います。</p>
-              <Btn kind="danger" onClick={() => (closeModal(), reportPlay("puzzle", { win: false, xp: 5 }), setMode({ k: "map" }))}>
+              <p class="mt-0">途中でやめるとライフを1つ失います。</p>
+              <Btn act="cancel" onClick={() => (closeModal(), reportPlay("puzzle", { win: false, xp: 5 }), setMode({ k: "map" }))}>
                 やめる
               </Btn>
             </Sheet>
@@ -520,7 +522,7 @@ export function PuzzleScreen({ exit }: { exit: () => void }) {
       <LivesBar />
       <StageMap onPick={start} />
       <div class="pz-cta">
-        <Btn kind="green" onClick={() => start(STAGES[currentStage() - 1])}>
+        <Btn tone="main" onClick={() => start(STAGES[currentStage() - 1])}>
           ステージ {currentStage()} をプレイ
         </Btn>
       </div>

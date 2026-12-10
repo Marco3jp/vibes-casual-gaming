@@ -6,6 +6,7 @@ import { badgeCounts, rollover, vip } from "../core/progress";
 import { gameById } from "../core/registry";
 import { claimMonthly, shopBadge } from "../core/shop";
 import { S, useSave } from "../core/store";
+import { dayKey } from "../core/time";
 import { acctXpNeed } from "../content/common";
 import { Catalog } from "./Catalog";
 import { Home } from "./Home";
@@ -20,7 +21,8 @@ import { current, go, useRoute, type Route } from "./router";
 import { Shop } from "./Shop";
 import { Toasts } from "./Toasts";
 import { DevPage, SaveDataPage, Settings } from "./Settings";
-import { Avatar, Badge, RollingNumber } from "./widgets";
+import { Badge, Dot } from "./kit";
+import { Avatar, RollingNumber } from "./widgets";
 
 const MENU: { route: Route; label: string; icon: string }[] = [
   { route: { name: "profile" }, label: "プロフィール", icon: "👤" },
@@ -32,15 +34,17 @@ const MENU: { route: Route; label: string; icon: string }[] = [
 
 function AccountMenu({ close }: { close: () => void }) {
   return (
-    <div class="acct-menu-back" onClick={close}>
-      <nav class="acct-menu" onClick={(e) => e.stopPropagation()}>
+    <div class="fixed inset-0 z-70 bg-black/40" onClick={close}>
+      <ul class="acct-menu menu absolute w-52 rounded-box bg-base-200 p-1.5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         {MENU.map((m) => (
-          <button onClick={() => (play("tap"), close(), go(m.route))}>
-            <span>{m.icon}</span>
-            {m.label}
-          </button>
+          <li>
+            <button class="gap-3 py-2.5 font-bold" onClick={() => (play("tap"), close(), go(m.route))}>
+              <span>{m.icon}</span>
+              {m.label}
+            </button>
+          </li>
         ))}
-      </nav>
+      </ul>
     </div>
   );
 }
@@ -52,28 +56,29 @@ function TopBar({ menu, setMenu }: { menu: boolean; setMenu: (v: boolean) => voi
   const heldYen = useHeld(YEN);
   const heldGem = useHeld(GEM);
   return (
-    <header class="topbar">
-      <button class={`tb-profile ${menu ? "on" : ""}`} onClick={() => (play("tap"), setMenu(!menu))}>
-        <Avatar name={s.acct.name} />
-        <div class="tb-lv">
-          <span>Lv{s.acct.level}</span>
-          <div class="tb-xp">
-            <div style={{ width: `${(s.acct.xp / need) * 100}%` }} />
-          </div>
-        </div>
+    <header class="topbar sticky top-0 z-50 flex items-center gap-2 border-b border-line bg-base-100/90 px-3 py-2 backdrop-blur">
+      <button aria-label="メニュー" class={`flex items-center gap-2 rounded-full p-0.5 pr-2 ${menu ? "bg-base-content/10" : ""}`} onClick={() => (play("tap"), setMenu(!menu))}>
+        <Avatar name={s.acct.name} size={32} />
+        <span class="flex flex-col gap-1 text-xs font-bold">
+          Lv{s.acct.level}
+          <span class="block h-1 w-10 overflow-hidden rounded-full bg-(--ui-bar-track)">
+            <span class="block h-full bg-(--ui-bar)" style={{ width: `${(s.acct.xp / need) * 100}%` }} />
+          </span>
+        </span>
       </button>
-      <button class="vip-chip" onClick={openVip}>
+      <button class="relative rounded-selector border border-yen/60 px-1.5 text-[11px] leading-5 font-black text-yen" onClick={openVip}>
         VIP{vip()}
+        <Dot on={vip() > 0 && s.vipGiftDay !== dayKey()} class="-top-1 -right-1" />
       </button>
-      <div class="tb-spacer" />
-      <button class="pill pill-yen" data-fly={YEN} onClick={() => go({ name: "shop" })}>
-        <span class="pill-icon">💴</span>
+      <div class="flex-1" />
+      <button class="flex items-center gap-1 font-bold text-yen tabular-nums" data-fly={YEN} onClick={() => go({ name: "shop" })}>
+        <span class="text-base">💴</span>
         <RollingNumber value={(s.inv[YEN] ?? 0) - heldYen} prefix="¥" />
       </button>
-      <button class="pill pill-gem" data-fly={GEM} onClick={() => go({ name: "shop", section: "ジェム" })}>
-        <span class="pill-icon">💎</span>
+      <button class="ml-2 flex items-center gap-1 font-bold tabular-nums" data-fly={GEM} onClick={() => go({ name: "shop", section: "ジェム" })}>
+        <span class="text-base">💎</span>
         <RollingNumber value={(s.inv[GEM] ?? 0) - heldGem} />
-        <span class="pill-plus">+</span>
+        <span class="ml-0.5 grid size-4.5 place-items-center rounded-full bg-primary text-sm leading-none font-black text-primary-content">+</span>
       </button>
     </header>
   );
@@ -90,14 +95,17 @@ const TABS: { route: Route; label: string; icon: string; badge: () => number; fl
 function BottomNav({ route }: { route: Route }) {
   useSave();
   return (
-    <nav class="bottomnav">
-      {TABS.map((t) => (
-        <button class={`tab ${route.name === t.route.name ? "on" : ""}`} data-fly={t.fly} onClick={() => (play("tap"), go(t.route))}>
-          <span class="tab-icon">{t.icon}</span>
-          <span class="tab-label">{t.label}</span>
-          <Badge n={t.badge()} />
-        </button>
-      ))}
+    <nav class="dock dock-sm border-t border-line">
+      {TABS.map((t) => {
+        const on = route.name === t.route.name;
+        return (
+          <button class={`relative ${on ? "dock-active" : "opacity-60"}`} data-fly={t.fly} onClick={() => (play("tap"), go(t.route))}>
+            <span class="text-xl leading-none">{t.icon}</span>
+            <span class="dock-label">{t.label}</span>
+            <Badge n={t.badge()} class="top-0 right-1/4" />
+          </button>
+        );
+      })}
     </nav>
   );
 }
@@ -158,7 +166,7 @@ export function App() {
     const g = gameById(route.id);
     if (g) {
       return (
-        <div class="app in-game">
+        <div class="app in-game bg-base-100 text-base-content" data-theme={g.theme}>
           <g.Screen exit={() => go({ name: "home" })} />
           <ModalHost />
           <Toasts />

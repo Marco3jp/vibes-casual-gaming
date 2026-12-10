@@ -7,7 +7,8 @@ import { reportPlay, startOffer, track, trackMax } from "../../core/progress";
 import { commit, useSave, useTick } from "../../core/store";
 import { weekKey } from "../../core/time";
 import { Sheet, closeModal, openModal } from "../../ui/modal";
-import { Badge, Btn, RewardRow } from "../../ui/widgets";
+import { Btn, Section, Tabs } from "../../ui/kit";
+import { RewardRow } from "../../ui/widgets";
 import { confetti } from "../../ui/fx";
 import { simulate, type BattleResult } from "./battle";
 import { BattleView } from "./BattleView";
@@ -56,17 +57,17 @@ function TeamEdit({ el }: { el?: StageDef["element"] }) {
   const list = Object.values(st.heroes).sort((a, b) => powerOfOwned(b) - powerOfOwned(a));
   return (
     <Sheet title={`パーティ編成（${st.team.length}/5）`}>
-      <div class="row gap">
-        <Btn kind="primary" small onClick={() => ((st.team = autoTeam()), commit())}>
+      <div class="flex items-center gap-2.5">
+        <Btn small onClick={() => ((st.team = autoTeam()), commit())}>
           おまかせ（戦力順）
         </Btn>
         {el && (
-          <Btn kind="gold" small onClick={() => ((st.team = autoTeam(el)), commit())}>
+          <Btn small onClick={() => ((st.team = autoTeam(el)), commit())}>
             おまかせ（{ELEMENT_INFO[el].icon}に有利）
           </Btn>
         )}
       </div>
-      <div class="muted small">先頭の2人は狙われやすい。タンクを前に置こう。戦力 {teamPower().toLocaleString("ja-JP")}</div>
+      <div class="text-muted text-xs">先頭の2人は狙われやすい。タンクを前に置こう。戦力 {teamPower().toLocaleString("ja-JP")}</div>
       <div class="hero-grid">
         {list.map((o) => (
           <HeroCard h={hero(o.id)} lv={o.lv} dupes={o.dupes} size={52} sel={st.team.includes(o.id)} onClick={() => toggle(o.id)} animate={false} />
@@ -115,7 +116,7 @@ function PreBattle({ stage, onFight }: { stage: StageDef; onFight: () => void })
       <AdvantageTip el={stage.element} />
       <div class={`pb-power ${ratio >= 1.1 ? "ok" : ratio >= 0.9 ? "close" : "low"}`}>
         推奨戦力 {stage.power.toLocaleString("ja-JP")} ／ あなた <b>{power.toLocaleString("ja-JP")}</b>
-        {ratio < 0.9 && <div class="small">戦力不足。レベル上げか、有利な属性で挑もう</div>}
+        {ratio < 0.9 && <div class="text-xs">戦力不足。レベル上げか、有利な属性で挑もう</div>}
       </div>
       <div class="pb-team" onClick={() => openModal(() => <TeamEdit el={stage.element} />)}>
         {st.team.map((id) => (
@@ -126,9 +127,9 @@ function PreBattle({ stage, onFight }: { stage: StageDef; onFight: () => void })
         ))}
         <span class="pbt-edit">編成 ›</span>
       </div>
-      <div class="muted small">クリア報酬</div>
+      <div class="text-muted text-xs">クリア報酬</div>
       <RewardRow rewards={stage.rewards} size={22} />
-      <Btn kind="green" disabled={st.team.length === 0} onClick={onFight}>
+      <Btn tone="main" disabled={st.team.length === 0} onClick={onFight}>
         戦う
       </Btn>
     </Sheet>
@@ -236,88 +237,86 @@ function Adventure({ speed, setSpeed, onGrow }: { speed: number; setSpeed: (n: n
       ) : (
         <div class="ar-empty">
           <p>パーティにキャラを入れると冒険が始まる</p>
-          <Btn kind="primary" small onClick={() => openModal(() => <TeamEdit />)}>
+          <Btn tone="main" small onClick={() => openModal(() => <TeamEdit />)}>
             編成する
           </Btn>
         </div>
       )}
-      {wall ? (
-        <div class={`wall-card ${ratio >= 0.9 ? "close" : ""}`}>
-          <div class="wc-head">
-            ⛔ {label(wall)} で足止め中
-            {ratio >= 0.9 && <span class="wc-close">あと少し！</span>}
-          </div>
-          <div class={`pb-power ${ratio >= 1.1 ? "ok" : ratio >= 0.9 ? "close" : "low"}`}>
-            推奨戦力 {wall.power.toLocaleString("ja-JP")} ／ あなた <b>{teamPower().toLocaleString("ja-JP")}</b>
-          </div>
-          <AdvantageTip el={wall.element} />
-          <div class="wc-actions">
-            <Btn kind="green" small onClick={() => start(true)}>
-              ⚔️ 挑む
-            </Btn>
-            <Btn kind="gold" small onClick={() => openModal(() => <TeamEdit el={wall.element} />)}>
-              {ELEMENT_INFO[strongAgainst(wall.element)[0]].icon} 有利な編成
-            </Btn>
-            <Btn kind="primary" small onClick={onGrow}>
-              🃏 育てる
-            </Btn>
-          </div>
-          <div class="muted small">{label(farm)} をファームして稼ぎ中。戦力が上がると自動で挑み直す</div>
+      <Section class="mt-4" title={`第${shown.chapter}章 ${CHAPTERS[shown.chapter - 1].name}`} aside={`章クリアで 💎${CHAPTER_CLEAR_GEMS}`}>
+        <div class="ch-pips">
+          {chStages.map((x) => {
+            const stars = st.cleared[x.id] ?? 0;
+            const cls = stars ? "done" : x.id === next?.id ? (wall ? "stuck" : "now") : "";
+            return (
+              <div class={`ch-pip ${cls} ${x.boss ? "boss" : ""}`}>
+                <span>{x.boss ? "👑" : x.index}</span>
+                <small>{stars ? "★".repeat(stars) : cls === "stuck" ? "⛔" : cls === "now" ? "⚔️" : ""}</small>
+              </div>
+            );
+          })}
         </div>
-      ) : (
-        <div class="next-card">
-          {next ? (
-            <>
-              <span>
-                次は <b>{label(next)}</b> {next.boss && "👑"}
-              </span>
-              <span class="muted small">推奨 {next.power.toLocaleString("ja-JP")}</span>
-            </>
-          ) : (
-            <b>🏆 全ステージ制覇！ {label(farm)} をファーム中</b>
-          )}
-        </div>
-      )}
-      <button class={`idle-card ${idle.hours >= 1 ? "ready" : ""}`} onClick={claimIdle}>
-        <span class="idle-chest">🧰</span>
-        <div>
-          <b>ファーム報酬</b>
-          <div class="muted small">
-            {label(farm)} を {idle.hours.toFixed(1)}時間 / 最大{idleCapH()}時間
-          </div>
-          <RewardRow rewards={idle.rewards.slice(0, 4)} size={18} />
-        </div>
-        <span class="idle-get">受け取る</span>
-      </button>
-      <div class="farm-rate">
-        <span class="muted small">1時間あたり</span>
-        <RewardRow rewards={farm.rewards.map((r) => ({ item: r.item, n: r.n * FARM_PER_HOUR }))} size={16} />
-        <Btn
-          kind="ghost"
-          small
-          disabled={count(RP.sweep) === 0}
-          onClick={() => pay([{ item: RP.sweep, n: 1 }]) && farmNow(SWEEP_FARM_MIN / 60, "掃討")}
-        >
-          🧹 掃討 {count(RP.sweep)}
-        </Btn>
-      </div>
-      <TeamBar onEdit={() => openModal(() => <TeamEdit el={next?.element} />)} />
-      <div class="chapter-head" style={{ "--hue": ELEMENT_INFO[CHAPTERS[shown.chapter - 1].element].hue }}>
-        第{shown.chapter}章 {CHAPTERS[shown.chapter - 1].name}
-        <small>章クリアで 💎{CHAPTER_CLEAR_GEMS}</small>
-      </div>
-      <div class="ch-pips">
-        {chStages.map((x) => {
-          const stars = st.cleared[x.id] ?? 0;
-          const cls = stars ? "done" : x.id === next?.id ? (wall ? "stuck" : "now") : "";
-          return (
-            <div class={`ch-pip ${cls} ${x.boss ? "boss" : ""}`}>
-              <span>{x.boss ? "👑" : x.index}</span>
-              <small>{stars ? "★".repeat(stars) : cls === "stuck" ? "⛔" : cls === "now" ? "⚔️" : ""}</small>
+        {wall ? (
+          <div class={`wall-card ${ratio >= 0.9 ? "close" : ""}`}>
+            <div class="flex items-center gap-2 font-black">
+              ⛔ {label(wall)} で足止め中
+              {ratio >= 0.9 && <span class="wc-close">あと少し！</span>}
             </div>
-          );
-        })}
-      </div>
+            <div class={`pb-power ${ratio >= 1.1 ? "ok" : ratio >= 0.9 ? "close" : "low"}`}>
+              推奨戦力 {wall.power.toLocaleString("ja-JP")} ／ あなた <b>{teamPower().toLocaleString("ja-JP")}</b>
+            </div>
+            <AdvantageTip el={wall.element} />
+            <div class="grid grid-cols-3 gap-1.5">
+              <Btn tone="main" small block onClick={() => start(true)}>
+                ⚔️ 挑む
+              </Btn>
+              <Btn small block onClick={() => openModal(() => <TeamEdit el={wall.element} />)}>
+                {ELEMENT_INFO[strongAgainst(wall.element)[0]].icon} 有利な編成
+              </Btn>
+              <Btn small block onClick={onGrow}>
+                🃏 育てる
+              </Btn>
+            </div>
+            <div class="text-xs text-muted">{label(farm)} をファームして稼ぎ中。戦力が上がると自動で挑み直す</div>
+          </div>
+        ) : (
+          <div class="mt-3 flex items-baseline justify-between text-sm">
+            {next ? (
+              <>
+                <span>
+                  次は <b>{label(next)}</b> {next.boss && "👑"}
+                </span>
+                <span class="text-muted tabular-nums">推奨 {next.power.toLocaleString("ja-JP")}</span>
+              </>
+            ) : (
+              <b>🏆 全ステージ制覇！ {label(farm)} をファーム中</b>
+            )}
+          </div>
+        )}
+        <TeamBar onEdit={() => openModal(() => <TeamEdit el={next?.element} />)} />
+      </Section>
+
+      <Section title="ファーム報酬" aside={`${label(farm)}・${idle.hours.toFixed(1)}/${idleCapH()}時間`}>
+        <div class="flex items-center gap-3">
+          <span class={`idle-chest ${idle.hours >= 1 ? "ready" : ""}`}>🧰</span>
+          <RewardRow rewards={idle.rewards.slice(0, 4)} size={20} />
+          <Btn small tone={idle.hours >= 1 && !wall ? "main" : "soft"} class="ml-auto" onClick={claimIdle}>
+            受け取る
+          </Btn>
+        </div>
+        <div class="mt-2 flex items-center gap-2 text-xs text-muted">
+          <span class="flex-none">1時間あたり</span>
+          <RewardRow rewards={farm.rewards.map((r) => ({ item: r.item, n: r.n * FARM_PER_HOUR }))} size={16} />
+          <Btn
+            tone="ghost"
+            small
+            class="ml-auto"
+            disabled={count(RP.sweep) === 0}
+            onClick={() => pay([{ item: RP.sweep, n: 1 }]) && farmNow(SWEEP_FARM_MIN / 60, "掃討")}
+          >
+            🧹 掃討 {count(RP.sweep)}
+          </Btn>
+        </div>
+      </Section>
     </div>
   );
 }
@@ -327,7 +326,7 @@ function Dungeon({ onBattle }: { onBattle: (s: StageDef, dungeon: string) => voi
   const st = rpg();
   return (
     <div class="dungeon">
-      <p class="muted small">各ダンジョンは1日3回まで。勝つと育成の素材がまとめて手に入る</p>
+      <p class="text-muted text-xs">各ダンジョンは1日3回まで。勝つと育成の素材がまとめて手に入る</p>
       {DUNGEONS.map((d, k) => {
         const used = dungeonUsed(d.id);
         return (
@@ -372,7 +371,7 @@ function Exchange() {
     <div class="exchange">
       <div class="ex-head">
         ✨ 星屑 <b>{count(RP.dust).toLocaleString("ja-JP")}</b>
-        <span class="muted small">完凸したキャラが重なると手に入る。毎週リセット</span>
+        <span class="text-muted text-xs">完凸したキャラが重なると手に入る。毎週リセット</span>
       </div>
       {DUST_SHOP.map((x) => {
         const n = st.dust.bought[x.id] ?? 0;
@@ -389,7 +388,6 @@ function Exchange() {
             </div>
             <Btn
               small
-              kind="primary"
               class="ex-buy"
               disabled={n >= x.limit}
               onClick={() => {
@@ -406,7 +404,7 @@ function Exchange() {
       })}
       {count(RP.ssr) > 0 && (
         <Btn
-          kind="gold"
+          tone="main"
           onClick={() => {
             const r = useSsrTicket();
             if (r) {
@@ -414,10 +412,10 @@ function Exchange() {
               confetti(200);
               openModal(() => (
                 <Sheet title="★5 召喚！">
-                  <div class="center">
+                  <div class="text-center">
                     <Emblem spec={heroSpec(r.hero)} size={200} />
                     <div class="sc-name">{r.hero.name}</div>
-                    <div class="muted">{r.kind === "new" ? "NEW!" : r.kind === "dupe" ? "凸+1" : `星屑+${r.dust}`}</div>
+                    <div class="text-muted">{r.kind === "new" ? "NEW!" : r.kind === "dupe" ? "凸+1" : `星屑+${r.dust}`}</div>
                   </div>
                 </Sheet>
               ));
@@ -465,20 +463,20 @@ function Result({ b, onClose, onRetry }: { b: BattleState; onClose: () => void; 
               </span>
             ))}
           </div>
-          <div class="muted small">★3：だれも倒れずに勝つ</div>
+          <div class="text-muted text-xs">★3：だれも倒れずに勝つ</div>
           <RewardRow rewards={b.stage.rewards} size={28} />
         </>
       ) : (
         <div class="lose-tips">
           <p>💡 敵は {ELEMENT_INFO[b.stage.element].icon}{ELEMENT_INFO[b.stage.element].name}属性。{strongAgainst(b.stage.element).map((e) => ELEMENT_INFO[e].icon + ELEMENT_INFO[e].name).join("・")}属性のキャラで弱点を突こう</p>
           <p>💡 キャラのレベル上げ・限界突破で戦力アップ（推奨 {b.stage.power.toLocaleString("ja-JP")}／今 {teamPower().toLocaleString("ja-JP")}）</p>
-          <p class="muted small">負けたときは回数を使わない</p>
+          <p class="text-muted text-xs">負けたときは回数を使わない</p>
         </div>
       )}
-      <Btn kind="green" onClick={onRetry}>
+      <Btn tone="main" onClick={onRetry}>
         {b.result.win ? "もう一度" : "再挑戦"}
       </Btn>
-      <Btn kind="ghost" onClick={onClose}>
+      <Btn act="cancel" tone="ghost" onClick={onClose}>
         もどる
       </Btn>
     </div>
@@ -549,26 +547,21 @@ export function RpgScreen({ exit }: { exit: () => void }) {
         </span>
         <span>💎{(s.inv[GEM] ?? 0).toLocaleString("ja-JP")}</span>
         <span>🎟️{count(RP.pticket)}</span>
+        <span>🎫{count(RP.ticket)}</span>
         <span>✨{count(RP.dust)}</span>
       </div>
-      <div class="rpg-tabs">
-        {(
-          [
-            ["adventure", "冒険", "🗺️"],
-            ["heroes", "キャラ", "🃏"],
-            ["summon", "召喚", "🔮"],
-            ["dungeon", "ダンジョン", "🏰"],
-            ["exchange", "交換所", "✨"],
-          ] as [Tab, string, string][]
-        ).map(([k, l, ic]) => (
-          <button class={tab === k ? "on" : ""} onClick={() => setTab(k)}>
-            <span>{ic}</span>
-            {l}
-            {k === "heroes" && <Badge n={st.fresh.length} />}
-            {k === "adventure" && idlePreview().hours >= 4 && <Badge n={1} />}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        class="mb-3"
+        value={tab}
+        onChange={setTab}
+        items={[
+          { id: "adventure", label: "冒険", badge: idlePreview().hours >= 4 ? 1 : 0 },
+          { id: "heroes", label: "キャラ", badge: st.fresh.length },
+          { id: "summon", label: "召喚" },
+          { id: "dungeon", label: "ダンジョン" },
+          { id: "exchange", label: "交換所" },
+        ]}
+      />
       {tab === "adventure" && <Adventure speed={speed} setSpeed={setSpeed} onGrow={() => setTab("heroes")} />}
       {tab === "heroes" && <Heroes onOpen={(id, ids) => (seeHero(id), setHeroPage({ id, ids }), scrollTo(0, 0))} />}
       {tab === "summon" && <Summon />}

@@ -14,6 +14,7 @@ registerGame({
   genre: "ミドル",
   icon: "🔺",
   hue: 185,
+  theme: "neon",
   items: SURVIVOR_ITEMS,
   missions,
   achievements,

@@ -1,9 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { Icon } from "../art/Art";
 import { play, vibrate } from "../core/audio";
-import { DAILY_ALL_BONUS, LOGIN_BONUS, ROULETTE, VIP_THRESHOLDS, WEEKLY_ALL_BONUS, vipLevel, vipPerkLines } from "../content/common";
-
-const yenIn = (rs: Reward[]) => rs.filter((r) => r.item === YEN).reduce((a, r) => a + r.n, 0);
+import { DAILY_ALL_BONUS, LOGIN_BONUS, ROULETTE, VIP_THRESHOLDS, WELCOME_GIFT, WEEKLY_ALL_BONUS, vipLevel, vipPerkLines } from "../content/common";
 import { count, grant, rewardLabel, sfx } from "../core/economy";
 import { GEM, YEN, fmtNum, fmtYen, item, type Reward } from "../core/items";
 import { claimLogin, claimVipGift, freeSpinsLeft, giveRoulette, spinRoulette, vip } from "../core/progress";
@@ -14,7 +12,12 @@ import { fly, hold, release } from "./flight";
 import { confetti, moneyRain } from "./fx";
 import { Sheet, closeModal, openModal } from "./modal";
 import { current, go } from "./router";
-import { Btn, Countdown, Ratio, RewardRow } from "./widgets";
+import { Btn, List, Row } from "./kit";
+import { Countdown, Ratio, RewardRow } from "./widgets";
+
+const yenIn = (rs: Reward[]) => rs.filter((r) => r.item === YEN).reduce((a, r) => a + r.n, 0);
+const gemIn = (rs: Reward[]) => rs.filter((r) => r.item === GEM).reduce((a, r) => a + r.n, 0);
+const JACKPOT_YEN = yenIn(ROULETTE.find((x) => x.jackpot)?.rewards ?? []);
 
 export function showRewards(rewards: Reward[], title: string, sub?: string, purchase = false) {
   const yen = rewards.find((r) => r.item === YEN);
@@ -119,19 +122,19 @@ export function showLevelUp(level: number, rewards: Reward[]) {
 function ProductBig({ p, onBought }: { p: Product; onBought: () => void }) {
   const until = offerActive(p);
   return (
-    <div class="product-big" style={{ "--hue": p.hue }}>
+    <div class="relative flex flex-col gap-3 rounded-box bg-surface p-4 pt-8">
       {p.tag && <div class="ribbon">{p.tag}</div>}
-      <div class="pb-head">
+      <Ratio ratio={p.ratio} />
+      <div class="flex items-center gap-3">
         <Icon icon={p.icon} size={52} />
-        <div>
-          <div class="pb-name">{p.name}</div>
-          {p.desc && <div class="pb-desc">{p.desc}</div>}
+        <div class="min-w-0">
+          <div class="text-lg font-black">{p.name}</div>
+          {p.desc && <div class="text-sm text-muted">{p.desc}</div>}
         </div>
-        <Ratio ratio={p.ratio} />
       </div>
-      <RewardRow rewards={[...p.contents, ...(firstBonusAvailable(p) ? p.firstBonus! : [])]} size={30} />
+      <RewardRow rewards={[...p.contents, ...(firstBonusAvailable(p) ? p.firstBonus! : [])]} size={28} />
       {until && <Countdown until={until} />}
-      <Btn kind="gold" onClick={() => buy(p.id) && onBought()}>
+      <Btn act="buyYen" tone="main" onClick={() => buy(p.id) && onBought()}>
         {p.price === 0 ? "無料で受け取る" : `${fmtYen(p.price)} で購入`}
       </Btn>
     </div>
@@ -143,11 +146,11 @@ export function showOffer(id: string) {
   if (!p || !offerActive(p) || remaining(p) <= 0) return;
   play("levelup");
   const mid = openModal(() => (
-    <Sheet title={<span class="offer-title">⚡ あなただけの特別オファー ⚡</span>} class="offer-sheet" onClose={() => closeModal(mid)}>
+    <Sheet title={<span class="offer-title">⚡ あなただけの特別オファー ⚡</span>} onClose={() => closeModal(mid)}>
       <ProductBig p={p} onBought={() => closeModal(mid)} />
-      <button class="link" onClick={() => closeModal(mid)}>
+      <Btn act="cancel" tone="ghost" class="mt-2" onClick={() => closeModal(mid)}>
         今はいい
-      </button>
+      </Btn>
     </Sheet>
   ));
 }
@@ -163,30 +166,30 @@ function ConfirmBuy({ p, close }: { p: Product; close: () => void }) {
   const contents = [...p.contents, ...(firstBonusAvailable(p) ? p.firstBonus! : [])];
   return (
     <Sheet title="購入の確認" onClose={close}>
-      <div class="confirm-product" style={{ "--hue": p.hue }}>
+      <div class="relative flex flex-col items-center gap-1 pb-2 text-center">
         <Icon icon={p.icon} size={56} />
-        <div class="pb-name">{p.name}</div>
-        {p.desc && <div class="pb-desc">{p.desc}</div>}
+        <div class="text-lg font-black">{p.name}</div>
+        {p.desc && <div class="text-sm text-muted">{p.desc}</div>}
         <Ratio ratio={p.ratio} />
       </div>
       {contents.length > 0 && (
-        <ul class="contents-list">
+        <List class="mb-3">
           {contents.map((r) => (
-            <li key={r.item}>
-              <Icon icon={item(r.item).icon} size={22} /> {rewardLabel(r)}
-            </li>
+            <Row class="py-1.5 text-sm" icon={<Icon icon={item(r.item).icon} size={22} />}>
+              {rewardLabel(r)}
+            </Row>
           ))}
-        </ul>
+        </List>
       )}
-      <div class="wallet-calc">
-        <div>
-          ウォレット残高 <b>{fmtYen(wallet)}</b>
-        </div>
-        <div>
-          購入後 <b class={wallet < p.price ? "neg" : ""}>{fmtYen(wallet - p.price)}</b>
-        </div>
+      <div class="mb-3 flex justify-between text-sm tabular-nums">
+        <span>
+          ウォレット残高 <b class="text-yen">{fmtYen(wallet)}</b>
+        </span>
+        <span>
+          購入後 <b class={wallet < p.price ? "text-bad" : "text-yen"}>{fmtYen(wallet - p.price)}</b>
+        </span>
       </div>
-      <Btn kind="gold" onClick={() => buy(p.id) && close()}>
+      <Btn act={p.price === 0 ? "confirm" : "buyYen"} tone="main" onClick={() => buy(p.id) && close()}>
         {p.price === 0 ? "受け取る" : `${fmtYen(p.price)} で購入する`}
       </Btn>
     </Sheet>
@@ -200,11 +203,11 @@ export function showShortage(itemId: string, need: number) {
     const d = item(itemId);
     openModal(() => (
       <Sheet title={`${d.name}が足りません`}>
-        <p class="center">
+        <p class="mt-0 text-center text-lg font-bold">
           <Icon icon={d.icon} size={28} /> あと ×{fmtNum(need)}
         </p>
-        {itemId === GEM && <p class="center muted">ジェムはミッション・ログインボーナス・ルーレットで手に入ります</p>}
-        <Btn kind="ghost" onClick={() => closeModal()}>
+        {itemId === GEM && <p class="text-center text-sm text-muted">ジェムはミッション・ログインボーナス・ルーレットで手に入ります</p>}
+        <Btn act="cancel" onClick={() => closeModal()}>
           とじる
         </Btn>
       </Sheet>
@@ -215,20 +218,20 @@ export function showShortage(itemId: string, need: number) {
     const packs = PRODUCTS.filter((p) => p.kind === "gems").slice(0, 4);
     const id = openModal(() => (
       <Sheet title="ジェムが足りません" onClose={() => closeModal(id)}>
-        <p class="center">
+        <p class="mt-0 text-center text-lg">
           あと <b>💎{fmtNum(need)}</b> 必要です
         </p>
-        <div class="gem-quick">
+        <div class="mb-3 grid grid-cols-2 gap-2">
           {packs.map((p) => (
-            <button class="gem-pack" onClick={() => buy(p.id) && closeModal(id)}>
-              {firstBonusAvailable(p) && <span class="first2x">初回2倍</span>}
+            <button class="relative flex flex-col items-center gap-1 rounded-box bg-surface px-2 pt-6 pb-3" onClick={() => buy(p.id) && closeModal(id)}>
+              {firstBonusAvailable(p) && <span class="ribbon">初回2倍</span>}
               <Icon icon="💎" size={30} />
-              <b>{p.name}</b>
-              <span class="price">{fmtYen(p.price)}</span>
+              <b class="text-sm">{p.name}</b>
+              <span class="btn btn-buy-yen btn-soft btn-sm btn-block pointer-events-none">{fmtYen(p.price)}</span>
             </button>
           ))}
         </div>
-        <Btn kind="ghost" onClick={() => (closeModal(), go({ name: "shop", section: "ジェム" }))}>
+        <Btn act="cancel" tone="ghost" onClick={() => (closeModal(), go({ name: "shop", section: "ジェム" }))}>
           ショップを見る
         </Btn>
       </Sheet>
@@ -238,17 +241,15 @@ export function showShortage(itemId: string, need: number) {
   if (itemId === YEN) {
     openModal(() => (
       <Sheet title="ウォレット残高が足りません">
-        <p class="center">
-          あと <b class="yen">{fmtYen(need)}</b> 必要です
+        <p class="mt-0 text-center text-lg">
+          あと <b class="text-yen">{fmtYen(need)}</b> 必要です
         </p>
-        <p class="center muted">デイリー全達成で {fmtYen(yenIn(DAILY_ALL_BONUS))}、ウィークリー全達成で {fmtYen(yenIn(WEEKLY_ALL_BONUS))}、ログイン7日目で {fmtYen(yenIn(LOGIN_BONUS[6]))}。ルーレットのジャックポットは ¥1,000！</p>
-        <div class="row gap">
-          <Btn kind="primary" onClick={() => (closeModal(), go({ name: "missions" }))}>
+        <p class="text-center text-sm text-muted">デイリー全達成で {fmtYen(yenIn(DAILY_ALL_BONUS))}、ウィークリー全達成で {fmtYen(yenIn(WEEKLY_ALL_BONUS))}、ログイン7日目で {fmtYen(yenIn(LOGIN_BONUS[6]))}。ルーレットのジャックポットは {fmtYen(JACKPOT_YEN)}！</p>
+        <div class="grid grid-cols-2 gap-2">
+          <Btn tone="main" onClick={() => (closeModal(), go({ name: "missions" }))}>
             ミッションへ
           </Btn>
-          <Btn kind="green" onClick={() => (closeModal(), openRoulette())}>
-            ルーレット
-          </Btn>
+          <Btn onClick={() => (closeModal(), openRoulette())}>ルーレット</Btn>
         </div>
       </Sheet>
     ));
@@ -258,7 +259,7 @@ export function showShortage(itemId: string, need: number) {
   const related = PRODUCTS.filter((p) => p.kind !== "offer" && p.contents.some((r) => r.item === itemId)).slice(0, 2);
   const id = openModal(() => (
     <Sheet title={`${d.name}が足りません`} onClose={() => closeModal(id)}>
-      <p class="center">
+      <p class="mt-0 text-center text-lg font-bold">
         <Icon icon={d.icon} size={28} /> あと ×{fmtNum(need)}
       </p>
       {related.map((p) => (
@@ -289,11 +290,11 @@ export function openLogin() {
           })}
         </div>
         {pending ? (
-          <Btn kind="gold" onClick={() => (closeModal(), claimLogin())}>
+          <Btn tone="main" onClick={() => (closeModal(), claimLogin())}>
             受け取る
           </Btn>
         ) : (
-          <p class="center muted">明日もログインしてね。7日目は {fmtYen(yenIn(LOGIN_BONUS[6]))}！</p>
+          <p class="mb-0 text-center text-sm text-muted">明日もログインしてね。7日目は {fmtYen(yenIn(LOGIN_BONUS[6]))}！</p>
         )}
       </Sheet>
     ),
@@ -344,8 +345,8 @@ function Wheel() {
           ))}
         </div>
       </div>
-      <p class="center muted">ジャックポットは ¥1,000！</p>
-      <Btn kind="gold" disabled={spinning} onClick={spin}>
+      <p class="text-center text-sm text-muted">ジャックポットは {fmtYen(JACKPOT_YEN)}！</p>
+      <Btn tone="main" disabled={spinning} onClick={spin}>
         {free > 0 ? `無料でまわす（残り${free}回）` : `🍀 ラッキーコインでまわす（${count("acct:lucky")}枚）`}
       </Btn>
     </Sheet>
@@ -362,34 +363,32 @@ function VipSheet() {
   const next = VIP_THRESHOLDS[lv + 1];
   return (
     <Sheet title={`👑 VIP${lv}`}>
-      <div class="vip-head">
-        <div>
-          累計購入額 <b>{fmtYen(s.spent)}</b>
-        </div>
-        {next !== undefined && (
-          <div class="muted">
-            VIP{lv + 1} まであと {fmtYen(next - s.spent)}
-          </div>
-        )}
+      <div class="mb-3 flex items-baseline justify-between text-sm">
+        <span>
+          累計購入額 <b class="text-yen">{fmtYen(s.spent)}</b>
+        </span>
+        {next !== undefined && <span class="text-muted">VIP{lv + 1} まであと {fmtYen(next - s.spent)}</span>}
       </div>
       {lv > 0 && (
-        <Btn kind="gold" disabled={s.vipGiftDay === dayKey()} onClick={claimVipGift}>
+        <Btn tone="main" class="mb-3" disabled={s.vipGiftDay === dayKey()} onClick={claimVipGift}>
           {s.vipGiftDay === dayKey() ? "今日のギフトは受け取り済み" : "VIPデイリーギフトを受け取る"}
         </Btn>
       )}
-      <div class="vip-table">
+      <List>
         {VIP_THRESHOLDS.map((t, i) => (
-          <div class={`vip-row ${i === lv ? "cur" : i < lv ? "done" : ""}`}>
-            <div class="vip-lv">VIP{i}</div>
-            <div class="vip-th">{fmtYen(t)}〜</div>
-            <ul>
+          <Row
+            class={i === lv ? "rounded-field bg-base-content/8 px-2" : i < lv ? "opacity-50" : ""}
+            icon={<span class={`text-sm font-black ${i === lv ? "text-yen" : ""}`}>VIP{i}</span>}
+          >
+            <div class="text-xs text-muted tabular-nums">{fmtYen(t)}〜</div>
+            <ul class="m-0 list-none p-0 text-sm">
               {vipPerkLines(i).map((l) => (
                 <li>{l}</li>
               ))}
             </ul>
-          </div>
+          </Row>
         ))}
-      </div>
+      </List>
     </Sheet>
   );
 }
@@ -402,17 +401,19 @@ export function openVip() {
 export function welcome() {
   openModal(
     () => (
-      <Sheet title="ようこそ！ポケットアーケードへ" class="welcome" closable={false}>
-        <p>3つのゲームを遊んでアカウントを育てよう。ミッション・ログインボーナス・ルーレットで、ショップで使える<b class="yen">ウォレット残高</b>が貯まります。</p>
-        <p class="center big-yen">はじめましてギフト ¥1,000</p>
-        <p class="center">＋ 💎1,600（アルカナの初回10連ぶん）</p>
+      <Sheet title="ようこそ！ポケットアーケードへ" closable={false}>
+        <p class="mt-0">
+          3つのゲームを遊んでアカウントを育てよう。ミッション・ログインボーナス・ルーレットで、ショップで使える<b class="text-yen">ウォレット残高</b>が貯まります。
+        </p>
+        <p class="text-center text-2xl font-black text-yen">はじめましてギフト {fmtYen(yenIn(WELCOME_GIFT))}</p>
+        <p class="text-center">＋ 💎{fmtNum(gemIn(WELCOME_GIFT))}（アルカナの初回10連ぶん）</p>
         <Btn
-          kind="gold"
+          tone="main"
           onClick={() => {
             const s = S();
             s.tutorialDone = true;
             closeModal();
-            grant([{ item: YEN, n: 1000 }, { item: GEM, n: 1600 }], { title: "はじめましてギフト", sub: "アルカナの初回10連は★5確定！" });
+            grant(WELCOME_GIFT, { title: "はじめましてギフト", sub: "アルカナの初回10連は★5確定！" });
           }}
         >
           受け取る

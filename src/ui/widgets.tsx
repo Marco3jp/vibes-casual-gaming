@@ -5,25 +5,16 @@ import { item, fmtNum, YEN, type Reward } from "../core/items";
 import { fmtCountdown } from "../core/time";
 import { useTick } from "../core/store";
 
-/** アカウントのアイコン。名前の1文字目を丸に入れる */
+/** アカウントのアイコン。名前の1文字目を丸に入れる。色は名前から決める */
 export function Avatar({ name, size = 34 }: { name: string; size?: number }) {
   const ch = [...(name.trim() || "？")][0];
   let h = 0;
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
   return (
-    <span class="avatar" style={{ width: `${size}px`, height: `${size}px`, fontSize: `${size * 0.48}px`, "--hue": h }}>
+    <span class="inline-grid flex-none place-items-center rounded-full font-black text-white" style={{ width: `${size}px`, height: `${size}px`, fontSize: `${size * 0.48}px`, background: `oklch(52% 0.12 ${h})` }}>
       {ch}
     </span>
   );
-}
-
-export function Badge({ n }: { n: number }) {
-  if (n <= 0) return null;
-  return <span class="badge">{n > 9 ? "9+" : n}</span>;
-}
-
-export function Dot({ on }: { on: boolean }) {
-  return on ? <span class="dot" /> : null;
 }
 
 /** 数字が増えるときにカウントアップして見せる */
@@ -60,29 +51,20 @@ export function RollingNumber({ value, prefix = "" }: { value: number; prefix?: 
 export function RewardChip({ r, size = 22 }: { r: Reward; size?: number }) {
   const d = item(r.item);
   return (
-    <span class={`chip ${r.item === YEN ? "chip-yen" : ""}`} title={d.name}>
+    <span class={`inline-flex items-center gap-1 font-bold tabular-nums ${r.item === YEN ? "text-yen" : ""}`} title={d.name}>
       <Icon icon={d.icon} size={size} />
       <span>{r.item === YEN ? `¥${fmtNum(r.n)}` : `×${fmtNum(r.n)}`}</span>
     </span>
   );
 }
 
-export function RewardRow({ rewards, size }: { rewards: Reward[]; size?: number }) {
+export function RewardRow({ rewards, size, children }: { rewards: Reward[]; size?: number; children?: ComponentChildren }) {
   return (
-    <div class="reward-row">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
       {rewards.map((r) => (
         <RewardChip key={r.item} r={r} size={size} />
       ))}
-    </div>
-  );
-}
-
-export function Bar({ value, max, color, label }: { value: number; max: number; color?: string; label?: ComponentChildren }) {
-  const pct = Math.max(0, Math.min(100, (value / Math.max(1, max)) * 100));
-  return (
-    <div class="bar">
-      <div class="bar-fill" style={{ width: `${pct}%`, background: color }} />
-      {label !== undefined && <div class="bar-label">{label}</div>}
+      {children}
     </div>
   );
 }
@@ -91,7 +73,7 @@ export function Countdown({ until, prefix = "残り " }: { until: number; prefix
   useTick(1000);
   const ms = until - Date.now();
   return (
-    <span class={`countdown ${ms < 3600_000 ? "hurry" : ""}`}>
+    <span class={`text-xs tabular-nums ${ms < 3600_000 ? "font-bold text-hurry" : "text-muted"}`}>
       ⏰ {prefix}
       {fmtCountdown(ms)}
     </span>
@@ -106,13 +88,5 @@ export function Ratio({ ratio }: { ratio: number }) {
       <small>お得度</small>
       <b>{fmtNum(pct)}%</b>
     </div>
-  );
-}
-
-export function Btn({ children, onClick, kind = "primary", disabled, small, class: cls }: { children: ComponentChildren; onClick?: () => void; kind?: "primary" | "gold" | "ghost" | "danger" | "green" | "pink"; disabled?: boolean; small?: boolean; class?: string }) {
-  return (
-    <button class={`btn btn-${kind} ${small ? "btn-sm" : ""} ${cls ?? ""}`} disabled={disabled} onClick={onClick}>
-      {children}
-    </button>
   );
 }

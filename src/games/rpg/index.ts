@@ -16,6 +16,7 @@ registerGame({
   genre: "ヘビー",
   icon: "✴️",
   hue: 265,
+  theme: "arcana",
   items: RPG_ITEMS,
   missions,
   achievements,
