@@ -154,7 +154,7 @@ export function BattleView({ result, speed, setSpeed, onDone, el, compact, child
   };
 
   return (
-    <div class={`battle ${compact ? "compact" : ""}`}>
+    <div class={`battle in-play ${compact ? "compact" : ""}`}>
       <ArenaBg el={el} />
       {children}
       <div class="bt-row enemies">{result.init.enemies.map(unit)}</div>

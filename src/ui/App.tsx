@@ -19,6 +19,7 @@ import { openLogin, openVip, showLevelUp, showOffer, showRewards, showShortage, 
 import { Profile } from "./Profile";
 import { current, go, useRoute, type Route } from "./router";
 import { Shop } from "./Shop";
+import { fontVars } from "./fonts";
 import { Toasts } from "./Toasts";
 import { DevPage, SaveDataPage, Settings } from "./Settings";
 import { Badge, Dot } from "./kit";
@@ -166,7 +167,7 @@ export function App() {
     const g = gameById(route.id);
     if (g) {
       return (
-        <div class="app in-game bg-base-100 text-base-content" data-theme={g.theme}>
+        <div class="app in-game bg-base-100 text-base-content" data-theme={g.theme} style={fontVars(g.id)}>
           <g.Screen exit={() => go({ name: "home" })} />
           <ModalHost />
           <Toasts />
@@ -175,7 +176,7 @@ export function App() {
     }
   }
   return (
-    <div class="app lobby">
+    <div class="app lobby" style={fontVars()}>
       <TopBar menu={menu} setMenu={setMenu} />
       {menu && <AccountMenu close={() => setMenu(false)} />}
       <main class="main">

@@ -397,7 +397,7 @@ function Run({ stage, hard, dash, onEnd }: { stage: SurvivorStage; hard: boolean
   const w = worldRef.current;
   const timeLeft = w ? stage.bossAt - w.t : stage.bossAt;
   return (
-    <div class="sv-run">
+    <div class="sv-run in-play">
       <canvas ref={ref} class="sv-canvas" />
       {w && (
         <div class="sv-hud">

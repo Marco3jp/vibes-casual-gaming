@@ -26,6 +26,8 @@
 
 画面は `src/ui/kit.tsx` の部品で組み、色は役割の変数（`text-yen`・`bg-surface` などのクラス、CSS なら `var(--ui-*)`）で書く。決まりは `docs/handoff.md` の「画面の作り」。ゲームの中だけで使う色（パズルの難しさの色など）は `src/style.css` の `[data-theme="<テーマ>"]` に置く。`.game-shell` に置くと、ゲームの画面の外に描くモーダルや遊んでいる最中の画面から見えない。
 
+遊んでいる最中の画面（盤面・戦闘など）の根元の要素には `in-play` のクラスを付ける。設定で「遊んでいる最中」に選んだフォントがそこに当たる。キャンバスに文字を描くときは、`ctx.font` のファミリーを `getComputedStyle(ctx.canvas).fontFamily` から取る。
+
 ゲームの中のモーダルは、閉じてよいかで開き方を分ける。コンティニューのように選ぶまで閉じてはいけないものは `openModal(..., { dismissable: false })` で開き、`Sheet` に `closable={false}` を付ける（`src/ui/modal.tsx` の `openModal` のコメント）。
 
 ## 商品を足す

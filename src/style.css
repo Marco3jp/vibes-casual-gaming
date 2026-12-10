@@ -3,13 +3,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+:root {
+  --font-base: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-ui: var(--font-base);
+  --font-play: var(--font-base);
+}
+
 html,
 body {
   margin: 0;
   min-height: 100%;
   background: var(--color-base-100);
   color: var(--color-base-content);
-  font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 15px;
   overscroll-behavior: none;
   user-select: none;
@@ -74,6 +80,16 @@ h3 {
 
 .app.in-game {
   padding-bottom: 0;
+}
+
+/* 画面ごとのフォント。変数は App.tsx が .app に書く（src/ui/fonts.ts） */
+.app {
+  font-family: var(--font-ui);
+  font-synthesis-weight: var(--font-ui-synth, auto);
+}
+.in-play {
+  font-family: var(--font-play);
+  font-synthesis-weight: var(--font-play-synth, auto);
 }
 
 .topbar {
