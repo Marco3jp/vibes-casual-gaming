@@ -8,7 +8,7 @@ import { addRaw, count, grant, pay } from "../../core/economy";
 import { GEM, type Reward } from "../../core/items";
 import { Rng } from "../../core/rng";
 import { S, commit, gameState } from "../../core/store";
-import { dayKey, weekKey } from "../../core/time";
+import { dayKey } from "../../core/time";
 import type { CombatantInit } from "./battle";
 import { enemyTeam } from "./gen";
 import {
@@ -17,6 +17,7 @@ import {
   type HeroDef, type MonsterDef, type StageDef,
 } from "./data";
 import { EXP_VALUE, RP, type Element } from "./items";
+import { pickupFoursOf, pickupHeroOf } from "./pickup";
 
 export const HEROES = heroesData as HeroDef[];
 export const MONSTERS = monstersData as MonsterDef[];
@@ -158,15 +159,11 @@ export function rankUp(o: OwnedHero): boolean {
 // ---- ガチャ ----
 
 export function pickupHero(now = Date.now()): HeroDef {
-  const fives = HEROES.filter((h) => h.rarity === 5);
-  const wk = new Rng(weekKey(now)).int(0, 1e6);
-  return fives[wk % fives.length];
+  return pickupHeroOf(HEROES, now);
 }
 
 export function pickupFours(now = Date.now()): HeroDef[] {
-  const fours = HEROES.filter((h) => h.rarity === 4);
-  const r = new Rng(`p4:${weekKey(now)}`);
-  return r.shuffle([...fours]).slice(0, 3);
+  return pickupFoursOf(HEROES, now);
 }
 
 export interface PullResult {
