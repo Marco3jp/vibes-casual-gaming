@@ -1,6 +1,6 @@
 // ボットに遊ばせてバランスを確かめ、reports/balance.md に書く。
 // 使い方: npm run balance                 全部
-//         npm run balance -- survivor     名前を指定したものだけ（survivor / rpg / economy）
+//         npm run balance -- survivor     名前を指定したものだけ（survivor / rpg / economy / merge）
 //         npm run balance -- survivor --runs=20
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { COMMON_MISSIONS, DAILY_ALL_BONUS, DAILY_PICKS, LOGIN_BONUS, PLAY_CASHBACK, ROULETTE, WEEKLY_ALL_BONUS, WEEKLY_PICKS } from "../src/content/common";
@@ -22,6 +22,9 @@ import { CHARS, type SurvivorStage } from "../src/games/survivor/data";
 import { BOT_BOSS_LIMIT, botRun, type BotResult } from "../src/games/survivor/bot";
 import { MASTERY_PROFILES, META_PROFILES, advantage, genSurvivorStages } from "../src/games/survivor/gen";
 import { DTYPE_NAME, PASSIVES, WEAPONS } from "../src/games/survivor/data";
+import { missions as mergeMissions } from "../src/games/merge/missions";
+import mergeData from "../src/data/merge.json";
+import { mergeReport } from "../src/games/merge/report";
 
 const args = process.argv.slice(2);
 const runs = Number(args.find((a) => a.startsWith("--runs="))?.split("=")[1] ?? 12);
@@ -32,8 +35,9 @@ const PASS = passData as { free: Reward[][]; premium: Reward[][] };
 const PRODUCTS = shopData.products as Product[];
 
 /** ゲームのミッションは画面の部品と一緒に読み込まれるので、ここでは表の部分だけ並べる */
+const GAME_MISSIONS = [puzzleMissions, survivorMissions, rpgMissions, mergeMissions];
 function allMissionsForReport(): MissionDef[] {
-  return [...COMMON_MISSIONS, ...puzzleMissions, ...survivorMissions, ...rpgMissions];
+  return [...COMMON_MISSIONS, ...GAME_MISSIONS.flat()];
 }
 
 interface Job {
@@ -157,8 +161,8 @@ function economy(): string {
   const daily = allMissionsForReport().filter((m) => m.period === "daily");
   const weekly = allMissionsForReport().filter((m) => m.period === "weekly");
   const avg = (l: MissionDef[], f: (rs: Reward[]) => number) => l.reduce((a, m) => a + f(m.rewards), 0) / Math.max(1, l.length);
-  const dailyCount = DAILY_PICKS.common + DAILY_PICKS.perGame * 3;
-  const weeklyCount = WEEKLY_PICKS.common + WEEKLY_PICKS.perGame * 3;
+  const dailyCount = DAILY_PICKS.common + DAILY_PICKS.perGame * GAME_MISSIONS.length;
+  const weeklyCount = WEEKLY_PICKS.common + WEEKLY_PICKS.perGame * GAME_MISSIONS.length;
   const plays = 8;
   const rows: [string, number, number][] = [
     ["ログインボーナス（7日の平均）", loginYen, loginGem],
@@ -257,7 +261,8 @@ async function main() {
   const parts: string[] = ["# バランス確認", "", `npm run balance で作り直す（${new Date().toLocaleString("ja-JP")}）`, ""];
   if (want("economy")) parts.push(economy(), "");
   if (want("rpg")) parts.push(rpgReport(), "");
-  if (want("survivor")) parts.push(await survivor());
+  if (want("survivor")) parts.push(await survivor(), "");
+  if (want("merge")) parts.push(mergeReport(mergeData as never, runs));
   mkdirSync("reports", { recursive: true });
   writeFileSync("reports/balance.md", parts.join("\n") + "\n");
   console.log(parts.join("\n"));
