@@ -5,6 +5,7 @@ import { DAILY_ALL_BONUS, LOGIN_BONUS, ROULETTE, VIP_THRESHOLDS, WELCOME_GIFT, W
 import { count, grant, sfx } from "../core/economy";
 import { GEM, YEN, fmtNum, fmtYen, item, type Reward } from "../core/items";
 import { claimLogin, claimVipGift, freeSpinsLeft, giveRoulette, spinRoulette, vip } from "../core/progress";
+import { allGames } from "../core/registry";
 import { PRODUCTS, buy, firstBonusAvailable, offerActive, product, remaining, type Product } from "../core/shop";
 import { S, useSave } from "../core/store";
 import { dayKey } from "../core/time";
@@ -412,7 +413,7 @@ export function welcome() {
     () => (
       <Sheet title="ようこそ！ポケットアーケードへ" closable={false}>
         <p class="mt-0">
-          3つのゲームを遊んでアカウントを育てよう。ミッション・ログインボーナス・ルーレットで、ショップで使える<b class="text-yen">ウォレット残高</b>が貯まります。
+          {allGames().length}つのゲームを遊んでアカウントを育てよう。ミッション・ログインボーナス・ルーレットで、ショップで使える<b class="text-yen">ウォレット残高</b>が貯まります。
         </p>
         <p class="text-center text-2xl font-black text-yen">はじめましてギフト {fmtYen(yenIn(WELCOME_GIFT))}</p>
         <p class="text-center">＋ 💎{fmtNum(gemIn(WELCOME_GIFT))}（アルカナの初回10連ぶん）</p>

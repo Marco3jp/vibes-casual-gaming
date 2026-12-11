@@ -3215,6 +3215,59 @@ h3 {
   box-shadow: 0 1px 0 var(--ui-edge);
 }
 
+/* 4台からは横に流す。1台の幅は「2台と半分」が見えるくらいにし、筐体ごとに止める。床の帯は列の枠に付けているので流れない */
+.arcade-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  margin: 0 -12px -20px;
+}
+.arcade-row.arcade-scroll {
+  flex: 1;
+  display: flex;
+  margin: 0;
+  /* 筐体の右上の通知の数が、横に流す枠で切れないように上を空ける */
+  padding-top: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+}
+.arcade-scroll > .cabinet {
+  flex: 0 0 calc((100% - 16px) / 2.5);
+  min-height: 250px;
+  scroll-snap-align: start;
+}
+/* 画面の外に通知のある筐体があるときの、列の端の印。押すと1台ぶん流れる。
+   筐体の画面に重ならないよう、飾りの操作盤の高さに置く */
+.arcade-more {
+  position: absolute;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  font-size: 14px;
+  font-weight: 900;
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+  box-shadow: 0 3px 0 var(--ui-edge);
+}
+.arcade-more.right {
+  right: 0;
+  border-right: none;
+  border-radius: var(--radius-field) 0 0 var(--radius-field);
+}
+.arcade-more.left {
+  left: 0;
+  border-left: none;
+  border-radius: 0 var(--radius-field) var(--radius-field) 0;
+}
+.arcade-more:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+
 /* 看板。ゲームの主の色で塗り、名前は幅に収まる大きさにする */
 .cab-marquee {
   container-type: inline-size;
@@ -3370,4 +3423,791 @@ div:last-child > .pass-lv::before {
 .pass-lv-reached .pass-node {
   background: var(--ui-bar);
   color: var(--color-base-100);
+}
+
+/* ---- ほしくず菓子店 ---- */
+
+/* 上の帯の通貨。表示するだけなのでくぼみに入れる */
+.mg-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mg-stamina {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mg-st-well {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 10px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.mg-st-well b {
+  font-size: 16px;
+  font-weight: 900;
+}
+.mg-st-well small {
+  font-size: 11px;
+  color: var(--ui-muted);
+}
+.mg-st-well.empty b {
+  color: var(--ui-bad);
+}
+/* スタミナの「+」は押せるので浮かせる */
+.mg-plus {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ui-confirm);
+  color: var(--ui-confirm-fg);
+  border: 2px solid color-mix(in oklab, var(--ui-confirm) 58%, #000);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--ui-confirm) 58%, #000);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+.mg-plus:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ui-confirm) 58%, #000);
+}
+.mg-level {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* イベントのポイントは押すと節目の報酬が開くので、浮いた板にする */
+.mg-ev-btn {
+  padding: 3px 10px;
+  background: var(--color-base-200);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+  box-shadow: 0 3px 0 var(--ui-edge);
+  margin-bottom: 3px;
+}
+.mg-ev-btn:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--ui-edge);
+}
+.mg-gift {
+  font-size: 20px;
+  line-height: 1;
+}
+.mg-work {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* 注文。届けられる注文は押せる板（下に厚み）、まだのものは平らな板 */
+.mg-orders {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mg-order {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 104px;
+  padding: 16px 4px 6px;
+}
+.mg-order.ready {
+  border-color: var(--ui-good);
+  box-shadow: 0 var(--mat-ledge) 0 color-mix(in oklab, var(--ui-good) 45%, #000);
+}
+.mg-order.near {
+  border-color: var(--ui-deal);
+  box-shadow: 0 var(--mat-ledge) 0 color-mix(in oklab, var(--ui-deal) 45%, #000);
+}
+.mg-who {
+  position: absolute;
+  top: -10px;
+  left: -4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  border-radius: 999px;
+  background: var(--color-base-300);
+  border: 2px solid var(--ui-edge);
+}
+.mg-reqs {
+  display: flex;
+  gap: 4px;
+}
+.mg-req {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+}
+.mg-req.have {
+  border-color: var(--ui-good);
+}
+.mg-check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 999px;
+  background: var(--ui-good);
+  color: var(--color-base-100);
+}
+.mg-reward {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.mg-reward > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.mg-give,
+.mg-near {
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  border-radius: 999px;
+}
+.mg-give {
+  background: var(--ui-good);
+  color: var(--color-base-100);
+}
+/* 「あと1段」は「あと少し」の演出なので点滅させる */
+.mg-near {
+  background: var(--ui-deal);
+  color: var(--ui-deal-fg);
+  animation: blink 0.9s infinite;
+}
+.mg-float {
+  position: absolute;
+  top: 30%;
+  translate: -50% 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-warning);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: mgFloat 1.2s ease-out forwards;
+}
+@keyframes mgFloat {
+  0% {
+    transform: translateY(10px) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* 盤面。盤はくぼみ、マスは少し明るいくぼみ、生成器は押せる板 */
+.mg-board-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.mg-board {
+  position: relative;
+  display: grid;
+  padding: 4px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-box);
+  touch-action: none;
+}
+.mg-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-base-200) 55%, var(--ui-well));
+}
+.mg-cell.sel {
+  box-shadow: inset 0 0 0 2px var(--ui-selected);
+}
+.mg-cell.hover {
+  background: var(--color-base-300);
+}
+.mg-cell.match {
+  box-shadow: inset 0 0 0 2px var(--ui-good);
+}
+.mg-piece {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.mg-piece.src {
+  opacity: 0.25;
+}
+.mg-piece.fx-spawn {
+  animation: mgSpawn 0.35s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+@keyframes mgSpawn {
+  from {
+    transform: translate(calc(var(--dx) * 104%), calc(var(--dy) * 104%)) scale(0.3);
+  }
+}
+.mg-piece.fx-merge,
+.mg-piece.fx-up {
+  animation: mgMerge 0.4s ease-out;
+}
+@keyframes mgMerge {
+  0% {
+    transform: scale(1.45);
+  }
+  60% {
+    transform: scale(0.9);
+  }
+}
+/* 重ねたときの輪。遊びの演出 */
+.mg-piece.fx-merge::after,
+.mg-piece.fx-up::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 3px solid var(--color-warning);
+  animation: mgRing 0.5s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes mgRing {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.mg-gen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% - 2px);
+  height: calc(100% - 4px);
+  margin-bottom: 3px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  border: 2px solid color-mix(in oklab, var(--color-primary) 50%, #000);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--color-primary) 50%, #000);
+  cursor: pointer;
+}
+.mg-gen:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-primary) 50%, #000);
+}
+.mg-gen-glyph {
+  font-size: 28px;
+  line-height: 1;
+}
+.mg-gen-lv {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 999px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+}
+.mg-gen.locked {
+  background: var(--ui-well);
+  border-color: var(--ui-edge);
+  box-shadow: none;
+  opacity: 0.7;
+}
+.mg-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  scale: 1.15;
+}
+
+.mg-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.mg-icon > .emblem {
+  position: absolute;
+  inset: 0;
+}
+.mg-glyph {
+  position: relative;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  filter: drop-shadow(0 0 1px var(--ui-edge));
+}
+/* 上の段は光らせる。図形そのものも段が上がるほど複雑になる（src/art/emblem.ts） */
+.mg-icon.rar-4 > .emblem {
+  filter: drop-shadow(0 0 4px hsl(var(--hue) 90% 62%));
+}
+.mg-icon.rar-5 > .emblem {
+  filter: drop-shadow(0 0 7px hsl(var(--hue) 95% 65%));
+}
+
+/* はじめて作った品。嬉しい瞬間なので大きく出す */
+.mg-new {
+  position: absolute;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 22px;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--color-base-100) 80%, transparent);
+  border: 2px solid var(--color-warning);
+  border-radius: var(--radius-box);
+  animation: rise 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.mg-new-tag {
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--color-warning);
+}
+
+.mg-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  margin-top: 10px;
+  padding: 6px 10px;
+}
+
+.mg-near-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ---- スロット ---- */
+/* 台ごとの色は --m-hue（台の仕様の hue）から作る。看板・枠・地の色だけに使い、ボタンはテーマの役割の色のまま */
+.game-shell.slots {
+  --m-color: oklch(70% 0.16 var(--m-hue, 25));
+  --m-dark: oklch(30% 0.09 var(--m-hue, 25));
+  background: color-mix(in oklab, var(--color-base-100) 82%, var(--m-dark));
+}
+
+/* 上の帯のメダル。表示するだけなのでくぼみ */
+.sl-medals {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* ロビーの台。押して選ぶ板を3つ横に並べる。看板と画面の色だけを台ごとに変える */
+.sl-hall-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.sl-cab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+}
+.sl-cab-sign {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 4px 6px;
+  background: var(--m-color);
+  border-bottom: 2px solid var(--ui-edge);
+  --ui-edge: oklch(28% 0.08 var(--m-hue));
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--color-base-content);
+}
+.sl-cab-screen {
+  display: grid;
+  place-items: center;
+  padding: 16px 0;
+  margin: 6px;
+  border-radius: var(--radius-field);
+  background: color-mix(in oklab, var(--ui-well) 70%, var(--m-dark));
+  border: 2px solid var(--ui-edge);
+}
+.sl-cab-foot {
+  padding: 0 0 6px;
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--ui-muted);
+}
+.sl-cab-hot {
+  position: absolute;
+  top: 40px;
+  right: 6px;
+  font-size: 16px;
+  animation: blink 0.9s infinite;
+}
+
+/* 台の進み具合（真珠ゲージ・章）。表示するだけなのでくぼみ */
+.sl-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+}
+.game-shell.slots > .sl-progress {
+  margin-bottom: 10px;
+}
+/* フリースピン中は特別な場面なので光らせる */
+.sl-progress.fs {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  border-color: var(--color-warning);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--color-warning) 55%, transparent);
+}
+
+/* 台の本体。縁のある板に、台の色の看板を載せる */
+.sl-cabinet {
+  background: color-mix(in oklab, var(--color-base-200) 60%, var(--m-dark));
+  border: 3px solid oklch(38% 0.11 var(--m-hue));
+  border-radius: var(--radius-box);
+  box-shadow: 0 var(--mat-ledge) 0 oklch(24% 0.07 var(--m-hue));
+  padding: 0 8px 8px;
+  overflow: hidden;
+}
+.sl-marquee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -8px 8px;
+  padding: 6px 10px;
+  background: var(--m-color);
+  border-bottom: 3px solid oklch(38% 0.11 var(--m-hue));
+  --ui-edge: oklch(26% 0.08 var(--m-hue));
+  color: var(--color-base-content);
+  font-weight: 900;
+}
+.sl-marquee .txt-edge {
+  flex: 1;
+  font-size: 17px;
+}
+.sl-vol {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ui-edge);
+  font-size: 11px;
+}
+.sl-cabinet.fs {
+  border-color: var(--color-warning);
+  animation: slFsGlow 1.2s ease-in-out infinite alternate;
+}
+@keyframes slFsGlow {
+  from {
+    box-shadow: 0 var(--mat-ledge) 0 oklch(24% 0.07 var(--m-hue)), 0 0 6px color-mix(in oklab, var(--color-warning) 40%, transparent);
+  }
+  to {
+    box-shadow: 0 var(--mat-ledge) 0 oklch(24% 0.07 var(--m-hue)), 0 0 22px color-mix(in oklab, var(--color-warning) 80%, transparent);
+  }
+}
+
+/* リールの見える部分。帯を上下に動かし、見えている段だけを切り取って見せる */
+.sl-reels {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--reels), 1fr);
+  aspect-ratio: var(--reels) / var(--rows);
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+  overflow: hidden;
+}
+.sl-reel {
+  position: relative;
+  overflow: hidden;
+}
+.sl-reel + .sl-reel {
+  border-left: 2px solid var(--ui-edge);
+}
+.sl-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.sl-cell {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.sl-cell .emblem {
+  width: 84%;
+  height: auto;
+}
+.sl-reel.bump .sl-strip {
+  animation: slBump 0.16s ease-out;
+}
+@keyframes slBump {
+  40% {
+    translate: 0 4px;
+  }
+}
+/* 当たったマス。特別な場面なので光らせる */
+.sl-hl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--reels), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  pointer-events: none;
+}
+.sl-hl i.on {
+  margin: 3px;
+  border: 3px solid var(--color-warning);
+  border-radius: var(--radius-field);
+  box-shadow: 0 0 12px var(--color-warning), inset 0 0 12px color-mix(in oklab, var(--color-warning) 50%, transparent);
+  animation: slCellOn 0.7s ease-in-out infinite alternate;
+}
+@keyframes slCellOn {
+  from {
+    opacity: 0.55;
+  }
+}
+.sl-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sl-lines polyline {
+  fill: none;
+  stroke: oklch(80% 0.17 calc(var(--k) * 37 + 40));
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+  stroke-dasharray: 2000;
+  animation: slLine 0.45s ease-out backwards;
+}
+@keyframes slLine {
+  from {
+    stroke-dashoffset: 2000;
+  }
+}
+
+/* 当たりの表示。表示するだけなのでくぼみ */
+.sl-win {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  margin: 12px 0 8px;
+  padding: 6px 12px;
+}
+.sl-win small {
+  font-weight: 900;
+  color: var(--ui-muted);
+}
+.sl-win b {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--color-warning);
+  animation: slWinPop 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+@keyframes slWinPop {
+  from {
+    transform: scale(0.4);
+  }
+}
+.sl-winlines {
+  font-size: 13px;
+  font-weight: 800;
+}
+.sl-session dd {
+  font-size: 14px;
+}
+
+.sl-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr auto;
+  gap: 8px;
+  align-items: start;
+  margin-top: 10px;
+}
+.sl-controls .btn {
+  height: 3.4rem;
+}
+.sl-controls .btn:first-child:not(.sl-spin) {
+  white-space: normal;
+  line-height: 1.2;
+  font-size: 13px;
+}
+.sl-spin {
+  font-size: 20px;
+}
+.sl-help {
+  width: 3.4rem;
+  height: 3.4rem;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+/* 大当たり・フリースピン突入。画面いっぱいに出す */
+.sl-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--color-base-100) 55%, transparent);
+  animation: fade 0.2s;
+}
+.sl-banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: slBannerIn 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.sl-banner b {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--color-warning);
+  text-shadow: 0 0.08em 0 var(--ui-edge), 0 0 24px var(--color-warning);
+}
+.sl-banner.mega b {
+  font-size: 54px;
+  animation: comboRainbow 0.8s linear infinite;
+}
+.sl-banner.fs b {
+  font-size: 38px;
+}
+.sl-banner span {
+  font-size: 22px;
+  font-weight: 900;
+}
+.sl-banner-num {
+  padding: 6px 18px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: 999px;
+}
+@keyframes slBannerIn {
+  from {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ペイラインの小さな図 */
+.sl-linemap {
+  width: 46px;
+  height: auto;
+}
+.sl-linemap rect {
+  fill: var(--ui-well);
+}
+.sl-linemap rect.on {
+  fill: var(--color-primary);
+}
+
+/* 章を抜けたときの物語 */
+.sl-scene {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle, oklch(55% 0.14 var(--ch-hue)), oklch(25% 0.08 var(--ch-hue)));
+  border: 3px solid var(--color-warning);
+  box-shadow: 0 0 24px color-mix(in oklab, var(--color-warning) 60%, transparent);
+  font-size: 52px;
+  animation: slBannerIn 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.sl-story {
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: var(--ui-well);
+  border: 2px solid var(--ui-edge);
+  border-radius: var(--radius-field);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.sl-chest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
 }

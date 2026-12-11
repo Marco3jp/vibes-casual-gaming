@@ -1,10 +1,10 @@
 import type { ComponentChildren } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "../art/Art";
 import { play } from "../core/audio";
 import { fmtYen } from "../core/items";
 import { freeSpinsLeft } from "../core/progress";
-import { allGames, type HomeBanner } from "../core/registry";
+import { allGames, type GameModule, type HomeBanner } from "../core/registry";
 import { PRODUCTS, isVisible, monthlyDaysLeft, offerActive, product, remaining } from "../core/shop";
 import { S, useSave, useTick } from "../core/store";
 import { seasonEnd } from "../core/time";
@@ -92,37 +92,98 @@ export function Home() {
         <Quick icon="📆" label={monthlyDaysLeft() > 0 ? `月パス 残${monthlyDaysLeft()}日` : "月パス"} onClick={() => go({ name: "shop", section: "パス・カード" })} />
       </div>
 
+      <ArcadeRow />
+    </div>
+  );
+}
+
+function Cabinet({ g }: { g: GameModule }) {
+  const badge = g.badge?.() ?? 0;
+  return (
+    <button data-game={g.id} data-badge={badge} class="cabinet" onClick={() => (play("tap"), go({ name: "game", id: g.id }))}>
+      <span class="cab-marquee" data-theme={g.theme}>
+        <span class="txt-edge">{g.name}</span>
+      </span>
+      <span class="cab-screen" data-theme={g.theme}>
+        <span class="cab-icon">{g.icon}</span>
+        {g.status && (
+          <span class="cab-status">
+            {g
+              .status()
+              .split("　")
+              .map((t) => (
+                <span class="block">{t}</span>
+              ))}
+          </span>
+        )}
+        <span class="cab-play txt-edge">PLAY ▶</span>
+      </span>
+      <span class="cab-panel">
+        <span class="cab-ctrl" data-theme={g.theme}>
+          <span class="cab-stick" />
+          <span class="cab-btn" />
+          <span class="cab-btn" />
+        </span>
+      </span>
+      <Badge n={badge} />
+    </button>
+  );
+}
+
+/** 3台までは床に並べる。4台からは「2台と半分」が見える幅で横に流し、画面の外の筐体の通知を列の端に出す */
+function ArcadeRow() {
+  const games = allGames();
+  const ref = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState({ left: 0, right: 0 });
+  const scrolls = games.length >= 4;
+  const measure = () => {
+    const row = ref.current;
+    if (!row) return;
+    const box = row.getBoundingClientRect();
+    let left = 0;
+    let right = 0;
+    for (const el of row.querySelectorAll<HTMLElement>(".cabinet")) {
+      const r = el.getBoundingClientRect();
+      const n = Number(el.dataset.badge ?? 0);
+      if (r.right > box.right + 4) right += n;
+      if (r.left < box.left - 4) left += n;
+    }
+    if (left !== hidden.left || right !== hidden.right) setHidden({ left, right });
+  };
+  useEffect(measure);
+  if (!scrolls) {
+    return (
       <div class="arcade-row">
-        {allGames().map((g) => (
-          <button data-game={g.id} class="cabinet" onClick={() => (play("tap"), go({ name: "game", id: g.id }))}>
-            <span class="cab-marquee" data-theme={g.theme}>
-              <span class="txt-edge">{g.name}</span>
-            </span>
-            <span class="cab-screen" data-theme={g.theme}>
-              <span class="cab-icon">{g.icon}</span>
-              {g.status && (
-                <span class="cab-status">
-                  {g
-                    .status()
-                    .split("　")
-                    .map((t) => (
-                      <span class="block">{t}</span>
-                    ))}
-                </span>
-              )}
-              <span class="cab-play txt-edge">PLAY ▶</span>
-            </span>
-            <span class="cab-panel">
-              <span class="cab-ctrl" data-theme={g.theme}>
-                <span class="cab-stick" />
-                <span class="cab-btn" />
-                <span class="cab-btn" />
-              </span>
-            </span>
-            <Badge n={g.badge?.() ?? 0} />
-          </button>
+        {games.map((g) => (
+          <Cabinet g={g} />
         ))}
       </div>
+    );
+  }
+  const step = (dir: number) => {
+    const row = ref.current;
+    const cab = row?.querySelector<HTMLElement>(".cabinet");
+    if (row && cab) row.scrollBy({ left: dir * (cab.offsetWidth + 8), behavior: "smooth" });
+  };
+  return (
+    <div class="arcade-wrap">
+      <div ref={ref} class="arcade-row arcade-scroll no-scrollbar" onScroll={measure}>
+        {games.map((g) => (
+          <Cabinet g={g} />
+        ))}
+      </div>
+      {hidden.left > 0 && (
+        <button class="arcade-more left" aria-label="左の筐体を見る" onClick={() => step(-1)}>
+          ◀
+          <Badge n={hidden.left} />
+        </button>
+      )}
+      {hidden.right > 0 && (
+        <button class="arcade-more right" aria-label="右の筐体を見る" onClick={() => step(1)}>
+          ▶
+          <Badge n={hidden.right} />
+        </button>
+      )}
     </div>
   );
 }

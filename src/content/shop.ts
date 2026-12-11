@@ -3,6 +3,8 @@ import type { LimitPer, ProductKind } from "../core/shop";
 import { PZ } from "../games/puzzle/items";
 import { RP } from "../games/rpg/items";
 import { SV } from "../games/survivor/items";
+import { MG } from "../games/merge/items";
+import { SL } from "../games/slots/items";
 
 const r = (item: string, n: number): Reward => ({ item, n });
 
@@ -30,7 +32,7 @@ export interface ProductSpec {
   auto?: { ratio: number; must?: Reward[]; pool: PoolEntry[] };
 }
 
-export const SECTIONS = ["おすすめ", "期間限定", "毎日・毎週", "パス・カード", "パズル", "サバイバー", "アルカナ", "ジェム"];
+export const SECTIONS = ["おすすめ", "期間限定", "毎日・毎週", "パス・カード", "パズル", "サバイバー", "アルカナ", "菓子店", "スロット", "ジェム"];
 
 const GEM_PACKS: [number, number, number][] = [
   // 値段, ジェム, 初回ボーナス
@@ -46,7 +48,7 @@ export const PRODUCT_SPECS: ProductSpec[] = [
   { id: "free.daily", name: "デイリー無料ギフト", kind: "bundle", section: "毎日・毎週", price: 0, contents: [r(GEM, 10), r("acct:lucky", 1)], limit: { n: 1, per: "day" }, tag: "無料", icon: "🎁", hue: 140 },
   {
     id: "starter", name: "スターターパック", kind: "bundle", section: "おすすめ", price: 610, limit: { n: 1, per: "ever" }, tag: "初回限定", icon: "🌠", hue: 280,
-    desc: "3つのゲームすべてがはかどる最初の一歩",
+    desc: "パズル・サバイバー・アルカナがはかどる最初の一歩",
     auto: { ratio: 14, must: [r(GEM, 600), r(RP.ticket, 10), r(PZ.moves5, 3), r(SV.revive, 2)], pool: [{ item: PZ.coin, w: 1 }, { item: RP.sweep, w: 1 }, { item: SV.coin, w: 1 }, { item: RP.ore, w: 1 }] },
   },
   {
@@ -116,9 +118,46 @@ export const PRODUCT_SPECS: ProductSpec[] = [
     desc: "あと少しの戦力をすぐに",
     auto: { ratio: 9, pool: [{ item: RP.sweep, w: 3 }, { item: RP.book, w: 1 }, { item: RP.ore, w: 1 }] },
   },
+  {
+    id: "slots.medals", name: "メダルの小箱", kind: "bundle", section: "スロット", game: "slots", price: 160, limit: { n: 3, per: "week" }, icon: "🪙", hue: 35,
+    auto: { ratio: 4, pool: [{ item: SL.medal, w: 1 }] },
+  },
+  {
+    id: "slots.chest", name: "メダルの大箱", kind: "bundle", section: "スロット", game: "slots", price: 980, limit: { n: 1, per: "week" }, tag: "週1回", icon: "🧰", hue: 30,
+    desc: "深海トレジャーを BET×5 で回せるくらいのメダル",
+    auto: { ratio: 6, must: [r(GEM, 200)], pool: [{ item: SL.medal, w: 1 }] },
+  },
+  {
+    id: "offer.slots", name: "メダル応援パック", kind: "offer", section: "期間限定", game: "slots", price: 160, limit: { n: 1, per: "day" }, tag: "30分限定", icon: "🎰", hue: 25,
+    desc: "メダルが尽きたあなたに。すぐに続きを回せる",
+    auto: { ratio: 8, pool: [{ item: SL.medal, w: 1 }] },
+  },
   ...GEM_PACKS.map(([price, gems, bonus]): ProductSpec => ({
     id: `gems.${price}`, name: `💎${gems.toLocaleString("ja-JP")}`, kind: "gems", section: "ジェム", price, contents: [r(GEM, gems)], firstBonus: [r(GEM, bonus)], tag: price === 2440 ? "人気" : undefined, icon: "💎", hue: 200,
   })),
+  {
+    id: "merge.stamina", name: "元気のクッキー箱", kind: "bundle", section: "菓子店", game: "merge", price: 240, limit: { n: 3, per: "week" }, icon: "🍪", hue: 35,
+    auto: { ratio: 4, must: [r(MG.stamina, 10)], pool: [{ item: MG.coin, w: 1 }] },
+  },
+  {
+    id: "merge.event", name: "イベント加速パック", kind: "bundle", section: "菓子店", game: "merge", price: 480, limit: { n: 1, per: "week" }, tag: "毎週1回", icon: "🧧", hue: 10,
+    desc: "おでかけラムネと大入り袋で、イベントの節目へ一気に近づく",
+    auto: { ratio: 3, must: [r(MG.evStamina, 20), r(MG.evBoost, 4)], pool: [{ item: MG.coin, w: 1 }] },
+  },
+  {
+    id: "merge.dust", name: "ひと押しの粉セット", kind: "bundle", section: "菓子店", game: "merge", price: 160, limit: { n: 2, per: "week" }, icon: "✨", hue: 50,
+    auto: { ratio: 3.5, must: [r(MG.dust, 8)], pool: [{ item: MG.coin, w: 1 }] },
+  },
+  {
+    id: "offer.merge", name: "スタミナ切れ応援パック", kind: "offer", section: "期間限定", game: "merge", price: 160, limit: { n: 1, per: "day" }, tag: "30分限定", icon: "⚡", hue: 45,
+    desc: "注文の品まであと少しのあなたに",
+    auto: { ratio: 8, must: [r(MG.stamina, 5), r(MG.dust, 2)], pool: [{ item: MG.coin, w: 1 }] },
+  },
+  {
+    id: "offer.merge_event", name: "あと少し！イベント応援パック", kind: "offer", section: "期間限定", game: "merge", price: 240, limit: { n: 1, per: "day" }, tag: "30分限定", icon: "🏮", hue: 15,
+    desc: "次の節目の報酬はすぐそこ",
+    auto: { ratio: 7, must: [r(MG.evStamina, 10), r(MG.evBoost, 2)], pool: [{ item: MG.coin, w: 1 }] },
+  },
 ];
 
 /** パス報酬の値打ちの目安（円）。premium は price の何倍にするか */

@@ -7,6 +7,8 @@
   "パズル",
   "サバイバー",
   "アルカナ",
+  "菓子店",
+  "スロット",
   "ジェム"
  ],
  "products": [
@@ -49,7 +51,7 @@
    "tag": "初回限定",
    "icon": "🌠",
    "hue": 280,
-   "desc": "3つのゲームすべてがはかどる最初の一歩",
+   "desc": "パズル・サバイバー・アルカナがはかどる最初の一歩",
    "contents": [
     {
      "item": "acct:gem",
@@ -635,6 +637,80 @@
    "ratio": 8.63
   },
   {
+   "id": "slots.medals",
+   "name": "メダルの小箱",
+   "kind": "bundle",
+   "section": "スロット",
+   "game": "slots",
+   "price": 160,
+   "limit": {
+    "n": 3,
+    "per": "week"
+   },
+   "icon": "🪙",
+   "hue": 35,
+   "contents": [
+    {
+     "item": "slots:medal",
+     "n": 2000
+    }
+   ],
+   "value": 600,
+   "ratio": 3.75
+  },
+  {
+   "id": "slots.chest",
+   "name": "メダルの大箱",
+   "kind": "bundle",
+   "section": "スロット",
+   "game": "slots",
+   "price": 980,
+   "limit": {
+    "n": 1,
+    "per": "week"
+   },
+   "tag": "週1回",
+   "icon": "🧰",
+   "hue": 30,
+   "desc": "深海トレジャーを BET×5 で回せるくらいのメダル",
+   "contents": [
+    {
+     "item": "acct:gem",
+     "n": 200
+    },
+    {
+     "item": "slots:medal",
+     "n": 17500
+    }
+   ],
+   "value": 5570,
+   "ratio": 5.68
+  },
+  {
+   "id": "offer.slots",
+   "name": "メダル応援パック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "slots",
+   "price": 160,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "30分限定",
+   "icon": "🎰",
+   "hue": 25,
+   "desc": "メダルが尽きたあなたに。すぐに続きを回せる",
+   "contents": [
+    {
+     "item": "slots:medal",
+     "n": 4000
+    }
+   ],
+   "value": 1200,
+   "ratio": 7.5
+  },
+  {
    "id": "gems.160",
    "name": "💎100",
    "kind": "gems",
@@ -772,6 +848,154 @@
    "hue": 200,
    "value": 11200,
    "ratio": 1.14
+  },
+  {
+   "id": "merge.stamina",
+   "name": "元気のクッキー箱",
+   "kind": "bundle",
+   "section": "菓子店",
+   "game": "merge",
+   "price": 240,
+   "limit": {
+    "n": 3,
+    "per": "week"
+   },
+   "icon": "🍪",
+   "hue": 35,
+   "contents": [
+    {
+     "item": "merge:stamina",
+     "n": 10
+    },
+    {
+     "item": "merge:coin",
+     "n": 8000
+    }
+   ],
+   "value": 1000,
+   "ratio": 4.17
+  },
+  {
+   "id": "merge.event",
+   "name": "イベント加速パック",
+   "kind": "bundle",
+   "section": "菓子店",
+   "game": "merge",
+   "price": 480,
+   "limit": {
+    "n": 1,
+    "per": "week"
+   },
+   "tag": "毎週1回",
+   "icon": "🧧",
+   "hue": 10,
+   "desc": "おでかけラムネと大入り袋で、イベントの節目へ一気に近づく",
+   "contents": [
+    {
+     "item": "merge:ev_stamina",
+     "n": 20
+    },
+    {
+     "item": "merge:ev_boost",
+     "n": 4
+    },
+    {
+     "item": "merge:coin",
+     "n": 8000
+    }
+   ],
+   "value": 1400,
+   "ratio": 2.92
+  },
+  {
+   "id": "merge.dust",
+   "name": "ひと押しの粉セット",
+   "kind": "bundle",
+   "section": "菓子店",
+   "game": "merge",
+   "price": 160,
+   "limit": {
+    "n": 2,
+    "per": "week"
+   },
+   "icon": "✨",
+   "hue": 50,
+   "contents": [
+    {
+     "item": "merge:dust",
+     "n": 8
+    },
+    {
+     "item": "merge:coin",
+     "n": 3500
+    }
+   ],
+   "value": 550,
+   "ratio": 3.44
+  },
+  {
+   "id": "offer.merge",
+   "name": "スタミナ切れ応援パック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "merge",
+   "price": 160,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "30分限定",
+   "icon": "⚡",
+   "hue": 45,
+   "desc": "注文の品まであと少しのあなたに",
+   "contents": [
+    {
+     "item": "merge:stamina",
+     "n": 5
+    },
+    {
+     "item": "merge:dust",
+     "n": 2
+    },
+    {
+     "item": "merge:coin",
+     "n": 12500
+    }
+   ],
+   "value": 1400,
+   "ratio": 8.75
+  },
+  {
+   "id": "offer.merge_event",
+   "name": "あと少し！イベント応援パック",
+   "kind": "offer",
+   "section": "期間限定",
+   "game": "merge",
+   "price": 240,
+   "limit": {
+    "n": 1,
+    "per": "day"
+   },
+   "tag": "30分限定",
+   "icon": "🏮",
+   "hue": 15,
+   "desc": "次の節目の報酬はすぐそこ",
+   "contents": [
+    {
+     "item": "merge:ev_stamina",
+     "n": 10
+    },
+    {
+     "item": "merge:ev_boost",
+     "n": 2
+    },
+    {
+     "item": "merge:coin",
+     "n": 15000
+    }
+   ],
+   "value": 1800,
+   "ratio": 7.5
   }
  ]
 }

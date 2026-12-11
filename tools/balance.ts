@@ -1,6 +1,6 @@
 // ボットに遊ばせてバランスを確かめ、reports/balance.md に書く。
 // 使い方: npm run balance                 全部
-//         npm run balance -- survivor     名前を指定したものだけ（survivor / rpg / economy）
+//         npm run balance -- survivor     名前を指定したものだけ（survivor / rpg / economy / merge / slots）
 //         npm run balance -- survivor --runs=20
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { COMMON_MISSIONS, DAILY_ALL_BONUS, DAILY_PICKS, LOGIN_BONUS, PLAY_CASHBACK, ROULETTE, WEEKLY_ALL_BONUS, WEEKLY_PICKS } from "../src/content/common";
@@ -22,6 +22,14 @@ import { CHARS, type SurvivorStage } from "../src/games/survivor/data";
 import { BOT_BOSS_LIMIT, botRun, type BotResult } from "../src/games/survivor/bot";
 import { MASTERY_PROFILES, META_PROFILES, advantage, genSurvivorStages } from "../src/games/survivor/gen";
 import { DTYPE_NAME, PASSIVES, WEAPONS } from "../src/games/survivor/data";
+import { missions as mergeMissions } from "../src/games/merge/missions";
+import mergeData from "../src/data/merge.json";
+import { mergeReport } from "../src/games/merge/report";
+import { missions as slotMissions } from "../src/games/slots/missions";
+import { freshEngine, spinCost, step } from "../src/games/slots/engine";
+import { MACHINES } from "../src/games/slots/table";
+import { BETS, DAILY_MEDALS, PLAY_SPINS, spinSeconds } from "../src/games/slots/rules";
+import { Rng } from "../src/core/rng";
 
 const args = process.argv.slice(2);
 const runs = Number(args.find((a) => a.startsWith("--runs="))?.split("=")[1] ?? 12);
@@ -32,8 +40,9 @@ const PASS = passData as { free: Reward[][]; premium: Reward[][] };
 const PRODUCTS = shopData.products as Product[];
 
 /** ゲームのミッションは画面の部品と一緒に読み込まれるので、ここでは表の部分だけ並べる */
+const GAME_MISSIONS = [puzzleMissions, survivorMissions, rpgMissions, mergeMissions, slotMissions];
 function allMissionsForReport(): MissionDef[] {
-  return [...COMMON_MISSIONS, ...puzzleMissions, ...survivorMissions, ...rpgMissions];
+  return [...COMMON_MISSIONS, ...GAME_MISSIONS.flat()];
 }
 
 interface Job {
@@ -157,8 +166,8 @@ function economy(): string {
   const daily = allMissionsForReport().filter((m) => m.period === "daily");
   const weekly = allMissionsForReport().filter((m) => m.period === "weekly");
   const avg = (l: MissionDef[], f: (rs: Reward[]) => number) => l.reduce((a, m) => a + f(m.rewards), 0) / Math.max(1, l.length);
-  const dailyCount = DAILY_PICKS.common + DAILY_PICKS.perGame * 3;
-  const weeklyCount = WEEKLY_PICKS.common + WEEKLY_PICKS.perGame * 3;
+  const dailyCount = DAILY_PICKS.common + DAILY_PICKS.perGame * GAME_MISSIONS.length;
+  const weeklyCount = WEEKLY_PICKS.common + WEEKLY_PICKS.perGame * GAME_MISSIONS.length;
   const plays = 8;
   const rows: [string, number, number][] = [
     ["ログインボーナス（7日の平均）", loginYen, loginGem],
@@ -253,11 +262,176 @@ function rpgReport(): string {
   return lines.join("\n");
 }
 
+interface SlotJob {
+  machine: number;
+  seed: number;
+  spins: number;
+}
+
+interface SlotAgg {
+  paid: number;
+  line: number;
+  fs: number;
+  pot: number;
+  spins: number;
+  hits: number;
+  bonus: number;
+  fsSpins: number;
+  maxWin: number;
+  /** 区切りの回数ごとの収支（総BETの倍率）。合計・二乗の合計・プラスで終わった数・半分以上減った数 */
+  sessions: Record<number, { n: number; sum: number; sq: number; up: number; down: number }>;
+  /** 1周目の各章を抜けたときの回転数の合計と数 */
+  chapterAt: number[];
+  chapterN: number[];
+  /** 配布のメダルだけで回せた回数 */
+  daily: number[];
+}
+
+const SESSION_LENS = [100, 500];
+
+function slotJob(j: SlotJob): SlotAgg {
+  const m = MACHINES[j.machine];
+  const rng = new Rng(`balance:${m.id}:${j.seed}`);
+  const rand = () => rng.next();
+  const cost = spinCost(m, 1);
+  const agg: SlotAgg = { paid: 0, line: 0, fs: 0, pot: 0, spins: 0, hits: 0, bonus: 0, fsSpins: 0, maxWin: 0, sessions: {}, chapterAt: [], chapterN: [], daily: [] };
+  for (const len of SESSION_LENS) agg.sessions[len] = { n: 0, sum: 0, sq: 0, up: 0, down: 0 };
+  const st = freshEngine();
+  const open: Record<number, number> = {};
+  const net: Record<number, number> = {};
+  for (const len of SESSION_LENS) {
+    open[len] = 0;
+    net[len] = 0;
+  }
+  let fsRun = 0;
+  while (agg.spins < j.spins || st.fsLeft > 0) {
+    const r = step(m, st, 1, rand);
+    agg.paid += r.cost;
+    const pot = r.chapters.reduce((a, c) => a + c.medals, 0);
+    agg.pot += pot;
+    if (r.free) {
+      agg.fs += r.ev.pay;
+      agg.fsSpins++;
+      fsRun += r.ev.pay;
+    } else {
+      agg.line += r.ev.pay;
+      agg.spins++;
+      if (r.ev.pay > 0) agg.hits++;
+      if (r.fsAdded > 0) agg.bonus++;
+      fsRun = 0;
+    }
+    agg.maxWin = Math.max(agg.maxWin, r.ev.pay / cost, r.fsEnded !== null ? r.fsEnded / cost : 0);
+    for (const len of SESSION_LENS) {
+      net[len] += r.win - r.cost;
+      if (!r.free) open[len]++;
+      // フリースピンの途中では区切らない
+      if (open[len] >= len && st.fsLeft === 0) {
+        const x = net[len] / cost;
+        const a = agg.sessions[len];
+        a.n++;
+        a.sum += x;
+        a.sq += x * x;
+        if (x > 0) a.up++;
+        if (x <= -len / 2) a.down++;
+        open[len] = 0;
+        net[len] = 0;
+      }
+    }
+  }
+  // 1周目の章：まっさらな状態から回して、章を抜けた回転数を記録する
+  if (m.story) {
+    const chapters = m.story.chapters.length;
+    agg.chapterAt = new Array(chapters).fill(0);
+    agg.chapterN = new Array(chapters).fill(0);
+    for (let k = 0; k < 20; k++) {
+      const s2 = freshEngine();
+      let n = 0;
+      while (s2.lap === 0) {
+        const r = step(m, s2, 1, rand);
+        n++;
+        for (const c of r.chapters) {
+          agg.chapterAt[c.chapter] += n;
+          agg.chapterN[c.chapter]++;
+        }
+      }
+    }
+  }
+  // 毎日の配布だけで、BET×1 で回せなくなるまで回す
+  for (let k = 0; k < 200; k++) {
+    const s2 = freshEngine();
+    let medals = DAILY_MEDALS;
+    let n = 0;
+    while ((medals >= cost || s2.fsLeft > 0) && n < 20000) {
+      const r = step(m, s2, 1, rand);
+      medals += r.win - r.cost;
+      if (!r.free) n++;
+    }
+    agg.daily.push(n);
+  }
+  return agg;
+}
+
+async function slots(): Promise<string> {
+  const chunks = 8;
+  const jobs: SlotJob[] = MACHINES.flatMap((m, i) => Array.from({ length: chunks }, (_, k) => ({ machine: i, seed: k, spins: m.freeSpins ? 500_000 : 250_000 })));
+  const t0 = performance.now();
+  const res = await pool<SlotJob, SlotAgg>(jobs, "slots", null);
+  const lines = ["## スロット", "", `台ごとに ${chunks} 本に分けて、BET×1 で回した結果。払い戻し率は戻ったメダル÷使ったメダル。式で出した値（生成のとき）と並べる。`, ""];
+  lines.push("| 台 | 回転数 | 払い戻し率（実測） | 式で出した値 | うちライン | うちフリースピン | うち章の宝箱 | 当たる確率 | フリースピン | 最大（総BETの倍率） |", "|---|---|---|---|---|---|---|---|---|---|");
+  const merged = MACHINES.map((m, i) => {
+    const rs = res.filter((_, k) => jobs[k].machine === i);
+    const sum = (f: (a: SlotAgg) => number) => rs.reduce((a, r) => a + f(r), 0);
+    return { m, rs, sum };
+  });
+  const pctS = (x: number, d = 1) => `${(x * 100).toFixed(d)}%`;
+  for (const { m, rs, sum } of merged) {
+    const paid = sum((a) => a.paid);
+    const spins = sum((a) => a.spins);
+    const bonus = sum((a) => a.bonus);
+    lines.push(
+      `| ${m.name} | ${spins.toLocaleString("ja-JP")} | ${pctS((sum((a) => a.line) + sum((a) => a.fs) + sum((a) => a.pot)) / paid, 2)} | ${pctS(m.stats.rtp, 2)} | ${pctS(sum((a) => a.line) / paid)} | ${pctS(sum((a) => a.fs) / paid)} | ${pctS(sum((a) => a.pot) / paid)} | ${pctS(sum((a) => a.hits) / spins)} | ${bonus ? `1/${Math.round(spins / bonus)}（平均${(sum((a) => a.fsSpins) / bonus).toFixed(1)}回）` : "-"} | ×${Math.max(...rs.map((a) => a.maxWin)).toFixed(0)} |`,
+    );
+  }
+  lines.push("", "### 荒さ", "", "区切りの回数ぶん回したときの収支のばらつき。収支は総BETの倍率（BET×1 なら、フルーツピクニックとほうき星は1倍＝5枚、深海トレジャーは1倍＝10枚）", "");
+  lines.push("| 台 | 回数 | 収支の平均 | 標準偏差 | プラスで終わる | 半分以上減る |", "|---|---|---|---|---|---|");
+  for (const { m, rs } of merged) {
+    for (const len of SESSION_LENS) {
+      const a = rs.reduce((x, r) => ({ n: x.n + r.sessions[len].n, sum: x.sum + r.sessions[len].sum, sq: x.sq + r.sessions[len].sq, up: x.up + r.sessions[len].up, down: x.down + r.sessions[len].down }), { n: 0, sum: 0, sq: 0, up: 0, down: 0 });
+      const mean = a.sum / a.n;
+      const sd = Math.sqrt(a.sq / a.n - mean * mean);
+      lines.push(`| ${m.name} | ${len}回 | ${mean.toFixed(1)}倍 | ${sd.toFixed(1)}倍 | ${pctS(a.up / a.n)} | ${pctS(a.down / a.n)} |`);
+    }
+  }
+  const story = merged.find((x) => x.m.story);
+  if (story?.m.story) {
+    const chapters = story.m.story.chapters;
+    lines.push("", "### ほうき星の郵便屋の章", "", `まっさらな状態から1周目を ${story.rs.length * 20} 回、BET×1 で回したときに、各章を抜けた回転数の平均（はじめからの通算）と、目安の時間（オートで1回 ${spinSeconds(story.m.reels, story.m.stats.hit).toFixed(1)}秒）。1回転で配達ポイントが平均 ${story.m.stats.pointsPerSpin.toFixed(2)} 進む`, "");
+    lines.push("| 章 | 要るポイント | 抜けた回転数 | 時間 |", "|---|---|---|---|");
+    chapters.forEach((c, k) => {
+      const at = story.rs.reduce((a, r) => a + r.chapterAt[k], 0) / Math.max(1, story.rs.reduce((a, r) => a + r.chapterN[k], 0));
+      lines.push(`| 第${k + 1}章 ${c.title} | ${c.need} | ${Math.round(at)} | ${Math.round((at * spinSeconds(story.m.reels, story.m.stats.hit)) / 60)}分 |`);
+    });
+  }
+  lines.push("", "### 毎日の配布だけで遊べる量", "", `配布の ${DAILY_MEDALS} 枚だけを持って、BET×1 で回せなくなるまで回した回数（各台 ${merged[0].rs.length * 200} 回）。時間はオートで回したときの目安。${PLAY_SPINS}回ごとに1回遊んだことになる`, "");
+  lines.push("| 台 | 1回のメダル | 中央値 | 平均 | 下位10% | 上位10% | 中央値の時間 | 遊んだ回数（中央値） |", "|---|---|---|---|---|---|---|---|");
+  for (const { m, rs } of merged) {
+    const d = rs.flatMap((r) => r.daily).sort((a, b) => a - b);
+    const q = (p: number) => d[Math.min(d.length - 1, Math.floor(d.length * p))];
+    const mean = d.reduce((a, b) => a + b, 0) / d.length;
+    const sec = spinSeconds(m.reels, m.stats.hit);
+    lines.push(`| ${m.name} | ${spinCost(m, BETS[0])}枚 | ${q(0.5)}回 | ${Math.round(mean)}回 | ${q(0.1)}回 | ${q(0.9)}回 | ${Math.round((q(0.5) * sec) / 60)}分 | ${(q(0.5) / PLAY_SPINS).toFixed(1)}回 |`);
+  }
+  console.log(`slots: ${((performance.now() - t0) / 1000).toFixed(1)}秒`);
+  return lines.join("\n");
+}
+
 async function main() {
   const parts: string[] = ["# バランス確認", "", `npm run balance で作り直す（${new Date().toLocaleString("ja-JP")}）`, ""];
   if (want("economy")) parts.push(economy(), "");
   if (want("rpg")) parts.push(rpgReport(), "");
-  if (want("survivor")) parts.push(await survivor());
+  if (want("survivor")) parts.push(await survivor(), "");
+  if (want("merge")) parts.push(mergeReport(mergeData as never, runs));
+  if (want("slots")) parts.push(await slots());
   mkdirSync("reports", { recursive: true });
   writeFileSync("reports/balance.md", parts.join("\n") + "\n");
   console.log(parts.join("\n"));
@@ -270,4 +444,5 @@ else {
     const stages = genSurvivorStages();
     parentPort!.on("message", (j: Job) => parentPort!.postMessage(runJob(stages, j)));
   }
+  if (task === "slots") parentPort!.on("message", (j: SlotJob) => parentPort!.postMessage(slotJob(j)));
 }

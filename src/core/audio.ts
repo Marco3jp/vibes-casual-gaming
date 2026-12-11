@@ -16,7 +16,7 @@ function ctx(): AudioContext | null {
   return ac;
 }
 
-function tone(freq: number, at: number, dur: number, type: OscillatorType = "sine", vol = 0.5, slideTo?: number) {
+export function tone(freq: number, at: number, dur: number, type: OscillatorType = "sine", vol = 0.5, slideTo?: number) {
   const a = ctx();
   if (!a || !master) return;
   const t0 = a.currentTime + at;
@@ -33,7 +33,7 @@ function tone(freq: number, at: number, dur: number, type: OscillatorType = "sin
   o.stop(t0 + dur + 0.02);
 }
 
-function noise(at: number, dur: number, vol = 0.3, hp = 1000) {
+export function noise(at: number, dur: number, vol = 0.3, hp = 1000) {
   const a = ctx();
   if (!a || !master) return;
   const len = Math.floor(a.sampleRate * dur);
@@ -51,7 +51,7 @@ function noise(at: number, dur: number, vol = 0.3, hp = 1000) {
   src.start(a.currentTime + at);
 }
 
-const NOTE = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
+export const NOTE = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 
 const SOUNDS: Record<string, () => void> = {
   tap: () => tone(880, 0, 0.05, "triangle", 0.2),

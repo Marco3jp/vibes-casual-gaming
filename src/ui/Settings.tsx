@@ -152,7 +152,7 @@ function importSave() {
 function confirmReset() {
   openModal(() => (
     <Sheet title="データを消す">
-      <p class="mt-0">アカウント・もちもの・3つのゲームの進み具合がすべて消えて、最初からになります。元に戻せません。</p>
+      <p class="mt-0">アカウント・もちもの・すべてのゲームの進み具合が消えて、最初からになります。元に戻せません。</p>
       <Btn
         act="danger"
         tone="main"
@@ -206,7 +206,7 @@ export function DevPage() {
         <Btn onClick={() => grant([{ item: GEM, n: 10000 }], { title: "開発用" })}>
           💎10,000 を足す
         </Btn>
-        <Btn onClick={() => grant([{ item: "puzzle:coin", n: 5000 }, { item: "survivor:coin", n: 50000 }, { item: "rpg:gold", n: 300000 }], { title: "開発用" })}>
+        <Btn onClick={() => grant([{ item: "puzzle:coin", n: 5000 }, { item: "survivor:coin", n: 50000 }, { item: "rpg:gold", n: 300000 }, { item: "slots:medal", n: 5000 }], { title: "開発用" })}>
           各ゲームの通貨を足す
         </Btn>
         <Btn onClick={nextDay}>

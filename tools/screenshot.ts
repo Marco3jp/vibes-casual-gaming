@@ -197,6 +197,160 @@ try {
   await shot("37-savedata", 400);
   await menu("図鑑");
   await shot("38-catalog", 1200);
+
+  // ほしくず菓子店。状態は待ち時間ではなく、セーブを書き換えて作る
+  const mg = (body: string) => page.evaluate(`(() => { const pa = window.__pa; const st = pa.S().games.merge; ${body}; pa.commit(); })()`);
+  const dragCell = async (a: number, b: number) => {
+    const ba = await page.locator(`.mg-cell[data-i="${a}"]`).boundingBox();
+    const bb = await page.locator(`.mg-cell[data-i="${b}"]`).boundingBox();
+    await page.mouse.move(ba!.x + ba!.width / 2, ba!.y + ba!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(bb!.x + bb!.width / 2, bb!.y + bb!.height / 2, { steps: 8 });
+    await page.mouse.up();
+  };
+  await click("ホーム", { exact: true });
+  await dismiss();
+  await page.locator(".arcade-scroll").evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
+  await shot("39-home-scrolled", 600);
+  await page.locator('[data-game="merge"]').click();
+  await shot("40-merge-core", 1000);
+  for (let k = 0; k < 8; k++) {
+    await page.locator('[data-gen="basket"]').click();
+    await page.waitForTimeout(80);
+  }
+  for (let k = 0; k < 5; k++) {
+    await page.locator('[data-gen="oven"]').click();
+    await page.waitForTimeout(80);
+  }
+  await shot("41-merge-spawn", 500);
+  // 1つ目の注文の品を盤面に置いて届ける
+  await mg("const o = st.core.orders[0]; o.reqs.forEach((r, k) => { st.core.cells[k] = { c: r.c, t: r.t }; })");
+  await shot("42-merge-ready", 500);
+  await page.locator('[data-order="0"]').click();
+  await shot("43-merge-deliver", 300);
+  // 同じ品を重ねる（はじめて作った段なら NEW! が出る）
+  await mg("st.core.cells[14] = { c: 'drink', t: 3 }; st.core.cells[15] = { c: 'drink', t: 3 }");
+  await dragCell(14, 15);
+  await shot("44-merge-new", 300);
+  // 重ねた品は選んだ状態になり、下の帯に説明が出る
+  await shot("45-merge-info", 1800);
+  await page.locator('.mg-cell[data-i="15"]').click();
+  await click("工房の強化");
+  await shot("46-merge-upgrade", 500);
+  await closeTop();
+  // あと1段：4段目の注文と、その1段下の品
+  await mg("st.core.orders[0].reqs = [{ c: 'bake', t: 4 }]; st.core.cells[20] = { c: 'bake', t: 3 }; st.core.cells.forEach((c, i) => { if (c && c.c === 'bake' && c.t === 4) st.core.cells[i] = null; })");
+  await shot("47-merge-near", 500);
+  await page.locator('[data-order="0"]').click();
+  await shot("48-merge-near-sheet", 500);
+  await page.getByRole("button", { name: /1段上げる/ }).click();
+  await shot("49-merge-near-done", 600);
+  // スタミナ切れ
+  await mg("st.stam.n = 0; st.stam.at = Date.now()");
+  await page.locator('[data-gen="basket"]').click();
+  await shot("50-merge-stamina-out", 500);
+  await click("やめておく");
+  // イベント
+  await page.locator(".game-shell.merge [role=tab]").nth(1).click();
+  await shot("51-merge-event", 800);
+  for (let k = 0; k < 6; k++) await page.locator(".mg-gen").first().click();
+  await mg("const ev = st.event; const o = ev.map.orders[0]; o.reqs.forEach((r, k) => { ev.map.cells[k] = { c: r.c, t: r.t }; }); ev.pts = 2400");
+  await page.locator('[data-order="0"]').click();
+  await shot("52-merge-event-deliver", 400);
+  await page.locator('[aria-label="節目の報酬"]').click();
+  await shot("53-merge-milestones", 600);
+  await page.getByRole("button", { name: /報酬を受け取る/ }).click();
+  await shot("54-merge-milestone-reward", 900);
+  await dismiss();
+  await closeTop();
+  // イベントが終わった：週を過去にして開き直すと精算される
+  await mg("st.event.key = '2000-01-03'; st.event.until = Date.now() - 1000; st.event.stam.n = 23");
+  await page.locator(".back").first().click();
+  await page.waitForTimeout(500);
+  for (let k = 0; k < 3; k++) {
+    await dismiss();
+    await closeTop();
+    await page.waitForTimeout(300);
+  }
+  await page.locator('[data-game="merge"]').click();
+  await shot("55-merge-event-end", 900);
+  await dismiss();
+  await page.locator(".back").first().click();
+  await page.waitForTimeout(500);
+  for (let k = 0; k < 3; k++) {
+    await dismiss();
+    await closeTop();
+    await page.waitForTimeout(300);
+  }
+  await shot("56-home-after-merge", 600);
+  // スロット。当たり・フリースピンは開発用の止まる位置の指定（src/games/slots/dev.ts）で、章の節目はセーブを書き換えて起こす
+  type Sl = { force: (k: string) => void };
+  const slotsDone = async () => page.locator(".sl-spin:not([disabled])").waitFor({ timeout: 90_000 });
+  await dismiss();
+  await page.locator('[data-game="slots"]').click();
+  await shot("57-slots-hall", 800);
+  await page.getByText("毎日のメダル配布").click();
+  await shot("58-slots-daily", 900);
+  await page.locator(".reward-pop").first().click().catch(() => {});
+  await page.waitForTimeout(600);
+  await page.getByRole("button", { name: "この台で遊ぶ" }).click();
+  await shot("59-slots-picnic", 600);
+  await page.locator(".sl-spin").click();
+  await shot("60-slots-spinning", 300);
+  await slotsDone();
+  await shot("61-slots-result", 300);
+  await page.getByRole("button", { name: "遊び方と配当表" }).click();
+  await shot("62-slots-paytable", 600);
+  await page.locator(".sheet .x").click();
+  await page.evaluate(() => (window as unknown as { __slots: Sl }).__slots.force("big"));
+  await page.locator(".sl-spin").click();
+  await page.locator(".sl-banner").waitFor({ timeout: 8000 });
+  await shot("63-slots-bigwin", 700);
+  await slotsDone();
+  await page.getByRole("button", { name: "オート" }).click();
+  await shot("64-slots-auto", 500);
+  await page.getByRole("button", { name: /回まわす/ }).click();
+  await shot("65-slots-auto-running", 2500);
+  await page.getByRole("button", { name: /^オートを止める/ }).click();
+  await slotsDone();
+  await page.locator(".back").first().click();
+  await page.locator('[data-machine="deep"]').click();
+  await page.getByRole("button", { name: "この台で遊ぶ" }).click();
+  await page.evaluate(() => (window as unknown as { __pa: Pa }).__pa.grant([{ item: "slots:medal", n: 2000 }], { silent: true }));
+  await page.evaluate(() => (window as unknown as { __slots: Sl }).__slots.force("bonus"));
+  await page.locator(".sl-spin").click();
+  await page.locator(".sl-banner.fs").waitFor({ timeout: 8000 });
+  await shot("66-slots-freespin-in", 500);
+  await page.locator(".sl-progress.fs").waitFor({ timeout: 8000 });
+  await shot("67-slots-freespin", 1500);
+  await slotsDone();
+  await shot("68-slots-freespin-end", 300);
+  await page.locator(".back").first().click();
+  await page.locator('[data-machine="comet"]').click();
+  await shot("69-slots-hall-comet", 600);
+  await page.getByRole("button", { name: "この台で遊ぶ" }).click();
+  // 第1章の終わりの1ポイント手前にする
+  await page.evaluate(() => {
+    const pa = (window as unknown as { __pa: { S: () => { games: { slots: { engines: { comet: { points: number; pot: number } } } } }; commit: () => void } }).__pa;
+    const e = pa.S().games.slots.engines.comet;
+    e.points = 199;
+    e.pot = 87;
+    pa.commit();
+  });
+  await shot("70-slots-comet", 300);
+  await page.locator(".sl-spin").click();
+  await page.locator(".sl-chapter").waitFor({ timeout: 8000 });
+  await shot("71-slots-chapter", 900);
+  await page.getByRole("button", { name: "旅を続ける" }).click();
+  await slotsDone();
+  await page.locator(".back").first().click();
+  await page.locator(".back").first().click();
+  await page.waitForTimeout(500);
+  for (let k = 0; k < 4; k++) {
+    await dismiss();
+    await closeTop();
+    await page.waitForTimeout(300);
+  }
 } catch (e) {
   console.log(`止まった: ${(e as Error).message.split("\n")[0]}`);
 } finally {
